@@ -88,6 +88,6 @@ for (const u of urls) if (!files[u] && !cache[u] && prev.files[u] && prev.files[
 const keep = new Set(Object.values(files).flat().map(p => p.src));
 for (const f of readdirSync(DIR)) if (f.endsWith(".png") && !keep.has(f)) unlinkSync(new URL(f, DIR));
 const same = JSON.stringify(prev.files) === JSON.stringify(files);
-writeFileSync(OUT, JSON.stringify({ updatedAt: same && prev.updatedAt ? prev.updatedAt : new Date().toISOString().slice(0, 10), files }, null, 1) + "\n");
+writeFileSync(OUT, JSON.stringify({ updatedAt: same && prev.updatedAt ? prev.updatedAt : new Date(Date.now() + 8 * 36e5).toISOString().slice(0, 10), files }, null, 1) + "\n");
 console.log(`${same ? "Tiada perubahan" : "DIKEMAS KINI"} · ${keep.size} imej · terbesar ${Math.max(0, ...[...keep].map(f => statSync(new URL(f, DIR)).size)) / 1000 | 0} KB`);
 if (errors.length) { console.error("RALAT:\n- " + errors.join("\n- ")); process.exitCode = 1; }

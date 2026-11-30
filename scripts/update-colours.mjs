@@ -104,6 +104,6 @@ console.log("Gambar warna: " + keep.size + " dipakai, " + got + " baharu, " + fa
 
 const prev = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : {};
 const same = JSON.stringify(prev.byGrade) === JSON.stringify(byGrade);
-writeFileSync(OUT, JSON.stringify({ updatedAt: same ? prev.updatedAt : new Date().toISOString().slice(0, 10), byGrade, missing }, null, 1) + "\n");
+writeFileSync(OUT, JSON.stringify({ updatedAt: same ? prev.updatedAt : new Date(Date.now() + 8 * 36e5).toISOString().slice(0, 10), byGrade, missing }, null, 1) + "\n");
 const paid = Object.entries(byGrade).flatMap(([g, v]) => v.colours.filter(c => c.price).map(c => `${g}: ${c.name} +RM${c.price}`));
 console.log(`${same ? "Tiada perubahan" : "DIKEMAS KINI"} · ${Object.keys(byGrade).length} varian · tiada data: ${missing.join(", ") || "-"} · berbayar: ${paid.join("; ") || "-"}`);

@@ -27,7 +27,7 @@
       heroH: name => `Hantar info rasmi, <em>siap nama & nombor ${name}</em>`, you: "awak",
       heroP: "Pelanggan minta brochure? Hantar terus ke WhatsApp.", openBroch: "Buka Brochure",
       promoTag: "PROMOSI RASMI TOYOTA", promoUntil: d => "hingga " + d, promoMore: "Lihat butiran",
-      promoSrc: d => "Poster promosi utama dari toyota.com.my/en/promotions, dikemas kini automatik setiap 3 hari" + (d ? " (disemak " + d + ")" : "") + ". Tajuk promosi ikut laman Toyota Malaysia. Tertakluk pada terma dan syarat.",
+      promoSrc: d => "Poster promosi utama dari toyota.com.my/en/promotions, dikemas kini automatik setiap hari" + (d ? " (disemak " + d + ")" : "") + ". Tajuk promosi ikut laman Toyota Malaysia. Tertakluk pada terma dan syarat.",
       tLoan: ["Poster loan", "Percuma · tanpa had"], tCmp: ["Banding varian", "1 poster, 2-4 loan"],
       tSal: ["Ikut gaji", "Gaji → senarai kereta"], tBro: ["Brochure", "Hantar ke WhatsApp"],
       tProf: ["Lengkapkan profil", "Nama & nombor akan masuk dalam poster"],
@@ -39,13 +39,13 @@
       phDepRM: "Deposit (RM)", phTarget: "Ansuran sasaran sebulan (RM)", phDepPct: "Deposit (%)",
       targetNote: "Masukkan bulanan yang customer mahu, app kira deposit yang perlu.",
       rebLabel: n => `Rebate ${n} (RM)`,
-      rebNote: (m, d) => `Rebate automatik dari laman promo Toyota MY (${m}${d ? ", disemak " + d : ""}; dikemas kini setiap 1hb &amp; 15hb). Boleh ubah ikut rebate tunai sebenar dari cawangan; nilai diubah tamat bila promo bulan baru keluar.`,
+      rebNote: (m, d) => `Rebate automatik dari laman promo Toyota MY (${m}${d ? ", disemak " + d : ""}; dikemas kini setiap hari). Boleh ubah ikut rebate tunai sebenar dari cawangan; nilai diubah tamat bila promo bulan baru keluar.`,
       depNeeded: "deposit diperlukan", noDep: m => `Tanpa deposit pun ansuran cuma ${m} sebulan.`, tooLow: "Sasaran terlalu rendah untuk varian ini.",
       perMonth: "/bulan", otr: "Harga OTR", rebate: "Rebate", afterReb: "Harga selepas rebate",
       insEst: n => `Insurans anggaran, NCD ${n}%`, inLoan: " (termasuk dalam loan)", exLoan: " (bayar berasingan)", cIn: "termasuk dalam loan", cEx: "bayar berasingan", loanAmt: "Jumlah loan",
       inst: (y, r) => `Ansuran ${y} tahun @ ${r}%`, upfront: "Bayaran awal (deposit + insurans)",
       diff: t => `Beza ${t ? "deposit" : "sebulan"}`, hiLo: " (tertinggi vs terendah)", lowest: t => `${t ? "Deposit" : "Ansuran"} terendah`,
-      insNote: d => "Insurans (anggaran): premium komprehensif kereta persendirian Semenanjung, dikira automatik daripada harga OTR terkini senarai harga Toyota Malaysia" + (d ? " (disemak " + d + ")" : "") + " dan kadar tarif motor (cc + RM26 setiap RM1,000 harga, tolak NCD, termasuk SST 8% + duti setem RM10, tambah 20%, dibundar ke atas kepada RM100). Jumlah boleh diubah sendiri. Harga dikemas kini automatik 1hb & 15hb. Toyota tidak menerbitkan harga premium; harga sebenar ikut syarikat insurans.",
+      insNote: d => "Insurans (anggaran): premium komprehensif kereta persendirian Semenanjung, dikira automatik daripada harga OTR terkini senarai harga Toyota Malaysia" + (d ? " (disemak " + d + ")" : "") + " dan kadar tarif motor (cc + RM26 setiap RM1,000 harga, tolak NCD, termasuk SST 8% + duti setem RM10, tambah 20%, dibundar ke atas kepada RM100). Jumlah boleh diubah sendiri. Harga dikemas kini automatik setiap hari. Toyota tidak menerbitkan harga premium; harga sebenar ikut syarikat insurans.",
       pInsNote: d => "Insurans: anggaran dikira automatik daripada harga OTR terkini senarai harga Toyota Malaysia" + (d ? " (" + d + ")" : "") + " dan tarif motor kereta persendirian.",
       pCmp: n => `PERBANDINGAN LOAN · ${n} VARIAN`, pPkg: "PAKEJ LOAN TOYOTA", pFrom: "Ansuran bulanan dari", pMonthly: "Ansuran sebulan",
       pAfter: "Selepas rebate", pAfterS: "Lepas rebate", pIns: " + insurans", pInsS: " + ins.", pTenure: "Tempoh", pRate: "Kadar",
@@ -63,13 +63,13 @@
       insEditL: n => `Insurans ${n} (RM)`, insAuto: "Auto", insEditNote: "Boleh ubah jumlah tekan Auto untuk kembali ke anggaran.",
       staleWarn: (d, n) => `⚠ Harga & rebate tidak disemak automatik sejak ${d} (${n} hari). Angka mungkin sudah lapuk; sahkan di toyota.com.my sebelum beri sebut harga.`,
       eg: "cth.", from: "dari",
-      broNote: "E-brochure ialah salinan fail rasmi toyota.com.my; app hanya tambah jalur nama & nombor (boleh ditekan terus ke WhatsApp awak). Gambar senarai harga & MaxCheck ialah halaman rasmi Toyota Malaysia untuk varian semasa, dikemas kini 1hb & 15hb. Harga OTR Semenanjung, tanpa insurans.", imgLoad: "Menyediakan gambar…", imgReady: "Gambar siap. Tekan sekali lagi untuk kongsi.",
+      broNote: "E-brochure ialah salinan fail rasmi toyota.com.my; app hanya tambah jalur nama & nombor (boleh ditekan terus ke WhatsApp awak). Gambar senarai harga & MaxCheck ialah halaman rasmi Toyota Malaysia untuk varian semasa, dikemas kini setiap hari. Harga OTR Semenanjung, tanpa insurans.", imgLoad: "Menyediakan gambar…", imgReady: "Gambar siap. Tekan sekali lagi untuk kongsi.",
       preparing: "Menyediakan brochure…", failed: "Gagal: ",
       salH: "Ikut gaji", salSub: "Masukkan gaji kasar sebulan, dapat senarai kereta yang sesuai.", salIn: "Gaji kasar sebulan (RM)",
       depPct: "Deposit (%)", ratePct: "Kadar (%)", ofSal: "gaji", tags: ["Selesa", "Sederhana", "Maksimum"],
       salNote: y => `Panduan: <span class="tag ok">Selesa</span> ansuran ≤20% gaji, <span class="tag mid">Sederhana</span> ≤25%, <span class="tag max">Maksimum</span> ≤40%. Tempoh ${y} tahun. Kelulusan sebenar ikut bank (DSR & komitmen lain).`,
       salNone: "Tiada model dalam had 40% gaji. Cuba tambah deposit.",
-      salReb: "Tolak rebate (auto dari laman promo Toyota MY)", salRebNote: (m, d) => `Harga sudah tolak rebate automatik dari laman promo Toyota MY (${m}${d ? ", disemak " + d : ""}; dikemas kini setiap 1hb &amp; 15hb). Nilai yang diubah di tab Loan turut dipakai.`,
+      salReb: "Tolak rebate (auto dari laman promo Toyota MY)", salRebNote: (m, d) => `Harga sudah tolak rebate automatik dari laman promo Toyota MY (${m}${d ? ", disemak " + d : ""}; dikemas kini setiap hari). Nilai yang diubah di tab Loan turut dipakai.`,
       afterRebS: "lepas rebate",
       accH: "Akaun", accSub: "Nama & nombor ini masuk dalam poster dan mesej WhatsApp.",
       name: "Nama", phone: "Nombor telefon", branch: "Cawangan (pilihan)", save: "Simpan",
@@ -95,7 +95,7 @@
       heroH: name => `Send official info, <em>with ${name} name & number</em>`, you: "your",
       heroP: "Customer wants a brochure? Send it straight to WhatsApp.", openBroch: "Open Brochures",
       promoTag: "OFFICIAL TOYOTA PROMOTION", promoUntil: d => "until " + d, promoMore: "View details",
-      promoSrc: d => "Main promotion posters from toyota.com.my/en/promotions, updated automatically every 3 days" + (d ? " (checked " + d + ")" : "") + ". Subject to terms and conditions.",
+      promoSrc: d => "Main promotion posters from toyota.com.my/en/promotions, updated automatically every day" + (d ? " (checked " + d + ")" : "") + ". Subject to terms and conditions.",
       tLoan: ["Loan poster", "Free · unlimited"], tCmp: ["Compare variants", "1 poster, 2-4 loans"],
       tSal: ["By salary", "Salary → car list"], tBro: ["Brochure", "Send to WhatsApp"],
       tProf: ["Complete your profile", "Your name & number go on the poster"],
@@ -107,13 +107,13 @@
       phDepRM: "Down payment (RM)", phTarget: "Target monthly instalment (RM)", phDepPct: "Down payment (%)",
       targetNote: "Enter the monthly amount the customer wants; the app works out the down payment needed.",
       rebLabel: n => `Rebate ${n} (RM)`,
-      rebNote: (m, d) => `Rebate pulled automatically from the Toyota MY promo page (${m}${d ? ", checked " + d : ""}; updated on the 1st &amp; 15th). Adjust to your branch's actual cash rebate; edits expire when the next month's promo is published.`,
+      rebNote: (m, d) => `Rebate pulled automatically from the Toyota MY promo page (${m}${d ? ", checked " + d : ""}; updated daily). Adjust to your branch's actual cash rebate; edits expire when the next month's promo is published.`,
       depNeeded: "down payment needed", noDep: m => `Even with zero down payment the instalment is only ${m} a month.`, tooLow: "Target is too low for this variant.",
       perMonth: "/month", otr: "OTR price", rebate: "Rebate", afterReb: "Price after rebate",
       insEst: n => `Estimated insurance, NCD ${n}%`, inLoan: " (included in loan)", exLoan: " (paid separately)", cIn: "included in loan", cEx: "paid separately", loanAmt: "Loan amount",
       inst: (y, r) => `Instalment ${y} yr${y > 1 ? "s" : ""} @ ${r}%`, upfront: "Upfront (down payment + insurance)",
       diff: t => `Difference ${t ? "in down payment" : "per month"}`, hiLo: " (highest vs lowest)", lowest: t => `Lowest ${t ? "down payment" : "instalment"}`,
-      insNote: d => "Insurance (estimate): comprehensive premium for a Peninsular private car, calculated automatically from the latest OTR price in Toyota Malaysia's price list" + (d ? " (checked " + d + ")" : "") + " and the motor tariff rates (by cc + RM26 per RM1,000 of price, less NCD, incl. 8% SST + RM10 stamp duty, plus 20%, rounded up to the next RM100). The amount can be edited. Prices update automatically on the 1st & 15th. Toyota does not publish premium prices; the actual premium depends on the insurer.",
+      insNote: d => "Insurance (estimate): comprehensive premium for a Peninsular private car, calculated automatically from the latest OTR price in Toyota Malaysia's price list" + (d ? " (checked " + d + ")" : "") + " and the motor tariff rates (by cc + RM26 per RM1,000 of price, less NCD, incl. 8% SST + RM10 stamp duty, plus 20%, rounded up to the next RM100). The amount can be edited. Prices update automatically every day. Toyota does not publish premium prices; the actual premium depends on the insurer.",
       pInsNote: d => "Insurance: estimated automatically from the latest OTR price in Toyota Malaysia's price list" + (d ? " (" + d + ")" : "") + " and the private-car motor tariff.",
       pCmp: n => `LOAN COMPARISON · ${n} VARIANTS`, pPkg: "TOYOTA LOAN PACKAGE", pFrom: "Monthly instalment from", pMonthly: "Monthly instalment",
       pAfter: "After rebate", pAfterS: "After rebate", pIns: " + insurance", pInsS: " + ins.", pTenure: "Tenure", pRate: "Rate",
@@ -131,13 +131,13 @@
       insEditL: n => `Insurance ${n} (RM)`, insAuto: "Auto", insEditNote: "You can edit the amount, tap Auto to go back to the estimate.",
       staleWarn: (d, n) => `⚠ Prices & rebates have not been checked automatically since ${d} (${n} days). Figures may be out of date; confirm at toyota.com.my before quoting.`,
       eg: "e.g.", from: "from",
-      broNote: "E-brochures are copies of the official toyota.com.my files; the app only adds a name & number strip (tap to WhatsApp you). Price list & MaxCheck images are official Toyota Malaysia pages for current variants, updated on the 1st & 15th. OTR prices for Peninsular, without insurance.", imgLoad: "Preparing image…", imgReady: "Image ready. Tap again to share.",
+      broNote: "E-brochures are copies of the official toyota.com.my files; the app only adds a name & number strip (tap to WhatsApp you). Price list & MaxCheck images are official Toyota Malaysia pages for current variants, updated daily. OTR prices for Peninsular, without insurance.", imgLoad: "Preparing image…", imgReady: "Image ready. Tap again to share.",
       preparing: "Preparing brochure…", failed: "Failed: ",
       salH: "By salary", salSub: "Enter gross monthly salary to get a list of suitable cars.", salIn: "Gross monthly salary (RM)",
       depPct: "Down payment (%)", ratePct: "Rate (%)", ofSal: "of salary", tags: ["Comfortable", "Moderate", "Maximum"],
       salNote: y => `Guide: <span class="tag ok">Comfortable</span> instalment ≤20% of salary, <span class="tag mid">Moderate</span> ≤25%, <span class="tag max">Maximum</span> ≤40%. Tenure ${y} years. Actual approval depends on the bank (DSR & other commitments).`,
       salNone: "No model within 40% of salary. Try a higher down payment.",
-      salReb: "Deduct rebate (auto from Toyota MY promo page)", salRebNote: (m, d) => `Prices already deduct the rebate pulled automatically from the Toyota MY promo page (${m}${d ? ", checked " + d : ""}; updated on the 1st &amp; 15th). Amounts edited in the Loan tab are used too.`,
+      salReb: "Deduct rebate (auto from Toyota MY promo page)", salRebNote: (m, d) => `Prices already deduct the rebate pulled automatically from the Toyota MY promo page (${m}${d ? ", checked " + d : ""}; updated daily). Amounts edited in the Loan tab are used too.`,
       afterRebS: "after rebate",
       accH: "Account", accSub: "This name & number appear on posters and WhatsApp messages.",
       name: "Name", phone: "Phone number", branch: "Branch (optional)", save: "Save",
@@ -206,7 +206,7 @@
   const discs = () => { const o = store.get("sa_disc", {}); return o.month === REB.month ? o.values || {} : {}; };
   const setDisc = (name, val) => store.set("sa_disc", { month: REB.month, values: { ...discs(), [name]: val } });
   // Kira satu varian ikut tetapan v (rebate tolak dari harga; insurans ikut harga OTR penuh)
-  // ---- Warna kereta (colours.json dari laman model Toyota MY; dikemas kini 1hb & 15hb) ----
+  // ---- Warna kereta (colours.json dari laman model Toyota MY; dikemas kini setiap hari) ----
   let COL = { byGrade: {}, updatedAt: "" };
   const colOverrides = () => { const o = store.get("sa_colp", {}); return o.at === COL.updatedAt ? o.v || {} : {}; };
   const setColOverride = (gName, cName, val) => store.set("sa_colp", { at: COL.updatedAt, v: { ...colOverrides(), [gName + "|" + cName]: val } });
@@ -812,7 +812,7 @@
       `\n\n${t("msgPrice")}\n${harga}\n\n${t("msgChange")}\n${t("msgCta", p.phone)}`;
   }
 
-  // Gambar PNG senarai harga & MaxCheck rasmi (docs.json + doc-images.json, dikemas kini GitHub Actions 1hb & 15hb)
+  // Gambar PNG senarai harga & MaxCheck rasmi (docs.json + doc-images.json, dikemas kini GitHub Actions setiap hari 4:00 pagi)
   let DOCS = null, DIMG = null;
   const docPages = (kind, c) => ((DOCS && DIMG && DOCS[kind] && DOCS[kind][c.id]) || []).flatMap(x => DIMG.files[x.url] || []);
   function docsRow(c) {
@@ -1108,7 +1108,7 @@
   addEventListener("hashchange", route);
   applyChrome();
   route();
-  // Ambil harga (prices.json) & rebate (rebates.json) terkini tanpa cache — dikemas kini GitHub Actions 1hb & 15hb
+  // Ambil harga (prices.json) & rebate (rebates.json) terkini tanpa cache — dikemas kini GitHub Actions setiap hari 4:00 pagi
   const getJSON = f => fetch(f + "?ts=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null);
   Promise.all([getJSON("prices.json"), getJSON("rebates.json"), getJSON("colours.json"), getJSON("colour-prices.json"), getJSON("promos.json"), getJSON("docs.json"), getJSON("doc-images.json")]).then(([pr, rb, cj, cpj, pj, dj, di]) => {
     let changed = false;

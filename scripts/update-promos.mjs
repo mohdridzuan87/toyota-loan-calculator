@@ -54,5 +54,5 @@ if (!out.length) throw new Error("Tiada gambar promosi berjaya dimuat turun; pro
 
 const prev = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : {};
 const same = JSON.stringify(prev.items) === JSON.stringify(out);
-writeFileSync(OUT, JSON.stringify({ updatedAt: same ? prev.updatedAt : new Date().toISOString().slice(0, 10), source: LIST_URL, items: out }, null, 1) + "\n");
+writeFileSync(OUT, JSON.stringify({ updatedAt: same ? prev.updatedAt : new Date(Date.now() + 8 * 36e5).toISOString().slice(0, 10), source: LIST_URL, items: out }, null, 1) + "\n");
 console.log(`${same ? "Tiada perubahan" : "DIKEMAS KINI"} · ${out.length} poster utama · gambar baharu ${got}, gagal ${failed}`);

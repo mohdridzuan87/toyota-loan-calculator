@@ -42,7 +42,7 @@ for (const [key, t] of Object.entries(raw.textOnly)) {
 const sources = Object.fromEntries([...Object.entries(raw.tables).map(([k, v]) => [k, v.pdf]), ...Object.entries(raw.textOnly).filter(([k]) => !k.startsWith("_")).map(([k, v]) => [k, v.pdf])]);
 const prev = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : {};
 const same = JSON.stringify(prev.byGrade) === JSON.stringify(byGrade);
-writeFileSync(OUT, JSON.stringify({ updatedAt: same ? prev.updatedAt : new Date().toISOString().slice(0, 10), stale: false, changedPdfs: [], sources, byGrade }, null, 1) + "\n");
+writeFileSync(OUT, JSON.stringify({ updatedAt: same ? prev.updatedAt : new Date(Date.now() + 8 * 36e5).toISOString().slice(0, 10), stale: false, changedPdfs: [], sources, byGrade }, null, 1) + "\n");
 const priced = Object.entries(byGrade).flatMap(([g, m]) => Object.entries(m).filter(([, v]) => v.price && v.avail).map(([n, v]) => `${g}: ${n} +RM${v.price}`));
 console.log(`${Object.keys(byGrade).length} varian · berbayar ${priced.length}`);
 console.log("TIADA PADANAN (" + unmatched.length + "):\n  " + (unmatched.join("\n  ") || "-"));

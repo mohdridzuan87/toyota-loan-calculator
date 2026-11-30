@@ -48,8 +48,19 @@ for (const m of html.matchAll(/window\.component_promotion_tiles__\d+\s*=\s*(\{[
 }
 if (!tiles.length) throw new Error("Tiada data promo dijumpai — struktur laman mungkin berubah; rebates.json tidak diubah.");
 
-const monthM = html.match(/\/promotions\/([a-z]+)-(\d{4})\//i);
-const month = monthM ? monthM[1][0].toUpperCase() + monthM[1].slice(1).toLowerCase() + " " + monthM[2] : "";
+// Bulan promo: ikut tajuk rasmi di laman ("DECEMBER PROMO"). Nama folder gambar hanya sandaran
+// (Toyota kadang-kadang kekalkan folder bulan lama, cth. 1 Dis 2026 masih november-2026).
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const myt = new Date(Date.now() + 8 * 36e5); // waktu Malaysia
+const titleM = html.match(new RegExp("\\b(" + MONTHS.join("|") + ")\\s+PROMO\\b", "i"));
+const pathM = html.match(/\/promotions\/([a-z]+)-(\d{4})\//i);
+let month = pathM ? pathM[1][0].toUpperCase() + pathM[1].slice(1).toLowerCase() + " " + pathM[2] : "";
+if (titleM) {
+  const m = MONTHS.findIndex(x => x.toLowerCase() === titleM[1].toLowerCase());
+  let y = myt.getUTCFullYear(); const gap = m - myt.getUTCMonth(); // promo Disember yang masih berjalan pada Januari = tahun lepas, dan sebaliknya
+  if (gap > 6) y--; else if (gap < -6) y++;
+  month = MONTHS[m] + " " + y;
+}
 
 const byGrade = {}, raw = [], unmapped = [];
 for (const l of tiles) {
@@ -65,6 +76,6 @@ for (const l of tiles) {
 
 const prev = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : {};
 const same = prev.month === month && JSON.stringify(prev.byGrade) === JSON.stringify(byGrade);
-const out = { month, source: SRC, updatedAt: same ? prev.updatedAt : new Date().toISOString().slice(0, 10), byGrade, raw, unmapped };
+const out = { month, source: SRC, updatedAt: same ? prev.updatedAt : myt.toISOString().slice(0, 10), byGrade, raw, unmapped };
 writeFileSync(OUT, JSON.stringify(out, null, 2) + "\n");
 console.log(`${same ? "Tiada perubahan" : "DIKEMAS KINI"} · ${month} · ${Object.keys(byGrade).length} varian · tidak dipetakan: ${unmapped.join(", ") || "-"}`);

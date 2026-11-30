@@ -2,8 +2,12 @@ name: Kemas kini poster promosi Toyota
 
 on:
   schedule:
-    - cron: "30 1 */3 * *"   # setiap 3 hari, 9:30 pagi waktu Malaysia
+    - cron: "0 20 * * *"   # setiap hari 4:00 pagi waktu Malaysia (sandaran; pencetus laptop: Toyota Loan App 0400)
   workflow_dispatch:
+
+concurrency:
+  group: kemas-kini-data   # satu kemas kini pada satu masa (elak push bertembung)
+  cancel-in-progress: false
 
 permissions:
   contents: write

@@ -78,7 +78,7 @@ const out = { source: { priceList: PRICE_SRC, maxcheck: MAXCHECK_SRC }, priceLis
 
 const prev = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : {};
 const same = JSON.stringify(prev.priceList) === JSON.stringify(out.priceList) && JSON.stringify(prev.maxcheck) === JSON.stringify(out.maxcheck);
-out.updatedAt = same && prev.updatedAt ? prev.updatedAt : new Date().toISOString().slice(0, 10);
+out.updatedAt = same && prev.updatedAt ? prev.updatedAt : new Date(Date.now() + 8 * 36e5).toISOString().slice(0, 10);
 writeFileSync(OUT, JSON.stringify(out, null, 1) + "\n");
 const miss = CARS.filter(c => !maxcheck[c.id] || !priceList[c.id]).map(c => c.id + (maxcheck[c.id] ? "" : "(maxcheck)") + (priceList[c.id] ? "" : "(harga)"));
 console.log(`${same ? "Tiada perubahan" : "DIKEMAS KINI"} · harga ${Object.keys(priceList).length}/${CARS.length} model · MaxCheck ${Object.keys(maxcheck).length}/${CARS.length} · tiada: ${miss.join(", ") || "-"}`);
