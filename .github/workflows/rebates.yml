@@ -29,6 +29,7 @@ jobs:
       - name: Semak PDF harga warna (versi baharu?)
         run: node scripts/check-colour-pdfs.mjs
       - name: Rebate (monthly-promo)
+        id: rebate
         run: node scripts/update-rebates.mjs
       - name: PDF MaxCheck & senarai harga
         run: node scripts/update-docs.mjs
@@ -47,8 +48,8 @@ jobs:
           git commit -m "Harga, rebate & warna Toyota dikemas kini automatik"
           git pull --rebase origin main
           git push
-      - name: Maklum jika gambar gagal
-        if: steps.docimg.outcome == 'failure'
+      - name: Maklum jika gambar gagal atau rebate tidak dapat dibaca
+        if: steps.docimg.outcome == 'failure' || steps.rebate.outputs.warn == '1'
         run: |
-          echo "::error::Gambar senarai harga/MaxCheck ada ralat; lihat langkah Gambar PNG"
+          echo "::error::Semak langkah Rebate atau Gambar PNG (data lain sudah dikemas kini)"
           exit 1

@@ -1,6 +1,6 @@
 // Kemas kini rebates.json dari laman promo bulanan Toyota Malaysia.
 // Dijalankan oleh GitHub Actions setiap hari (.github/workflows/rebates.yml) atau manual: node scripts/update-rebates.mjs
-import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, appendFileSync } from "node:fs";
 
 const SRC = "https://www.toyota.com.my/en/promotions/monthly-promo.html";
 const OUT = new URL("../rebates.json", import.meta.url);
@@ -62,16 +62,26 @@ if (titleM) {
   month = MONTHS[m] + " " + y;
 }
 
-const byGrade = {}, raw = [], unmapped = [];
+// Nilai promo ikut LABEL ("Promo worth up to" / "Promo from"): Toyota kadang-kadang letak dalam medan ansuran (cth. New Yaris, Dis 2026).
+// "Service Voucher" (cth. Hiace) bukan rebate tunai, tidak ditolak daripada harga.
+const isPromo = s => /promo/i.test(s || ""), isVoucher = s => /voucher/i.test(s || "");
+const promoOf = l => {
+  if (isVoucher(l.discountAmount) || isVoucher(l.discountLabel) || isVoucher(l.installmentsLabel)) return { label: l.discountLabel, text: l.discountAmount, amount: 0 };
+  if (num(l.discountAmount)) return { label: l.discountLabel, text: l.discountAmount, amount: num(l.discountAmount) };
+  if (isPromo(l.installmentsLabel)) return { label: l.installmentsLabel, text: l.installmentsAmount, amount: num(l.installmentsAmount) };
+  return { label: l.discountLabel, text: l.discountAmount, amount: 0 };
+};
+const byGrade = {}, raw = [], unmapped = [], missed = [];
 for (const l of tiles) {
   const key = norm(l.title);
-  let amount = num(l.discountAmount);
+  const promo = promoOf(l); let amount = promo.amount;
   // Jika syarat sebut rebate tunai (cth. "RM3,500 rebate"), guna nilai tunai tertinggi
   const cash = [...String(l.conditionsText || "").matchAll(/RM\s?([\d,]+)\s*(?:cash\s*)?rebate/gi)].map(x => +x[1].replace(/,/g, ""));
   if (cash.length) amount = Math.max(...cash);
-  raw.push({ title: l.title, label: (l.discountLabel || "").trim(), amount: l.discountAmount, conditions: l.conditionsText || "", used: amount });
+  raw.push({ title: l.title, label: (promo.label || "").trim(), amount: (promo.text || "").trim(), conditions: l.conditionsText || "", used: amount });
   if (MAP[key]) for (const g of MAP[key]) byGrade[g] = amount;
   else unmapped.push(l.title);
+  if (!amount && !isVoucher(JSON.stringify([l.discountAmount, l.discountLabel, l.installmentsLabel]))) missed.push(l.title);
 }
 
 const prev = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : {};
@@ -79,3 +89,9 @@ const same = prev.month === month && JSON.stringify(prev.byGrade) === JSON.strin
 const out = { month, source: SRC, updatedAt: same ? prev.updatedAt : myt.toISOString().slice(0, 10), byGrade, raw, unmapped };
 writeFileSync(OUT, JSON.stringify(out, null, 2) + "\n");
 console.log(`${same ? "Tiada perubahan" : "DIKEMAS KINI"} · ${month} · ${Object.keys(byGrade).length} varian · tidak dipetakan: ${unmapped.join(", ") || "-"}`);
+// Model dalam senarai promo tetapi nilainya tidak dapat dibaca, atau tajuk tidak dikenali: beritahu (langkah akhir workflow gagal -> e-mel)
+const warn = [...missed.map(x => "tiada nilai: " + x), ...unmapped.map(x => "tidak dipetakan: " + x)];
+if (warn.length) {
+  console.log("::warning::Rebate perlu disemak - " + warn.join("; "));
+  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, "warn=1\n");
+}

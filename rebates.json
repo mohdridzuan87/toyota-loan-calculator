@@ -7,8 +7,8 @@
     "Vios 1.5 HEV GR Sport": 12000,
     "Vios 1.5E AT": 12000,
     "Vios 1.5G AT": 12000,
-    "Yaris 1.5E AT": 0,
-    "Yaris 1.5G AT": 0,
+    "Yaris 1.5E AT": 7500,
+    "Yaris 1.5G AT": 7500,
     "Corolla Cross 1.8V AT": 13000,
     "Corolla Cross HEV": 13000,
     "Corolla Cross HEV GR Sport": 13000,
@@ -56,10 +56,10 @@
     },
     {
       "title": "NEW YARIS",
-      "label": "",
-      "amount": "",
+      "label": "Promo worth up to",
+      "amount": "RM7,500*",
       "conditions": "",
-      "used": 0
+      "used": 7500
     },
     {
       "title": "COROLLA CROSS",
