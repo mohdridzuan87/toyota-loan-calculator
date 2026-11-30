@@ -2,7 +2,8 @@ name: Kemas kini harga & rebate Toyota
 
 on:
   schedule:
-    - cron: "0 20 * * *"   # setiap hari 4:00 pagi waktu Malaysia (sandaran; pencetus laptop: Toyota Loan App 0400)
+    - cron: "10 16 * * *"   # setiap hari 12:10 pagi waktu Malaysia (sandaran; pencetus laptop: Toyota Loan App Update)
+    - cron: "50 21 * * *"   # setiap hari 5:50 pagi waktu Malaysia
   workflow_dispatch:
 
 concurrency:
