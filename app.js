@@ -42,7 +42,7 @@
       rebNote: (m, d) => `Rebate automatik dari laman promo Toyota MY (${m}${d ? ", disemak " + d : ""}; dikemas kini setiap 1hb &amp; 15hb). Boleh ubah ikut rebate tunai sebenar dari cawangan; nilai diubah tamat bila promo bulan baru keluar.`,
       depNeeded: "deposit diperlukan", noDep: m => `Tanpa deposit pun ansuran cuma ${m} sebulan.`, tooLow: "Sasaran terlalu rendah untuk varian ini.",
       perMonth: "/bulan", otr: "Harga OTR", rebate: "Rebate", afterReb: "Harga selepas rebate",
-      insEst: n => `Insurans anggaran (NCD ${n}%)`, inLoan: " · termasuk dalam loan", exLoan: " · bayar berasingan", cIn: "termasuk dalam loan", cEx: "bayar berasingan", loanAmt: "Jumlah loan",
+      insEst: n => `Insurans anggaran, NCD ${n}%`, inLoan: " (termasuk dalam loan)", exLoan: " (bayar berasingan)", cIn: "termasuk dalam loan", cEx: "bayar berasingan", loanAmt: "Jumlah loan",
       inst: (y, r) => `Ansuran ${y} tahun @ ${r}%`, upfront: "Bayaran awal (deposit + insurans)",
       diff: t => `Beza ${t ? "deposit" : "sebulan"}`, hiLo: " (tertinggi vs terendah)", lowest: t => `${t ? "Deposit" : "Ansuran"} terendah`,
       insNote: d => "Insurans (anggaran): premium komprehensif kereta persendirian Semenanjung, dikira automatik daripada harga OTR terkini senarai harga Toyota Malaysia" + (d ? " (disemak " + d + ")" : "") + " dan kadar tarif motor (cc + RM26 setiap RM1,000 harga, tolak NCD, termasuk SST 8% + duti setem RM10, tambah 20%, dibundar ke atas kepada RM100). Jumlah boleh diubah sendiri. Harga dikemas kini automatik 1hb & 15hb. Toyota tidak menerbitkan harga premium; harga sebenar ikut syarikat insurans.",
@@ -75,7 +75,7 @@
       name: "Nama", phone: "Nombor telefon", branch: "Cawangan (pilihan)", save: "Simpan",
       accNote: "Data disimpan dalam pelayar telefon ini sahaja, tidak dihantar ke mana-mana pelayan.", savedProf: "Profil disimpan",
       cTitle: "ANGGARAN LOAN", cSub: "Bandingkan ansuran bulanan setiap varian", cMixed: "Anggaran Loan Toyota",
-      cPrice: "Harga kenderaan (OTR)", cColour: "Harga warna premium", cReb: "Rebate", cDep: "Deposit (selepas rebate)", cBook: "Booking deposit", bookL: "Booking deposit (RM)", bookNote: "Sebahagian bayaran awal customer: tolak daripada baki bayaran awal. Jumlah loan & ansuran tidak berubah.", upBal: "Baki bayaran awal (selepas booking)", upTotal: "Jumlah bayaran awal", bookOver: m => `Booking melebihi bayaran awal sebanyak ${m}.`, cIns: "Insurans (anggaran)", cLoan: "Jumlah loan (anggaran)", cRate: "Kadar faedah (anggaran)",
+      cPrice: "Harga kenderaan (OTR)", cColour: "Harga warna premium", cReb: "Rebate", cDep: "Deposit (selepas rebate)", cBook: "Booking deposit", bookL: "Booking deposit (RM)", bookNote: "Sebahagian bayaran awal customer: tolak daripada baki bayaran awal. Jumlah loan & ansuran tidak berubah.", upBal: "Baki bayaran awal (selepas booking)", upTotal: "Jumlah bayaran awal", bookOver: m => `Booking melebihi bayaran awal sebanyak ${m}.`, cIns: "Insurans anggaran", cLoan: "Jumlah loan (anggaran)", cRate: "Kadar faedah (anggaran)",
       cLow: "Ansuran bulanan", cMonth: "/bulan", cYears: n => n + " Tahun", cLowest: "Terendah",
       fElig: "Nak tahu layak atau tidak? Hantar mesej kepada saya hari ini.", fContact: "Semakan kelayakan percuma", fWA: ["Sembang di","WhatsApp"],
       pDisc: "Angka adalah anggaran dan tertakluk pada kelulusan serta terma bank. Kadar dan harga boleh berubah tanpa notis. Semenanjung Malaysia sahaja.",
@@ -110,7 +110,7 @@
       rebNote: (m, d) => `Rebate pulled automatically from the Toyota MY promo page (${m}${d ? ", checked " + d : ""}; updated on the 1st &amp; 15th). Adjust to your branch's actual cash rebate; edits expire when the next month's promo is published.`,
       depNeeded: "down payment needed", noDep: m => `Even with zero down payment the instalment is only ${m} a month.`, tooLow: "Target is too low for this variant.",
       perMonth: "/month", otr: "OTR price", rebate: "Rebate", afterReb: "Price after rebate",
-      insEst: n => `Estimated insurance (NCD ${n}%)`, inLoan: " · included in loan", exLoan: " · paid separately", cIn: "included in loan", cEx: "paid separately", loanAmt: "Loan amount",
+      insEst: n => `Estimated insurance, NCD ${n}%`, inLoan: " (included in loan)", exLoan: " (paid separately)", cIn: "included in loan", cEx: "paid separately", loanAmt: "Loan amount",
       inst: (y, r) => `Instalment ${y} yr${y > 1 ? "s" : ""} @ ${r}%`, upfront: "Upfront (down payment + insurance)",
       diff: t => `Difference ${t ? "in down payment" : "per month"}`, hiLo: " (highest vs lowest)", lowest: t => `Lowest ${t ? "down payment" : "instalment"}`,
       insNote: d => "Insurance (estimate): comprehensive premium for a Peninsular private car, calculated automatically from the latest OTR price in Toyota Malaysia's price list" + (d ? " (checked " + d + ")" : "") + " and the motor tariff rates (by cc + RM26 per RM1,000 of price, less NCD, incl. 8% SST + RM10 stamp duty, plus 20%, rounded up to the next RM100). The amount can be edited. Prices update automatically on the 1st & 15th. Toyota does not publish premium prices; the actual premium depends on the insurer.",
@@ -143,7 +143,7 @@
       name: "Name", phone: "Phone number", branch: "Branch (optional)", save: "Save",
       accNote: "Data is stored in this phone's browser only and never sent to any server.", savedProf: "Profile saved",
       cTitle: "LOAN ESTIMATE", cSub: "Compare the monthly instalment of each variant", cMixed: "Toyota Loan Estimate",
-      cPrice: "Vehicle price (OTR)", cColour: "Premium colour price", cReb: "Rebate", cDep: "Down payment (after rebate)", cBook: "Booking deposit", bookL: "Booking deposit (RM)", bookNote: "Part of the customer's upfront payment: deducted from the upfront balance. Loan amount & instalment do not change.", upBal: "Upfront balance (after booking)", upTotal: "Total upfront", bookOver: m => `Booking exceeds the upfront payment by ${m}.`, cIns: "Insurance (est.)", cLoan: "Loan amount (est.)", cRate: "Interest rate (est.)",
+      cPrice: "Vehicle price (OTR)", cColour: "Premium colour price", cReb: "Rebate", cDep: "Down payment (after rebate)", cBook: "Booking deposit", bookL: "Booking deposit (RM)", bookNote: "Part of the customer's upfront payment: deducted from the upfront balance. Loan amount & instalment do not change.", upBal: "Upfront balance (after booking)", upTotal: "Total upfront", bookOver: m => `Booking exceeds the upfront payment by ${m}.`, cIns: "Est. insurance", cLoan: "Loan amount (est.)", cRate: "Interest rate (est.)",
       cLow: "Monthly instalment", cMonth: "/month", cYears: n => n + (n === 1 ? " Year" : " Years"), cLowest: "Lowest",
       fElig: "Curious if you qualify? Send me a message today.", fContact: "Free eligibility check", fWA: ["Chat on","WhatsApp"],
       pDisc: "Figures are estimates, subject to bank approval and terms. Rates and prices may change without notice. Peninsular Malaysia only.",
@@ -636,7 +636,7 @@
         [t("cPrice"), RM(r.g.basePrice != null ? r.g.basePrice : r.g.price)],
         ...(colRow ? [[t("cColour"), cPrice ? "+" + RM(cPrice) : "-"]] : []),
         [t("cReb"), RM(r.reb)], ...(bookRow ? [[t("cBook"), RM(v.booking)]] : []), [t("cDep"), RM(r.dep)],
-        [t("cIns") + (v.ncd ? " · NCD " + v.ncd + "%" : "") + " · " + t(v.insIn ? "cIn" : "cEx"), RM(r.ins.total)], [t("cLoan"), RM(r.fin), "hi"], [t("cRate"), v.rate + "%"]
+        [t("cIns") + (v.ncd ? ", NCD " + v.ncd + "%" : "") + " (" + t(v.insIn ? "cIn" : "cEx") + ")", RM(r.ins.total)], [t("cLoan"), RM(r.fin), "hi"], [t("cRate"), v.rate + "%"]
       ];
       const tx = x + 32 * k, tr = x + cw - 32 * k, ty = imgTop + imgH, rh = 54 * k;
       rowsT.forEach(([lab, val, hi], j) => {
