@@ -1,0 +1,251 @@
+{
+ "updatedAt": "2026-11-30",
+ "files": {
+  "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/vios-hev/july-2026/1.0-pm(ip)-vios.pdf": [
+   {
+    "src": "66c9330a07-1.png",
+    "label": ""
+   }
+  ],
+  "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/periodic-maintenance/july-2026/vios-july-2026.pdf": [
+   {
+    "src": "97c11ff0fa-1.png",
+    "label": "Petrol",
+    "title": "VIOS 1.5G / 1.5E (Auto)"
+   }
+  ],
+  "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/periodic-maintenance/july-2026/vios-hev-july-2026.pdf": [
+   {
+    "src": "94eb31a40b-1.png",
+    "label": "HEV",
+    "title": "Vios 1.5 HEV (Auto)"
+   }
+  ],
+  "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/yaris/november-2026/1.0-pm(ipte)-yaris-price-list.pdf": [
+   {
+    "src": "4aaaea17f3-1.png",
+    "label": ""
+   }
+  ],
+  "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/periodic-maintenance/july-2026/yaris-july-2026.pdf": [
+   {
+    "src": "fadfdb1c75-2.png",
+    "label": "",
+    "title": "VIOS / YARIS 1.5S / 1.5GX / 1.5G / 1.5E / 1.5J (Auto)"
+   }
+  ],
+  "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/toyota-yaris-cros-and-hev/july-2026/1.0-pm(ip)-yaris-cross.pdf": [
+   {
+    "src": "4ef137489b-1.png",
+    "label": ""
+   }
+  ],
+  "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/periodic-maintenance/july-2026/yaris-cross-hev-july-2026.pdf": [
+   {
+    "src": "f317cecb3a-1.png",
+    "label": "HEV",
+    "title": "598.00 YARIS CROSS 1.5 HEV AUTO"
+   }
+  ],
+  "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/periodic-maintenance/july-2026/yaris-cross-bsuv-july-2026.pdf": [
+   {
+    "src": "8b548fc527-1.png",
+    "label": "Petrol",
+    "title": "598.00 YARIS CROSS 1.5 AUTO"
+   }
+  ],
+  "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/corolla/july-2026/1.0-pm-(ipte)-corolla.pdf": [
+   {
+    "src": "f0f110a28f-1.png",
+    "label": ""
+   }
+  ],
+  "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/periodic-maintenance/july-2026/corolla-altis-july-2026.pdf": [
+   {
+    "src": "f2018e5bdb-1.png",
+    "label": "Altis",
+    "title": "COROLLA ALTIS 1.8G/1.8E (CVT)"
+   }
+  ],
+  "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/periodic-maintenance/july-2026/corolla-gr-sport-july-2026.pdf": [
+   {
+    "src": "fbbc98706b-1.png",
+    "label": "GR Sport",
+    "title": "Age (Month) or Odometer Reading (*whichever comes first) COROLLA GR-S 1.8G"
+   }
+  ],
+  "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/corolla-cross/july-2026/v2/1.0-pm(ip)-corolla-cross-price-list.pdf": [
+   {
+    "src": "f7fd1751e3-1.png",
+    "label": ""
+   }
+  ],
+  "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/periodic-maintenance/july-2026/corolla-cross-july-2026.pdf": [
+   {
+    "src": "a1a9b9f0ae-1.png",
+    "label": "Petrol",
+    "title": "COROLLA CROSS 1.8V/1.8G (AUTO)"
+   }
+  ],
+  "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/periodic-maintenance/july-2026/corolla-cross-hev-july-2026.pdf": [
+   {
+    "src": "b26713f040-1.png",
+    "label": "HEV",
+    "title": "COROLLA CROSS 1.8 HEV (AUTO)"
+   }
+  ],
+  "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/camry-hev-and-ice/july-2026/1.0-pm-(ipte)-camry.pdf": [
+   {
+    "src": "0795057555-1.png",
+    "label": ""
+   }
+  ],
+  "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/periodic-maintenance/july-2026/camry-july-2026.pdf": [
+   {
+    "src": "46bd8c7814-1.png",
+    "label": "Petrol",
+    "title": "COMPULSORY 1ST SERVICE CAMRY 2.5V AT"
+   }
+  ],
+  "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/periodic-maintenance/july-2026/camry-hev-july-2026.pdf": [
+   {
+    "src": "ba89a74781-1.png",
+    "label": "HEV",
+    "title": "718.00 CAMRY 2.5 HEV (Auto)"
+   }
+  ],
+  "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/veloz/july-2026/1.0-pm-veloz-price-list.pdf": [
+   {
+    "src": "240595feb6-1.png",
+    "label": ""
+   }
+  ],
+  "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/periodic-maintenance/july-2026/veloz-july-2026.pdf": [
+   {
+    "src": "d444378311-1.png",
+    "label": "",
+    "title": "VELOZ 1.5 (Auto)"
+   }
+  ],
+  "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/zenix/july-2026/1.0-pm-(ipte)-innova-zenix.pdf": [
+   {
+    "src": "b9946b794a-1.png",
+    "label": ""
+   }
+  ],
+  "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/periodic-maintenance/july-2026/innova-zenix-hev-july-2026.pdf": [
+   {
+    "src": "b130b657f3-1.png",
+    "label": "HEV",
+    "title": "Innova Zenix 2.0V HEV"
+   }
+  ],
+  "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/fortuner/july-2026/v4/1.0-pm-(ipte)-fortuner-price-list.pdf": [
+   {
+    "src": "9859a3fdab-1.png",
+    "label": ""
+   }
+  ],
+  "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/periodic-maintenance/july-2026/fortuner-july-2026.pdf": [
+   {
+    "src": "59b3531c4d-3.png",
+    "label": "2.7 Auto",
+    "title": "FORTUNER 2.7SRZ / 2.7 (Petrol Auto)"
+   },
+   {
+    "src": "59b3531c4d-8.png",
+    "label": "2.4 Auto",
+    "title": "1 FORTUNER 2.4VRZ / 2.4 (Diesel Auto)"
+   },
+   {
+    "src": "59b3531c4d-9.png",
+    "label": "2.8 Auto",
+    "title": "TOTAL AMOUNT FORTUNER 2.8 (Diesel Auto)"
+   }
+  ],
+  "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/hilux/july-2026/v3/1.0-pm-(ipte)-hilux-price-list.pdf": [
+   {
+    "src": "069b2fbb0e-1.png",
+    "label": ""
+   }
+  ],
+  "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/periodic-maintenance/july-2026/hilux-july-2026.pdf": [
+   {
+    "src": "b5bf98de3e-1.png",
+    "label": "2.4/2.8 Auto",
+    "title": "Note: ** This package price applicable for Hilux models launched after September 2020. HILUX 2.4G / 2.8G / 2.8 / 2.4V / 2.4E (Diesel Auto)"
+   },
+   {
+    "src": "b5bf98de3e-2.png",
+    "label": "2.4 Manual",
+    "title": "Note: ** This package price applicable for Hilux models launched after September 2020. HILUX 2.4 / 2.4 STD / 2.4G (Diesel Manual)"
+   }
+  ],
+  "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/periodic-maintenance/july-2026/hilux-grs-july-2026.pdf": [
+   {
+    "src": "41cef40701-1.png",
+    "label": "GR Sport",
+    "title": "HILUX 2.8 GR-S (Diesel Auto)"
+   }
+  ],
+  "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/hiace/july-2026/v2/1.0-pm-hiace-pv-price-list.pdf": [
+   {
+    "src": "9b9c820f53-1.png",
+    "label": ""
+   }
+  ],
+  "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/periodic-maintenance/july-2026/hiace-july-2026.pdf": [
+   {
+    "src": "ce9d314e49-5.png",
+    "label": "",
+    "title": "216.10 HIACE PANEL VAN 3.0 D (Diesel Manual)"
+   }
+  ],
+  "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/harrier-hev/november-2026/1.0-pm-ipte-cpte-harrier.pdf": [
+   {
+    "src": "63f9286d64-1.png",
+    "label": ""
+   }
+  ],
+  "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/periodic-maintenance/july-2026/harrier-hev-july-2026.pdf": [
+   {
+    "src": "07ff84cfca-1.png",
+    "label": "HEV",
+    "title": "788.00 HARRIER HEV"
+   }
+  ],
+  "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/alphard/august-2026/1.0-pm-toyota-alphard-price-list.pdf": [
+   {
+    "src": "ee3c5c10b8-1.png",
+    "label": ""
+   }
+  ],
+  "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/periodic-maintenance/july-2026/alphard-july-2026.pdf": [
+   {
+    "src": "44a54b71fe-4.png",
+    "label": "",
+    "title": "ALPHARD 2.4 EXECUTIVE LOUNGE (Auto)"
+   }
+  ],
+  "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/vellfire/august-2026/1.0-pm-toyota-vellfire-price-list.pdf": [
+   {
+    "src": "761372cfd0-1.png",
+    "label": ""
+   }
+  ],
+  "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/periodic-maintenance/july-2026/vellfire-july-2026.pdf": [
+   {
+    "src": "2da33a9d36-2.png",
+    "label": "2.5",
+    "title": "VELLFIRE 2.5 (Auto)"
+   }
+  ],
+  "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/periodic-maintenance/july-2026/vellfire-hev-july-2026.pdf": [
+   {
+    "src": "1697440922-1.png",
+    "label": "HEV",
+    "title": "738.00 VELLFIRE 2.5 HEV (EXECUTIVE LOUNGE)"
+   }
+  ]
+ }
+}

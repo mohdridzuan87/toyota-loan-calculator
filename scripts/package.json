@@ -1,0 +1,10 @@
+{
+  "name": "sa-toolkit-scripts",
+  "private": true,
+  "type": "module",
+  "description": "Alat bina sahaja (bukan sebahagian app): PDF rasmi -> PNG",
+  "dependencies": {
+    "mupdf": "1.28.6",
+    "sharp": "0.35.5"
+  }
+}

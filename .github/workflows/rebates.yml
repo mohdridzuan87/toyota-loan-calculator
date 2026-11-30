@@ -26,11 +26,22 @@ jobs:
         run: node scripts/update-rebates.mjs
       - name: PDF MaxCheck & senarai harga
         run: node scripts/update-docs.mjs
+      - name: Gambar PNG senarai harga & MaxCheck (WhatsApp)
+        id: docimg
+        continue-on-error: true   # kegagalan gambar tidak menghalang kemas kini harga
+        run: |
+          npm ci --prefix scripts
+          node scripts/update-doc-images.mjs
       - name: Commit jika berubah
         run: |
-          if git diff --quiet -- prices.json rebates.json colours.json colour-prices.json docs.json assets/cars/col; then echo "Tiada perubahan"; exit 0; fi
+          git add -A prices.json rebates.json colours.json colour-prices.json docs.json doc-images.json assets/cars/col assets/docs
+          if git diff --cached --quiet; then echo "Tiada perubahan"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add prices.json rebates.json colours.json colour-prices.json docs.json assets/cars/col
           git commit -m "Harga, rebate & warna Toyota dikemas kini automatik"
           git push
+      - name: Maklum jika gambar gagal
+        if: steps.docimg.outcome == 'failure'
+        run: |
+          echo "::error::Gambar senarai harga/MaxCheck ada ralat; lihat langkah Gambar PNG"
+          exit 1

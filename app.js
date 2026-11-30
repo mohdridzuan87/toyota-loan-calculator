@@ -58,12 +58,12 @@
       msgLink: (c, u) => `Ini e-brochure rasmi Toyota ${c}:\n${u}`, msgNoLink: c => `Ini e-brochure rasmi Toyota ${c}.`,
       msgPrice: "Harga OTR (Semenanjung, tanpa insurans):", msgChange: "*Harga boleh berubah bila-bila masa.",
       msgCta: ph => `Nak pandu uji atau kira loan? WhatsApp saya: ${ph}`,
-      broH: "Brochure rasmi", broSub: "<b>PDF</b>: e-brochure rasmi siap nama & nombor awak, kongsi terus ke WhatsApp. <b>Pautan</b>: hantar pautan + harga ke nombor pelanggan.",
+      broH: "Brochure rasmi", broSub: "<b>PDF</b>: e-brochure rasmi siap nama & nombor awak, kongsi terus ke WhatsApp. <b>Senarai harga & MaxCheck</b>: tekan butang WhatsApp untuk kongsi terus sebagai gambar.",
       docMax: "MaxCheck (servis berkala)", docPrice: "Senarai harga",
       insEditL: n => `Insurans ${n} (RM)`, insAuto: "Auto", insEditNote: "Boleh ubah jumlah tekan Auto untuk kembali ke anggaran.",
       staleWarn: (d, n) => `⚠ Harga & rebate tidak disemak automatik sejak ${d} (${n} hari). Angka mungkin sudah lapuk; sahkan di toyota.com.my sebelum beri sebut harga.`,
-      custWA: "Nombor WhatsApp pelanggan (untuk Pautan)", eg: "cth.", from: "dari",
-      broNote: "E-brochure ialah salinan fail rasmi toyota.com.my; app hanya tambah jalur nama & nombor (boleh ditekan terus ke WhatsApp awak). Harga OTR Semenanjung, tanpa insurans.",
+      eg: "cth.", from: "dari",
+      broNote: "E-brochure ialah salinan fail rasmi toyota.com.my; app hanya tambah jalur nama & nombor (boleh ditekan terus ke WhatsApp awak). Gambar senarai harga & MaxCheck ialah halaman rasmi Toyota Malaysia untuk varian semasa, dikemas kini 1hb & 15hb. Harga OTR Semenanjung, tanpa insurans.", imgLoad: "Menyediakan gambar…", imgReady: "Gambar siap. Tekan sekali lagi untuk kongsi.",
       preparing: "Menyediakan brochure…", failed: "Gagal: ",
       salH: "Ikut gaji", salSub: "Masukkan gaji kasar sebulan, dapat senarai kereta yang sesuai.", salIn: "Gaji kasar sebulan (RM)",
       depPct: "Deposit (%)", ratePct: "Kadar (%)", ofSal: "gaji", tags: ["Selesa", "Sederhana", "Maksimum"],
@@ -126,12 +126,12 @@
       msgLink: (c, u) => `Here is the official Toyota ${c} e-brochure:\n${u}`, msgNoLink: c => `Here is the official Toyota ${c} e-brochure.`,
       msgPrice: "OTR price (Peninsular, without insurance):", msgChange: "*Prices may change at any time.",
       msgCta: ph => `Keen on a test drive or a loan calculation? Message me: ${ph}`,
-      broH: "Official brochures", broSub: "<b>PDF</b>: official e-brochure with your name & number, share straight to WhatsApp. <b>Link</b>: send the link + prices to the customer's number.",
+      broH: "Official brochures", broSub: "<b>PDF</b>: official e-brochure with your name & number, share straight to WhatsApp. <b>Price list & MaxCheck</b>: tap the WhatsApp button to share directly as an image.",
       docMax: "MaxCheck (periodic service)", docPrice: "Price list",
       insEditL: n => `Insurance ${n} (RM)`, insAuto: "Auto", insEditNote: "You can edit the amount, tap Auto to go back to the estimate.",
       staleWarn: (d, n) => `⚠ Prices & rebates have not been checked automatically since ${d} (${n} days). Figures may be out of date; confirm at toyota.com.my before quoting.`,
-      custWA: "Customer's WhatsApp number (for Link)", eg: "e.g.", from: "from",
-      broNote: "E-brochures are copies of the official toyota.com.my files; the app only adds a name & number strip (tap to WhatsApp you). OTR prices for Peninsular, without insurance.",
+      eg: "e.g.", from: "from",
+      broNote: "E-brochures are copies of the official toyota.com.my files; the app only adds a name & number strip (tap to WhatsApp you). Price list & MaxCheck images are official Toyota Malaysia pages for current variants, updated on the 1st & 15th. OTR prices for Peninsular, without insurance.", imgLoad: "Preparing image…", imgReady: "Image ready. Tap again to share.",
       preparing: "Preparing brochure…", failed: "Failed: ",
       salH: "By salary", salSub: "Enter gross monthly salary to get a list of suitable cars.", salIn: "Gross monthly salary (RM)",
       depPct: "Down payment (%)", ratePct: "Rate (%)", ofSal: "of salary", tags: ["Comfortable", "Moderate", "Maximum"],
@@ -815,37 +815,50 @@
     return new File([out], fname, { type: "application/pdf" });
   }
 
-  function brosurMsg(c, withLink) {
+  function brosurMsg(c) {
     const p = profile();
     const harga = c.grades.map(g => `• ${g[0]}: ${RM(g[2])}`).join("\n");
     return `${t("msgHi", p.name, p.branch)}\n\n` +
-      (withLink ? t("msgLink", c.name, BROCH[c.id] ? BROCH[c.id][1] : c.url) : t("msgNoLink", c.name)) +
+      t("msgNoLink", c.name) +
       `\n\n${t("msgPrice")}\n${harga}\n\n${t("msgChange")}\n${t("msgCta", p.phone)}`;
   }
 
-  // PDF MaxCheck & senarai harga rasmi (docs.json, dikemas kini GitHub Actions 1hb & 15hb)
-  let DOCS = null;
+  // Gambar PNG senarai harga & MaxCheck rasmi (docs.json + doc-images.json, dikemas kini GitHub Actions 1hb & 15hb)
+  let DOCS = null, DIMG = null;
+  const docPages = (kind, c) => ((DOCS && DIMG && DOCS[kind] && DOCS[kind][c.id]) || []).flatMap(x => DIMG.files[x.url] || []);
   function docsRow(c) {
-    if (!DOCS) return "";
-    const a = (x, cls, tl) => `<a class="${cls}" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label || tl)}</a>`;
-    const mc = (DOCS.maxcheck || {})[c.id] || [], pl = (DOCS.priceList || {})[c.id] || [];
-    return (mc.length ? `<div class="docs"><span>${t("docMax")}</span>${mc.map(x => a(x, "mc", "PDF")).join("")}</div>` : "") +
-      (pl.length ? `<div class="docs" style="border:0;padding-top:0"><span>${t("docPrice")}</span>${pl.map(x => a({ url: x.url, label: "PDF" }, "pl", "PDF")).join("")}</div>` : "");
+    const row = (kind, title, first) => {
+      const pg = docPages(kind, c); if (!pg.length) return "";
+      const fn = p => ("Toyota " + c.name + " - " + (kind === "maxcheck" ? "MaxCheck" : lang === "en" ? "Price List" : "Senarai Harga") + (p.label ? " " + p.label : "")).replace(/[\\/:*?"<>|]+/g, "-");
+      return `<div class="docs"${first ? "" : ' style="border:0;padding-top:0"'}><span>${title}</span>${pg.map(p => `<button type="button" class="btn wa docimg" data-src="assets/docs/${esc(p.src)}" data-fn="${esc(fn(p))}" aria-label="WhatsApp ${esc(fn(p))}">${WA_ICON}${esc(p.label || "WhatsApp")}</button>`).join("")}</div>`;
+    };
+    const pl = row("priceList", t("docPrice"), true);
+    return pl + row("maxcheck", t("docMax"), !pl);
+  }
+  // Kongsi gambar terus (share sheet -> WhatsApp). Muat gambar awal pada sentuhan; jika pelayar tamat tempoh ketikan, tekan sekali lagi.
+  const docCache = {};
+  const loadDoc = b => docCache[b.dataset.fn] || (docCache[b.dataset.fn] = fetch(b.dataset.src).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.blob(); })
+    .then(x => new File([x], b.dataset.fn + ".png", { type: "image/png" })).catch(e => { delete docCache[b.dataset.fn]; throw e; }));
+  async function shareDoc(b) {
+    if (b.disabled) return; b.disabled = true;
+    const wait = setTimeout(() => toast(t("imgLoad")), 400);
+    try {
+      const f = await loadDoc(b); clearTimeout(wait);
+      if (navigator.canShare && navigator.canShare({ files: [f] })) {
+        try { await navigator.share({ files: [f] }); } catch (e) { if (e.name === "NotAllowedError") toast(t("imgReady")); else if (e.name !== "AbortError") throw e; }
+      } else { saveBlob(f, f.name); toast(t("noShare")); }
+    } catch (e) { toast(t("failed") + e.message); }
+    clearTimeout(wait); b.disabled = false;
   }
 
   function brosur() {
     view.innerHTML = `
       <h2>${t("broH")}</h2><p class="sub">${t("broSub")}</p>
-      <div class="card"><label>${t("custWA")}</label><input id="cust" inputmode="tel" placeholder="${t("eg")} 012-345 6789" onblur="this.value=this.value&&window.__fmtPhone(this.value)"></div>
       <div class="list">${CARS.map((c, i) => `
         <div class="car"><img src="${c.img}" alt="${esc(c.name)}"><div class="t"><b>${esc(c.name)}</b><small>${c.type === "Pickup" ? t("pickup") : c.type} · ${t("from")} ${RM(Math.min(...c.grades.map(g => g[2])))}</small></div>
-        <div style="display:grid;gap:6px">${BROCH[c.id] ? `<button class="btn red" data-pdf="${i}" style="padding:8px 12px">PDF</button>` : ""}<button class="btn wa" data-i="${i}" style="padding:8px 12px">${t("link")}</button></div>${docsRow(c)}</div>`).join("")}</div>
+        <div style="display:grid;gap:6px">${BROCH[c.id] ? `<button class="btn red" data-pdf="${i}" style="padding:8px 12px">PDF</button>` : ""}</div>${docsRow(c)}</div>`).join("")}</div>
       <p class="note">${t("broNote")}</p>`;
-    view.querySelectorAll("[data-i]").forEach(b => b.onclick = () => {
-      if (!needProfile()) return;
-      const c = CARS[+b.dataset.i];
-      window.open(`https://wa.me/${waNum($("#cust").value)}?text=${encodeURIComponent(brosurMsg(c, true))}`, "_blank");
-    });
+    view.querySelectorAll(".docimg").forEach(b => { b.onpointerdown = () => { loadDoc(b).catch(() => {}); }; b.onclick = () => shareDoc(b); });
     view.querySelectorAll("[data-pdf]").forEach(b => b.onclick = async () => {
       if (!needProfile() || b.disabled) return;
       const c = CARS[+b.dataset.pdf], label = b.textContent;
@@ -853,7 +866,7 @@
       try {
         const f = await stampBrochure(c);
         if (navigator.canShare && navigator.canShare({ files: [f] })) {
-          try { await navigator.share({ files: [f], title: f.name, text: brosurMsg(c, false) }); } catch {}
+          try { await navigator.share({ files: [f], title: f.name, text: brosurMsg(c) }); } catch {}
         } else saveBlob(f, f.name);
       } catch (e) { toast(t("failed") + e.message); }
       b.disabled = false; b.textContent = label;
@@ -1108,9 +1121,10 @@
   route();
   // Ambil harga (prices.json) & rebate (rebates.json) terkini tanpa cache — dikemas kini GitHub Actions 1hb & 15hb
   const getJSON = f => fetch(f + "?ts=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null);
-  Promise.all([getJSON("prices.json"), getJSON("rebates.json"), getJSON("colours.json"), getJSON("colour-prices.json"), getJSON("promos.json"), getJSON("docs.json")]).then(([pr, rb, cj, cpj, pj, dj]) => {
+  Promise.all([getJSON("prices.json"), getJSON("rebates.json"), getJSON("colours.json"), getJSON("colour-prices.json"), getJSON("promos.json"), getJSON("docs.json"), getJSON("doc-images.json")]).then(([pr, rb, cj, cpj, pj, dj, di]) => {
     let changed = false;
     if (dj && dj.maxcheck) { DOCS = dj; changed = true; }
+    if (di && di.files) { DIMG = di; changed = true; }
     if (pr && pr.byGrade) {
       PRICE_AT = pr.updatedAt || ""; CHECKED_AT = pr.checkedAt || ""; changed = true;
       for (const g of GRADES) { const p = pr.byGrade[g.name]; if (p && p !== g.price) { g.price = p; changed = true; } }
