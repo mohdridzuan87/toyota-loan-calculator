@@ -245,6 +245,12 @@
     let k = 0, p = 0; while (p < el.value.length && k < before) { if (/[\d.]/.test(el.value[p])) k++; p++; }
     try { el.setSelectionRange(p, p); } catch {}
   }, true);
+  // Kotak nombor bernilai 0: kosongkan bila difokus supaya "0" lama tak bergabung dengan nombor ditaip
+  // (kursor di kiri 0: 5000 jadi 50,000 -> jumlah loan salah). Jika tiada apa ditaip, "0" dipulangkan.
+  const isNumBox = el => el && el.matches && el.matches("input.money, input[type=number]");
+  document.addEventListener("focusin", e => { const el = e.target; if (isNumBox(el) && el.value !== "" && +el.value === 0) { el.dataset.zero = el.value; el.value = ""; } });
+  document.addEventListener("input", e => { if (isNumBox(e.target)) delete e.target.dataset.zero; }, true);
+  document.addEventListener("focusout", e => { const el = e.target; if (isNumBox(el) && el.dataset.zero != null) { if (el.value === "") el.value = el.dataset.zero; delete el.dataset.zero; } });
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const toast = msg => { const el = $("#toast"); el.textContent = msg; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 2200); };
   const waNum = p => { let d = (p || "").replace(/\D/g, ""); if (d.startsWith("0")) d = "6" + d; return d; };
