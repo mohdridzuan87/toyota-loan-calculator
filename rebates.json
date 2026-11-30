@@ -1,12 +1,14 @@
 {
-  "month": "November 2026",
+  "month": "December 2026",
   "source": "https://www.toyota.com.my/en/promotions/monthly-promo.html",
-  "updatedAt": "2026-11-22",
+  "updatedAt": "2026-12-01",
   "byGrade": {
     "Vios 1.5 HEV AT": 14000,
     "Vios 1.5 HEV GR Sport": 12000,
     "Vios 1.5E AT": 12000,
     "Vios 1.5G AT": 12000,
+    "Yaris 1.5E AT": 0,
+    "Yaris 1.5G AT": 0,
     "Corolla Cross 1.8V AT": 13000,
     "Corolla Cross HEV": 13000,
     "Corolla Cross HEV GR Sport": 13000,
@@ -20,7 +22,7 @@
     "Yaris Cross 1.5S": 3500,
     "Corolla 1.8G": 18000,
     "Corolla GR Sport": 18000,
-    "Veloz 1.5 AT": 3000,
+    "Veloz 1.5 AT": 5000,
     "Fortuner 2.4 AT 4WD": 11000,
     "Fortuner 2.7 SRZ AT 4WD": 11000,
     "Fortuner 2.8 VRZ AT 4WD": 11000,
@@ -51,6 +53,13 @@
       "amount": "RM12,000*",
       "conditions": "",
       "used": 12000
+    },
+    {
+      "title": "NEW YARIS",
+      "label": "",
+      "amount": "",
+      "conditions": "",
+      "used": 0
     },
     {
       "title": "COROLLA CROSS",
@@ -125,9 +134,9 @@
     {
       "title": "VELOZ",
       "label": "Promo worth up to",
-      "amount": "RM3,000*",
+      "amount": "RM5,000*",
       "conditions": "",
-      "used": 3000
+      "used": 5000
     },
     {
       "title": "FORTUNER",
