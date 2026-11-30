@@ -356,7 +356,6 @@
       <div class="card result" id="res"></div>
       <div class="card">
         <canvas id="cv" width="1080" height="1350"></canvas>
-        <button class="btn ghost block" id="recolor" type="button" style="margin-bottom:10px">🎨 ${t("newColors")}</button>
         <div class="actions"><button class="btn red" id="dl">${t("dl")}</button><button class="btn wa" id="share">${WA_ICON}${t("share")}</button></div>
         <p class="note">${t("foot")}</p>
       </div>`;
@@ -459,7 +458,7 @@
             (rows.length > 2 ? `<div class="kv"><span>${t("lowest", tg)}</span><span>${esc(lo.g.name)}</span></div>` : "");
         })() : "") +
         `<p class="note" style="margin:0">${t("insNote", PRICE_AT)}</p>`;
-      neonSet = newNeon(); drawPoster(rows, v);
+      drawPoster(rows, v);
     };
     $("#dm").querySelectorAll("button").forEach(b => b.onclick = () => {
       v.mode = b.dataset.d; $("#dm").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
@@ -467,7 +466,6 @@
     });
     depInput();
     view.querySelectorAll(".card select, #rate, #insIn, #bookv").forEach(e => e.oninput = update);
-    $("#recolor").onclick = () => { neonSet = newNeon(); if (lastDraw) drawPoster(lastDraw.rows, lastDraw.v); };
     $("#dl").onclick = () => { if (!needProfile()) return; $("#cv").toBlob(b => saveBlob(b, "loan-poster.png")); };
     $("#share").onclick = () => { if (!needProfile()) return; $("#cv").toBlob(b => shareBlob(b, "loan-poster.png")); };
     update();
@@ -527,23 +525,20 @@
   const NAVY = "#0b1f4b", RED = "#e4002b", INK = "#1f2937", MUTE = "#6b7280", LINE = "#e3e7ee";
   // Saiz poster ikut bilangan varian (ikut format contoh Wan)
   const LAYOUT = {
-    1: { W: 1500, H: 2000, cols: 1, rows: 1, hs: 1, fs: .85, head: 330, foot: 200, disc: 104 },
-    2: { W: 2000, H: 2000, cols: 2, rows: 1, hs: 1, fs: 1, head: 320, foot: 220, disc: 104 },
-    3: { W: 2000, H: 1125, cols: 3, rows: 1, hs: .72, fs: .66, head: 215, foot: 145, disc: 70 },
-    4: { W: 1125, H: 2000, cols: 2, rows: 2, hs: .62, fs: .6, head: 205, foot: 140, disc: 84 }
+    1: { W: 1500, H: 2000, cols: 1, rows: 1, hs: 1, fs: .85, head: 24, foot: 185, disc: 88 },
+    2: { W: 2000, H: 2000, cols: 2, rows: 1, hs: 1, fs: 1, head: 112, foot: 200, disc: 92 },
+    3: { W: 2000, H: 1125, cols: 3, rows: 1, hs: .72, fs: .66, head: 76, foot: 130, disc: 62 },
+    4: { W: 1125, H: 2000, cols: 2, rows: 2, hs: .62, fs: .6, head: 72, foot: 130, disc: 78 }
   };
+  const LIVE_LAYOUT = { W: 1500, H: 2060, cols: 1, rows: 1, hs: 1, fs: .85, head: 390, foot: 200, disc: 104 };
   const WA_BUBBLE = new Path2D("M3.6 20.4l1.25-3.9A8.6 8.6 0 1 1 8.1 19.6z");
   const WA_PHONE = new Path2D("M9.3 7.3c.3-.5.6-.5.9-.5h.4c.2 0 .4.1.5.4l.8 1.8c.1.2 0 .5-.1.7l-.6.7c-.1.2-.1.4 0 .5.6 1 1.5 1.9 2.5 2.5.2.1.4.1.5 0l.7-.7c.2-.2.5-.2.7-.1l1.8.8c.2.1.4.3.4.5 0 .5-.1 1.2-.6 1.6-.5.4-1.2.6-2 .5-1.5-.2-3-1-4.2-2.3-1.3-1.2-2.1-2.7-2.3-4.2-.1-.7.1-1.3.6-1.7z");
 
-  // Warna neon rawak: satu dari setiap keluarga (merah/jingga, kuning/amber, hijau, cyan/biru), tiada ungu/merah jambu
-  const NEON_FAMILIES = [["255,59,31", "255,102,0"], ["255,238,0", "255,170,0"], ["57,255,20", "170,255,0", "0,255,153"], ["0,229,255", "0,140,255"]];
-  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  const newNeon = () => shuffle(NEON_FAMILIES.map(f => f[Math.floor(Math.random() * f.length)]));
-  let neonSet = newNeon(), lastDraw = null;
+
   let drawSeq = 0;
   const LIVE_CAR = 360; // px tambahan untuk kereta di poster Live
   async function drawPoster(rows, v) {
-    const seq = ++drawSeq; lastDraw = { rows, v };
+    const seq = ++drawSeq;
     await document.fonts.ready;
     const p = profile(), photoSrc = store.get("sa_photo", "");
     const [imgs, photo] = await Promise.all([Promise.all(rows.map(r => loadCar(cutOf(r.g)))), photoSrc ? loadImg(photoSrc) : null]);
@@ -551,52 +546,35 @@
     // Live (v.live): lukis di kanvas tersembunyi tanpa latar neon/tajuk/penafian, kemudian potong kad + bar nama ke #cv
     const vis = $("#cv"); if (!vis) return;
     const live = !!v.live, cv = live ? (drawPoster.off || (drawPoster.off = document.createElement("canvas"))) : vis;
-    const L = LAYOUT[rows.length] || LAYOUT[1], { W, H } = L;
+    const L = live ? LIVE_LAYOUT : LAYOUT[rows.length] || LAYOUT[1], { W, H } = L;
     if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
     const ctx = cv.getContext("2d");
     const F = (w, s, it) => ctx.font = (it ? "italic " : "") + w + " " + Math.round(s) + 'px "Plus Jakarta Sans", sans-serif';
     const fitF = (text, maxW, size, w, it) => { let z = size; F(w, z, it); while (ctx.measureText(text).width > maxW && z > 8) F(w, --z, it); return z; };
     const GOLD = "#f5c542", SOFT = "#b9c6e4", PANEL = "#f2f5fa";
 
-    // ---- latar: asas gelap + 4 cahaya neon dari setiap bucu, bertemu di tengah
+    // ---- latar gelap polos (tanpa warna-warni)
     ctx.fillStyle = "#050a18"; ctx.fillRect(0, 0, W, H);
-    const hs = L.hs, pad = 60 * Math.max(hs, .7);
-    if (!live) {
-    const NEON = [[0, 0, neonSet[0]], [W, 0, neonSet[1]], [W, H, neonSet[2]], [0, H, neonSet[3]]];
-    const reach = Math.hypot(W, H) * .56;
-    ctx.save(); ctx.globalCompositeOperation = "lighter";
-    NEON.forEach(([cx, cy, rgb]) => {
-      const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, reach);
-      g.addColorStop(0, "rgba(" + rgb + ",1)"); g.addColorStop(.5, "rgba(" + rgb + ",.55)"); g.addColorStop(1, "rgba(" + rgb + ",0)");
-      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    });
-    ctx.restore();
-    // kegelapan lembut supaya teks kekal jelas
-    ctx.fillStyle = "rgba(5,10,24,.12)"; ctx.fillRect(0, 0, W, H);
-
-    // ---- kepala
-    // jalur merah serong di penjuru kanan atas + perkataan TOYOTA
-    ctx.fillStyle = RED; ctx.beginPath(); ctx.moveTo(W - 470 * hs, 0); ctx.lineTo(W, 0); ctx.lineTo(W, 150 * hs); ctx.lineTo(W - 530 * hs, 150 * hs); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.moveTo(W - 500 * hs, 0); ctx.lineTo(W - 486 * hs, 0); ctx.lineTo(W - 546 * hs, 150 * hs); ctx.lineTo(W - 560 * hs, 150 * hs); ctx.closePath(); ctx.fill();
-    ctx.textAlign = "right"; ctx.fillStyle = "#fff"; F(800, 54 * hs); ctx.letterSpacing = 4 * hs + "px"; ctx.fillText("TOYOTA", W - pad, 96 * hs); ctx.letterSpacing = "0px";
-    const same = rows.every(r => r.g.car.id === rows[0].g.car.id);
-    const title = same ? "Toyota " + rows[0].g.car.name : t("cMixed");
-    // tag pil merah
-    ctx.textAlign = "left"; F(800, 30 * hs); ctx.letterSpacing = 3 * hs + "px"; const tg = t("cTitle"), tgw = ctx.measureText(tg).width + 44 * hs;
-    rr(ctx, pad, 38 * hs, tgw, 56 * hs, 28 * hs); ctx.fillStyle = RED; ctx.fill(); ctx.fillStyle = "#fff"; ctx.fillText(tg, pad + 22 * hs, 77 * hs); ctx.letterSpacing = "0px";
-    ctx.fillStyle = "#fff"; fitF(title, W - pad * 2 - 560 * hs, 112 * hs, 800); ctx.fillText(title, pad, 210 * hs);
-    if (rows.length > 1) { // subtajuk banding hanya bila ada lebih dari satu varian
-      ctx.save(); ctx.shadowColor = "rgba(0,0,0,.45)"; ctx.shadowBlur = 8 * hs; ctx.fillStyle = "#fff"; F(700, 38 * hs); ctx.fillText(t("cSub"), pad, 266 * hs); ctx.restore();
+    const hs = L.hs, one = rows.length === 1 && !live, pad = (live ? 60 : 28) * Math.max(hs, .7);
+    // reben merah TOYOTA: dalam kad (1 varian) atau jalur nipis di atas (banding)
+    const ribbon = (x1, y, h, sub) => {
+      const w = h * 3.1, sl = h * .4;
+      ctx.fillStyle = RED; ctx.beginPath(); ctx.moveTo(x1 - w + sl, y); ctx.lineTo(x1, y); ctx.lineTo(x1, y + h); ctx.lineTo(x1 - w, y + h); ctx.closePath(); ctx.fill();
+      ctx.textAlign = "center"; ctx.fillStyle = "#fff"; F(800, h * (sub ? .38 : .5)); ctx.letterSpacing = h * .03 + "px"; ctx.fillText("TOYOTA", x1 - (w - sl * .5) / 2, y + h * (sub ? .46 : .67));
+      if (sub) { F(700, h * .17); ctx.fillText(t("cTitle"), x1 - (w - sl * .5) / 2, y + h * .77); }
+      ctx.letterSpacing = "0px"; ctx.textAlign = "left"; return w;
+    };
+    if (!live && !one) {
+      const bh = L.head - 22 * hs; ribbon(W, 0, bh);
+      ctx.textAlign = "left"; ctx.fillStyle = "#fff"; F(800, bh * .46); ctx.letterSpacing = 2 * hs + "px"; ctx.fillText(t("cTitle"), pad, bh * .68); ctx.letterSpacing = "0px";
     }
-    } // tamat latar + kepala (bukan Live)
 
     // ---- kad varian
-    const gap = (rows.length === 3 ? 30 : 44) * Math.max(hs, .7), areaTop = L.head - (live ? LIVE_CAR : 0), areaBot = H - L.foot - L.disc - 30 * L.fs;
+    const gap = (rows.length === 3 ? 22 : 28) * Math.max(hs, .7), areaTop = L.head - (live ? LIVE_CAR : 0), areaBot = H - L.foot - L.disc - (live ? 30 : 20) * L.fs;
     let cw = (W - pad * 2 - gap * (L.cols - 1)) / L.cols, ch = (areaBot - areaTop - gap * (L.rows - 1)) / L.rows;
-    if (rows.length === 1 && !live) cw = Math.min(cw, 1100);
     if (live) cw *= .85; // Live: kad 15% lebih sempit (sama lebar dengan bar nama)
     // Live: ruang tambahan LIVE_CAR px semuanya untuk gambar kereta (saiz teks kekal), macam susun atur SA Studio
-    const k = Math.min(cw / 900, (ch - (live ? LIVE_CAR : 0)) / 1150);
+    const k = live ? Math.min(cw / 900, (ch - LIVE_CAR) / 1150) : Math.min(cw / 880, ch / 1340); // Loan: ruang lebih untuk kereta
     const colRow = rows.some(q => q.g.colour && q.g.colour.price > 0); // baris harga warna dalam jadual (semua kad sama tinggi)
     const bookRow = !live && v.booking > 0; // baris booking (poster Loan sahaja)
     rows.forEach((r, i) => {
@@ -616,16 +594,23 @@
       ctx.lineWidth = 5 * k; ctx.strokeStyle = NAVY; ctx.stroke();
       ctx.fillStyle = NAVY; ctx.textAlign = "center"; F(800, 56 * k); ctx.fillText(String(i + 1), bcx, bcy + 20 * k);
       // nama varian
-      const nx = bcx + br + 26 * k, nmax = x + cw - nx - 28 * k;
+      if (one) { ctx.save(); rr(ctx, x, y, cw, ch, 30 * k); ctx.clip(); }
+      const rbw = one ? ribbon(x + cw, y, 128 * k, true) : 0; if (one) ctx.restore();
+      const nx = bcx + br + 26 * k, nmax = x + cw - nx - 28 * k - rbw;
       ctx.textAlign = "left"; ctx.fillStyle = NAVY; fitF(r.g.name, nmax, 56 * k, 800); ctx.fillText(r.g.name, nx, bcy + 18 * k);
       // gambar kereta
-      const FIX = (690 + (colRow ? 54 : 0) + (bookRow ? 54 : 0) + (r.disc > 0 ? 54 : 0)) * k, imgTop = y + 148 * k, imgH = Math.max(ch - FIX - 148 * k, 120 * k);
+      const FIX = ((live ? 690 : 644) + (colRow ? 54 : 0) + (bookRow ? 54 : 0) + (r.disc > 0 ? 54 : 0)) * k, imgTop = y + 148 * k, imgH = Math.max(ch - FIX - 148 * k, 120 * k);
       if (!(r.g.colour && r.g.colour.img)) { // bayang lembut (gambar sisi tiada bayang; gambar warna ada bayang sendiri)
         ctx.save(); ctx.fillStyle = "rgba(10,23,51,.10)"; ctx.beginPath();
         ctx.ellipse(x + cw / 2, imgTop + imgH * .9, cw * .3, imgH * .03, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
       }
-      const pillSp = r.g.colour && !live ? 56 * k : 0; // ruang untuk label warna di atas gambar (Live: label di bucu atas kiri, atas gambar)
-      contain(ctx, img, x + 30 * k, imgTop + pillSp, cw - 60 * k, imgH * .9 - pillSp, .85);
+      const pillSp = 0; // ruang untuk label warna di atas gambar (Live: label di bucu atas kiri, atas gambar)
+      if (live) contain(ctx, img, x + 30 * k, imgTop, cw - 60 * k, imgH * .9, .85);
+      else {
+        const bw = cw - 44 * k, bh = imgH - 14 * k, ar = img ? img.width / img.height : 1, dh = Math.min(bh, bw / ar);
+        const low = r.g.colour && ar > 1.9 && (bh - dh) * .62 < 58 * k ? 58 * k : 0; // kereta lebar: elak bertindih label warna
+        contain(ctx, img, x + 22 * k, imgTop + low, bw, bh - low, .62);
+      }
       if (r.g.colour) {
         const cc = r.g.colour, lab = cc.name + (cc.price ? "  +" + RM(cc.price) : "");
         const fz = fitF(lab, cw - 150 * k, 26 * k, 700), tw = ctx.measureText(lab).width, ph = 50 * k, px = x + 34 * k, py = imgTop + 4 * k;
@@ -680,7 +665,7 @@
     }
 
     // ---- kaki: bar navy bergaris emas
-    const f = L.fs, fh = L.foot, fy = H - L.disc - fh, fwid = (W - pad * 1.6) * (live ? .85 : 1), fx = (W - fwid) / 2, narrow = W < 1500;
+    const f = L.fs, fh = L.foot, fy = H - L.disc - fh, fwid = live ? (W - pad * 1.6) * .85 : W - pad * 2, fx = (W - fwid) / 2, narrow = W < 1500;
     ctx.save(); ctx.shadowColor = "rgba(0,0,0,.4)"; ctx.shadowBlur = 26 * f; ctx.shadowOffsetY = 8 * f;
     const fg = ctx.createLinearGradient(fx, fy, fx + fwid, fy); fg.addColorStop(0, "#071127"); fg.addColorStop(1, "#102a57");
     rr(ctx, fx, fy, fwid, fh, 26 * f); ctx.fillStyle = fg; ctx.fill(); ctx.restore();
