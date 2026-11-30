@@ -75,7 +75,7 @@
       name: "Nama", phone: "Nombor telefon", branch: "Cawangan (pilihan)", save: "Simpan",
       accNote: "Data disimpan dalam pelayar telefon ini sahaja, tidak dihantar ke mana-mana pelayan.", savedProf: "Profil disimpan",
       cTitle: "ANGGARAN LOAN", cSub: "Bandingkan ansuran bulanan setiap varian", cMixed: "Anggaran Loan Toyota",
-      cPrice: "Harga kenderaan (OTR)", cColour: "Harga warna premium", cReb: "Rebate", cDep: "Deposit (selepas rebate)", cBook: "Booking deposit", bookL: "Booking deposit (RM)", bookNote: "Diasingkan daripada deposit. Jumlah loan = harga - rebate - booking - deposit.", upBal: "Baki bayaran awal (selepas booking)", upTotal: "Jumlah bayaran awal", bookOver: m => `Booking melebihi harga selepas rebate sebanyak ${m}.`, cIns: "Insurans anggaran", cLoan: "Jumlah loan (anggaran)", cRate: "Kadar faedah (anggaran)",
+      cPrice: "Harga kenderaan (OTR)", cColour: "Harga warna premium", cReb: "Rebate", cDep: "Deposit (selepas rebate)", cDisc: "Extra Discount", discL: n => `Extra Discount ${n} (RM)`, afterDisc: "Harga selepas rebate & Extra Discount", afterDiscOnly: "Harga selepas Extra Discount", cBook: "Booking deposit", bookL: "Booking deposit (RM)", bookNote: "Diasingkan daripada deposit. Jumlah loan = harga - rebate - Extra Discount - booking - deposit.", upBal: "Baki bayaran awal (selepas booking)", upTotal: "Jumlah bayaran awal", bookOver: m => `Booking melebihi harga selepas rebate sebanyak ${m}.`, cIns: "Insurans anggaran", cLoan: "Jumlah loan (anggaran)", cRate: "Kadar faedah (anggaran)",
       cLow: "Ansuran bulanan", cMonth: "/bulan", cYears: n => n + " Tahun", cLowest: "Terendah",
       fElig: "Nak tahu layak atau tidak? Hantar mesej kepada saya hari ini.", fContact: "Semakan kelayakan percuma", fWA: ["Sembang di","WhatsApp"],
       pDisc: "Angka adalah anggaran dan tertakluk pada kelulusan serta terma bank. Kadar dan harga boleh berubah tanpa notis. Semenanjung Malaysia sahaja.",
@@ -143,7 +143,7 @@
       name: "Name", phone: "Phone number", branch: "Branch (optional)", save: "Save",
       accNote: "Data is stored in this phone's browser only and never sent to any server.", savedProf: "Profile saved",
       cTitle: "LOAN ESTIMATE", cSub: "Compare the monthly instalment of each variant", cMixed: "Toyota Loan Estimate",
-      cPrice: "Vehicle price (OTR)", cColour: "Premium colour price", cReb: "Rebate", cDep: "Down payment (after rebate)", cBook: "Booking deposit", bookL: "Booking deposit (RM)", bookNote: "Separate from the down payment. Loan amount = price - rebate - booking - down payment.", upBal: "Upfront balance (after booking)", upTotal: "Total upfront", bookOver: m => `Booking exceeds the price after rebate by ${m}.`, cIns: "Est. insurance", cLoan: "Loan amount (est.)", cRate: "Interest rate (est.)",
+      cPrice: "Vehicle price (OTR)", cColour: "Premium colour price", cReb: "Rebate", cDep: "Down payment (after rebate)", cDisc: "Extra Discount", discL: n => `Extra Discount ${n} (RM)`, afterDisc: "Price after rebate & Extra Discount", afterDiscOnly: "Price after Extra Discount", cBook: "Booking deposit", bookL: "Booking deposit (RM)", bookNote: "Separate from the down payment. Loan amount = price - rebate - Extra Discount - booking - down payment.", upBal: "Upfront balance (after booking)", upTotal: "Total upfront", bookOver: m => `Booking exceeds the price after rebate by ${m}.`, cIns: "Est. insurance", cLoan: "Loan amount (est.)", cRate: "Interest rate (est.)",
       cLow: "Monthly instalment", cMonth: "/month", cYears: n => n + (n === 1 ? " Year" : " Years"), cLowest: "Lowest",
       fElig: "Curious if you qualify? Send me a message today.", fContact: "Free eligibility check", fWA: ["Chat on","WhatsApp"],
       pDisc: "Figures are estimates, subject to bank approval and terms. Rates and prices may change without notice. Peninsular Malaysia only.",
@@ -202,6 +202,9 @@
   const rebOverrides = () => { const o = store.get("sa_reb2", {}); return o.month === REB.month ? o.values || {} : {}; };
   const setRebOverride = (name, val) => { store.set("sa_reb2", { month: REB.month, values: { ...rebOverrides(), [name]: val } }); };
   const rebateOf = g => rebOverrides()[g.name] ?? REB.byGrade[g.name] ?? 0;
+  // Extra Discount (Wan, 30 Nov 2026): ikut varian, ditaip SA; 0 = tidak muncul pada poster
+  const discs = () => { const o = store.get("sa_disc", {}); return o.month === REB.month ? o.values || {} : {}; };
+  const setDisc = (name, val) => store.set("sa_disc", { month: REB.month, values: { ...discs(), [name]: val } });
   // Kira satu varian ikut tetapan v (rebate tolak dari harga; insurans ikut harga OTR penuh)
   // ---- Warna kereta (colours.json dari laman model Toyota MY; dikemas kini 1hb & 15hb) ----
   let COL = { byGrade: {}, updatedAt: "" };
@@ -227,15 +230,15 @@
 
   const calc = (g, v) => {
     const r = v.rate / 100, n = v.years, ins = insurance(g, v.ncd), insFin = v.insIn ? ins.total : 0;
-    const reb = Math.min(rebateOf(g), g.price), net = g.price - reb;
-    // Wan, 30 Nov 2026: jumlah loan = harga - rebate - booking - deposit (+ insurans jika dalam loan)
+    const reb = Math.min(rebateOf(g), g.price), disc = v.noDisc ? 0 : Math.min(Math.max(0, discs()[g.name] || 0), g.price - reb), net = g.price - reb - disc;
+    // Wan, 30 Nov 2026: jumlah loan = harga - rebate - extra discount - booking - deposit (+ insurans jika dalam loan)
     const book = Math.min(Math.max(0, v.booking || 0), net), left = net - book;
     let dep;
     if (v.mode === "rm") dep = Math.min(Math.max(0, v.depRM), left);
     else if (v.mode === "target") dep = Math.min(left, Math.max(0, left + insFin - (v.target * 12 * n) / (1 + r * n)));
     else dep = Math.min(left, net * v.dep / 100);
     const fin = Math.max(0, left + insFin - dep);
-    return { g, ins, insFin, reb, net, book, left, dep, depPct: net ? dep / net * 100 : 0, fin, m: fin * (1 + r * n) / (12 * n) };
+    return { g, ins, insFin, reb, disc, net, book, left, dep, depPct: net ? dep / net * 100 : 0, fin, m: fin * (1 + r * n) / (12 * n) };
   };
 
   // Nombor RM: papar pemisah ribu semasa menaip (20000 -> 20,000; 1500.5 -> 1,500.5)
@@ -371,9 +374,10 @@
       const key = picks.join(",") + "|" + REB.month;
       if (box.dataset.key !== key) {
         box.dataset.key = key;
-        box.innerHTML = [...new Set(picks)].map(i => `<label>${t("rebLabel", esc(GRADES[i].name))}</label><input class="rebv money" data-g="${i}" type="text" inputmode="decimal" value="${fmtMoney(rebateOf(GRADES[i]))}">`).join("") +
+        box.innerHTML = [...new Set(picks)].map(i => `<label>${t("rebLabel", esc(GRADES[i].name))}</label><input class="rebv money" data-g="${i}" type="text" inputmode="decimal" value="${fmtMoney(rebateOf(GRADES[i]))}"><label>${t("discL", esc(GRADES[i].name))}</label><input class="discv money" data-g="${i}" type="text" inputmode="decimal" value="${fmtMoney(discs()[GRADES[i].name] || 0)}">`).join("") +
           `<p class="note" style="margin:6px 0 0">${t("rebNote", REB.month || "", REB.updatedAt || "")}</p>`;
         box.querySelectorAll(".rebv").forEach(inp => inp.oninput = () => { setRebOverride(GRADES[+inp.dataset.g].name, Math.max(0, parseMoney(inp.value))); update(); });
+        box.querySelectorAll(".discv").forEach(inp => inp.oninput = () => { setDisc(GRADES[+inp.dataset.g].name, Math.max(0, parseMoney(inp.value))); update(); });
       }
     };
     // Kotak insurans boleh diubah: satu input setiap varian; kosong/Auto = anggaran automatik (+20%)
@@ -441,7 +445,7 @@
         return `<div class="res">${head}
           <div class="kv"><span>${t("otr")}</span><span>${RM(r.g.basePrice != null ? r.g.basePrice : r.g.price)}</span></div>
           ${r.g.colour && r.g.colour.price ? `<div class="kv"><span>${t("colLabel")}: ${esc(r.g.colour.name)}</span><span>+${RM(r.g.colour.price)}</span></div>` : ""}
-          ${r.reb ? `<div class="kv"><span>${t("rebate")}</span><span>-${RM(r.reb)}</span></div><div class="kv"><span>${t("afterReb")}</span><b>${RM(r.net)}</b></div>` : ""}
+          ${r.reb ? `<div class="kv"><span>${t("rebate")}</span><span>-${RM(r.reb)}</span></div>` : ""}${r.disc ? `<div class="kv"><span>${t("cDisc")}</span><span>-${RM(r.disc)}</span></div>` : ""}${r.reb || r.disc ? `<div class="kv"><span>${t(r.disc ? (r.reb ? "afterDisc" : "afterDiscOnly") : "afterReb")}</span><b>${RM(r.net)}</b></div>` : ""}
           ${v.booking > 0 ? `<div class="kv"><span>${t("cBook")}</span><b>${RM(r.book)}</b></div>` : ""}
           <div class="kv"><span>${t("deposit")} ${pct1(r.depPct)}%</span><span>${RM(r.dep)}</span></div>
           <div class="kv"><span>${t("insEst", v.ncd)}${t(v.insIn ? "inLoan" : "exLoan")}</span><span>${RM(r.ins.total)}</span></div>
@@ -615,7 +619,7 @@
       const nx = bcx + br + 26 * k, nmax = x + cw - nx - 28 * k;
       ctx.textAlign = "left"; ctx.fillStyle = NAVY; fitF(r.g.name, nmax, 56 * k, 800); ctx.fillText(r.g.name, nx, bcy + 18 * k);
       // gambar kereta
-      const FIX = (690 + (colRow ? 54 : 0) + (bookRow ? 54 : 0)) * k, imgTop = y + 148 * k, imgH = Math.max(ch - FIX - 148 * k, 120 * k);
+      const FIX = (690 + (colRow ? 54 : 0) + (bookRow ? 54 : 0) + (r.disc > 0 ? 54 : 0)) * k, imgTop = y + 148 * k, imgH = Math.max(ch - FIX - 148 * k, 120 * k);
       if (!(r.g.colour && r.g.colour.img)) { // bayang lembut (gambar sisi tiada bayang; gambar warna ada bayang sendiri)
         ctx.save(); ctx.fillStyle = "rgba(10,23,51,.10)"; ctx.beginPath();
         ctx.ellipse(x + cw / 2, imgTop + imgH * .9, cw * .3, imgH * .03, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
@@ -637,7 +641,7 @@
       const rowsT = [
         [t("cPrice"), RM(r.g.basePrice != null ? r.g.basePrice : r.g.price)],
         ...(colRow ? [[t("cColour"), cPrice ? "+" + RM(cPrice) : "-"]] : []),
-        [t("cReb"), RM(r.reb)], ...(bookRow ? [[t("cBook"), RM(r.book)]] : []), [t("cDep"), RM(r.dep)],
+        [t("cReb"), RM(r.reb)], ...(r.disc > 0 ? [[t("cDisc"), RM(r.disc)]] : []), ...(bookRow ? [[t("cBook"), RM(r.book)]] : []), [t("cDep"), RM(r.dep)],
         [t("cIns") + (v.ncd ? ", NCD " + v.ncd + "%" : "") + " (" + t(v.insIn ? "cIn" : "cEx") + ")", RM(r.ins.total)], [t("cLoan"), RM(r.fin), "hi"], [t("cRate"), v.rate + "%"]
       ];
       const tx = x + 32 * k, tr = x + cw - 32 * k, ty = imgTop + imgH, rh = 54 * k;
@@ -984,7 +988,7 @@
   const livePref = () => ({ gi: 0, q: "", cust: "", ...store.get("sa_live", {}) });
   function live() {
     const s = livePref(), pref = loanPref();
-    let v = { ...pref, mode: pref.mode === "target" ? "pct" : pref.mode, booking: 0 }; // Live tiada baris booking
+    let v = { ...pref, mode: pref.mode === "target" ? "pct" : pref.mode, booking: 0, noDisc: true }; // Live tiada baris booking & Extra Discount
     if (!GRADES[s.gi]) s.gi = 0;
     view.innerHTML = `
       <div class="lv">
