@@ -42,7 +42,7 @@
       rebNote: (m, d) => `Rebate automatik dari laman promo Toyota MY (${m}${d ? ", disemak " + d : ""}; dikemas kini setiap 1hb &amp; 15hb). Boleh ubah ikut rebate tunai sebenar dari cawangan; nilai diubah tamat bila promo bulan baru keluar.`,
       depNeeded: "deposit diperlukan", noDep: m => `Tanpa deposit pun ansuran cuma ${m} sebulan.`, tooLow: "Sasaran terlalu rendah untuk varian ini.",
       perMonth: "/bulan", otr: "Harga OTR", rebate: "Rebate", afterReb: "Harga selepas rebate",
-      insEst: n => `Insurans anggaran (NCD ${n}%)`, inLoan: " · dalam loan", loanAmt: "Jumlah loan",
+      insEst: n => `Insurans anggaran (NCD ${n}%)`, inLoan: " · termasuk dalam loan", exLoan: " · bayar berasingan", cIn: "termasuk dalam loan", cEx: "bayar berasingan", loanAmt: "Jumlah loan",
       inst: (y, r) => `Ansuran ${y} tahun @ ${r}%`, upfront: "Bayaran awal (deposit + insurans)",
       diff: t => `Beza ${t ? "deposit" : "sebulan"}`, hiLo: " (tertinggi vs terendah)", lowest: t => `${t ? "Deposit" : "Ansuran"} terendah`,
       insNote: d => "Insurans (anggaran): premium komprehensif kereta persendirian Semenanjung, dikira automatik daripada harga OTR terkini senarai harga Toyota Malaysia" + (d ? " (disemak " + d + ")" : "") + " dan kadar tarif motor (cc + RM26 setiap RM1,000 harga, tolak NCD, termasuk SST 8% + duti setem RM10, tambah 20%, dibundar ke atas kepada RM100). Jumlah boleh diubah sendiri. Harga dikemas kini automatik 1hb & 15hb. Toyota tidak menerbitkan harga premium; harga sebenar ikut syarikat insurans.",
@@ -110,7 +110,7 @@
       rebNote: (m, d) => `Rebate pulled automatically from the Toyota MY promo page (${m}${d ? ", checked " + d : ""}; updated on the 1st &amp; 15th). Adjust to your branch's actual cash rebate; edits expire when the next month's promo is published.`,
       depNeeded: "down payment needed", noDep: m => `Even with zero down payment the instalment is only ${m} a month.`, tooLow: "Target is too low for this variant.",
       perMonth: "/month", otr: "OTR price", rebate: "Rebate", afterReb: "Price after rebate",
-      insEst: n => `Estimated insurance (NCD ${n}%)`, inLoan: " · in loan", loanAmt: "Loan amount",
+      insEst: n => `Estimated insurance (NCD ${n}%)`, inLoan: " · included in loan", exLoan: " · paid separately", cIn: "included in loan", cEx: "paid separately", loanAmt: "Loan amount",
       inst: (y, r) => `Instalment ${y} yr${y > 1 ? "s" : ""} @ ${r}%`, upfront: "Upfront (down payment + insurance)",
       diff: t => `Difference ${t ? "in down payment" : "per month"}`, hiLo: " (highest vs lowest)", lowest: t => `Lowest ${t ? "down payment" : "instalment"}`,
       insNote: d => "Insurance (estimate): comprehensive premium for a Peninsular private car, calculated automatically from the latest OTR price in Toyota Malaysia's price list" + (d ? " (checked " + d + ")" : "") + " and the motor tariff rates (by cc + RM26 per RM1,000 of price, less NCD, incl. 8% SST + RM10 stamp duty, plus 20%, rounded up to the next RM100). The amount can be edited. Prices update automatically on the 1st & 15th. Toyota does not publish premium prices; the actual premium depends on the insurer.",
@@ -440,9 +440,9 @@
           <div class="kv"><span>${t("otr")}</span><span>${RM(r.g.basePrice != null ? r.g.basePrice : r.g.price)}</span></div>
           ${r.g.colour && r.g.colour.price ? `<div class="kv"><span>${t("colLabel")}: ${esc(r.g.colour.name)}</span><span>+${RM(r.g.colour.price)}</span></div>` : ""}
           ${r.reb ? `<div class="kv"><span>${t("rebate")}</span><span>-${RM(r.reb)}</span></div><div class="kv"><span>${t("afterReb")}</span><b>${RM(r.net)}</b></div>` : ""}
-          <div class="kv"><span>${t("insEst", v.ncd)}${v.insIn ? t("inLoan") : ""}</span><span>${RM(r.ins.total)}</span></div>
           ${v.booking > 0 ? `<div class="kv"><span>${t("cBook")}</span><b>${RM(v.booking)}</b></div>` : ""}
           <div class="kv"><span>${t("deposit")} ${pct1(r.depPct)}%</span><span>${RM(r.dep)}</span></div>
+          <div class="kv"><span>${t("insEst", v.ncd)}${t(v.insIn ? "inLoan" : "exLoan")}</span><span>${RM(r.ins.total)}</span></div>
           <div class="kv"><span>${t("loanAmt")}</span><span>${RM(r.fin)}</span></div>
           <div class="kv"><span>${t("inst", v.years, v.rate)}</span><b>${RM(r.m)}${t("perMonth")}</b></div>
           ${v.insIn ? "" : `<div class="kv"><span>${t("upfront")}</span><span>${RM(r.dep + r.ins.total)}</span></div>`}${bookRows(r)}</div>`;
@@ -636,14 +636,14 @@
         [t("cPrice"), RM(r.g.basePrice != null ? r.g.basePrice : r.g.price)],
         ...(colRow ? [[t("cColour"), cPrice ? "+" + RM(cPrice) : "-"]] : []),
         [t("cReb"), RM(r.reb)], ...(bookRow ? [[t("cBook"), RM(v.booking)]] : []), [t("cDep"), RM(r.dep)],
-        [t("cIns") + (v.ncd ? " · NCD " + v.ncd + "%" : ""), RM(r.ins.total)], [t("cLoan"), RM(r.fin), "hi"], [t("cRate"), v.rate + "%"]
+        [t("cIns") + (v.ncd ? " · NCD " + v.ncd + "%" : "") + " · " + t(v.insIn ? "cIn" : "cEx"), RM(r.ins.total)], [t("cLoan"), RM(r.fin), "hi"], [t("cRate"), v.rate + "%"]
       ];
       const tx = x + 32 * k, tr = x + cw - 32 * k, ty = imgTop + imgH, rh = 54 * k;
       rowsT.forEach(([lab, val, hi], j) => {
         const yy = ty + j * rh;
         if (hi) { rr(ctx, tx, yy, tr - tx, rh, 12 * k); ctx.fillStyle = NAVY; ctx.fill(); }
         else if (j % 2 === 0) { rr(ctx, tx, yy, tr - tx, rh, 12 * k); ctx.fillStyle = PANEL; ctx.fill(); }
-        ctx.textAlign = "left"; ctx.fillStyle = hi ? "#fff" : INK; fitF(lab, (tr - tx) * .62, 28 * k, 600); ctx.fillText(lab, tx + 18 * k, yy + rh * .67);
+        ctx.textAlign = "left"; ctx.fillStyle = hi ? "#fff" : INK; fitF(lab, (tr - tx) * .74, 28 * k, 600); ctx.fillText(lab, tx + 18 * k, yy + rh * .67);
         ctx.textAlign = "right"; ctx.fillStyle = hi ? GOLD : NAVY; F(800, 32 * k); ctx.fillText(val, tr - 18 * k, yy + rh * .67);
       });
       // panel ansuran bulanan
