@@ -75,7 +75,7 @@
       name: "Nama", phone: "Nombor telefon", branch: "Cawangan (pilihan)", save: "Simpan",
       accNote: "Data disimpan dalam pelayar telefon ini sahaja, tidak dihantar ke mana-mana pelayan.", savedProf: "Profil disimpan",
       cTitle: "ANGGARAN LOAN", cSub: "Bandingkan ansuran bulanan setiap varian", cMixed: "Anggaran Loan Toyota",
-      cPrice: "Harga kenderaan (OTR)", cColour: "Harga warna premium", cReb: "Rebate", cDep: "Deposit (selepas rebate)", cIns: "Insurans (anggaran)", cLoan: "Jumlah loan (anggaran)", cRate: "Kadar faedah (anggaran)",
+      cPrice: "Harga kenderaan (OTR)", cColour: "Harga warna premium", cReb: "Rebate", cDep: "Deposit (selepas rebate)", cBook: "Booking deposit", bookL: "Booking deposit (RM)", bookNote: "Sebahagian bayaran awal customer: tolak daripada baki bayaran awal. Jumlah loan & ansuran tidak berubah.", upBal: "Baki bayaran awal", upTotal: "Jumlah bayaran awal", bookOver: m => `Booking melebihi bayaran awal sebanyak ${m}.`, cIns: "Insurans (anggaran)", cLoan: "Jumlah loan (anggaran)", cRate: "Kadar faedah (anggaran)",
       cLow: "Ansuran bulanan", cMonth: "/bulan", cYears: n => n + " Tahun", cLowest: "Terendah",
       fElig: "Nak tahu layak atau tidak? Hantar mesej kepada saya hari ini.", fContact: "Semakan kelayakan percuma", fWA: ["Sembang di","WhatsApp"],
       pDisc: "Angka adalah anggaran dan tertakluk pada kelulusan serta terma bank. Kadar dan harga boleh berubah tanpa notis. Semenanjung Malaysia sahaja.",
@@ -143,7 +143,7 @@
       name: "Name", phone: "Phone number", branch: "Branch (optional)", save: "Save",
       accNote: "Data is stored in this phone's browser only and never sent to any server.", savedProf: "Profile saved",
       cTitle: "LOAN ESTIMATE", cSub: "Compare the monthly instalment of each variant", cMixed: "Toyota Loan Estimate",
-      cPrice: "Vehicle price (OTR)", cColour: "Premium colour price", cReb: "Rebate", cDep: "Down payment (after rebate)", cIns: "Insurance (est.)", cLoan: "Loan amount (est.)", cRate: "Interest rate (est.)",
+      cPrice: "Vehicle price (OTR)", cColour: "Premium colour price", cReb: "Rebate", cDep: "Down payment (after rebate)", cBook: "Booking deposit", bookL: "Booking deposit (RM)", bookNote: "Part of the customer's upfront payment: deducted from the upfront balance. Loan amount & instalment do not change.", upBal: "Upfront balance", upTotal: "Total upfront", bookOver: m => `Booking exceeds the upfront payment by ${m}.`, cIns: "Insurance (est.)", cLoan: "Loan amount (est.)", cRate: "Interest rate (est.)",
       cLow: "Monthly instalment", cMonth: "/month", cYears: n => n + (n === 1 ? " Year" : " Years"), cLowest: "Lowest",
       fElig: "Curious if you qualify? Send me a message today.", fContact: "Free eligibility check", fWA: ["Chat on","WhatsApp"],
       pDisc: "Figures are estimates, subject to bank approval and terms. Rates and prices may change without notice. Peninsular Malaysia only.",
@@ -174,7 +174,7 @@
   window.__fmtPhone = fmtPhone;
   const profile = () => { const p = store.get("sa_profile", { name: "", phone: "", branch: "" }); return { ...p, phone: fmtPhone(p.phone) }; };
   // sa_loan3: kadar lalai 2.3% (Wan, 22 Nov 2026)
-  const loanPref = () => ({ mode: "pct", dep: 0, depRM: 10000, target: 1000, rate: 2.3, years: 9, ncd: 0, insIn: false, reb: false, ...store.get("sa_loan3", {}) });
+  const loanPref = () => ({ mode: "pct", dep: 0, depRM: 10000, target: 1000, rate: 2.3, years: 9, ncd: 0, insIn: false, reb: false, booking: 0, ...store.get("sa_loan3", {}) });
 
   // Anggaran insurans komprehensif (tarif Semenanjung, kereta persendirian):
   // premium asas ikut cc untuk RM1,000 pertama + RM26 setiap RM1,000 seterusnya, tolak NCD, + SST 8% + duti setem RM10.
@@ -334,6 +334,7 @@
           <button data-d="target" class="${pref.mode === "target" ? "on" : ""}">${t("byMonthly")}</button>
         </div>
         <div id="depBox"></div>
+        <label>${t("bookL")}</label><input id="bookv" class="money" type="text" inputmode="decimal" value="${fmtMoney(pref.booking)}"><p class="note" style="margin:6px 0 0">${t("bookNote")}</p>
         <div class="row">
           <div><label>${t("rate")}</label><input id="rate" type="number" min="0" max="10" step="0.01" value="${pref.rate}"></div>
           <div><label>${t("tenure")}</label><select id="yrs">${[9, 8, 7, 6, 5, 4, 3, 2, 1].map(y => `<option ${y == pref.years ? "selected" : ""} value="${y}">${t("yrs", y)}</option>`).join("")}</select></div>
@@ -407,10 +408,17 @@
       box.querySelector(".colp input").oninput = e => { setColOverride(g.name, cur.name, Math.max(0, parseMoney(e.target.value))); drawOnly(); };
     };
     const drawOnly = () => { /* harga warna diubah: kira semula tanpa bina semula kotak warna */ update(true); };
+    // Booking deposit: sebahagian bayaran awal (deposit + insurans jika tunai); loan & ansuran tak berubah
+    const bookRows = r => {
+      if (!(v.booking > 0)) return "";
+      const up = r.dep + (v.insIn ? 0 : r.ins.total), kv = (a, b) => `<div class="kv"><span>${a}</span><span>${b}</span></div>`;
+      return (v.insIn ? kv(t("upTotal"), RM(up)) : "") + kv(t("cBook"), "-" + RM(v.booking)) + kv(t("upBal"), "<b>" + RM(Math.max(0, up - v.booking)) + "</b>") +
+        (v.booking > up ? `<p class="note" style="margin:2px 0 0">${t("bookOver", RM(v.booking - up))}</p>` : "");
+    };
     const update = (keep) => {
       const keepBoxes = keep === true; // hanya panggilan sengaja (true); abaikan objek Event dari oninput
       const dv = parseMoney($("#depv").value);
-      v = { ...v, rate: +$("#rate").value || 0, years: +$("#yrs").value, ncd: +$("#ncd").value, insIn: $("#insIn").checked };
+      v = { ...v, rate: +$("#rate").value || 0, years: +$("#yrs").value, ncd: +$("#ncd").value, insIn: $("#insIn").checked, booking: parseMoney($("#bookv").value) };
       if (v.mode === "rm") v.depRM = dv; else if (v.mode === "target") v.target = dv; else v.dep = dv;
       store.set("sa_loan3", v);
       const picks = [...view.querySelectorAll(".gsel")].map(s => +s.value);
@@ -435,7 +443,7 @@
           <div class="kv"><span>${t("deposit")} ${pct1(r.depPct)}%</span><span>${RM(r.dep)}</span></div>
           <div class="kv"><span>${t("loanAmt")}</span><span>${RM(r.fin)}</span></div>
           <div class="kv"><span>${t("inst", v.years, v.rate)}</span><b>${RM(r.m)}${t("perMonth")}</b></div>
-          ${v.insIn ? "" : `<div class="kv"><span>${t("upfront")}</span><span>${RM(r.dep + r.ins.total)}</span></div>`}</div>`;
+          ${v.insIn ? "" : `<div class="kv"><span>${t("upfront")}</span><span>${RM(r.dep + r.ins.total)}</span></div>`}${bookRows(r)}</div>`;
       }).join("") +
         (rows.length > 1 ? (() => {
           const vals = rows.map(r => tg ? r.dep : r.m), lo = rows[vals.indexOf(Math.min(...vals))];
@@ -450,7 +458,7 @@
       depInput(); update();
     });
     depInput();
-    view.querySelectorAll(".card select, #rate, #insIn").forEach(e => e.oninput = update);
+    view.querySelectorAll(".card select, #rate, #insIn, #bookv").forEach(e => e.oninput = update);
     $("#recolor").onclick = () => { neonSet = newNeon(); if (lastDraw) drawPoster(lastDraw.rows, lastDraw.v); };
     $("#dl").onclick = () => { if (!needProfile()) return; $("#cv").toBlob(b => saveBlob(b, "loan-poster.png")); };
     $("#share").onclick = () => { if (!needProfile()) return; $("#cv").toBlob(b => shareBlob(b, "loan-poster.png")); };
@@ -582,6 +590,7 @@
     // Live: ruang tambahan LIVE_CAR px semuanya untuk gambar kereta (saiz teks kekal), macam susun atur SA Studio
     const k = Math.min(cw / 900, (ch - (live ? LIVE_CAR : 0)) / 1150);
     const colRow = rows.some(q => q.g.colour && q.g.colour.price > 0); // baris harga warna dalam jadual (semua kad sama tinggi)
+    const bookRow = !live && v.booking > 0; // baris booking (poster Loan sahaja)
     rows.forEach((r, i) => {
       const col = i % L.cols, row = Math.floor(i / L.cols);
       const x = rows.length === 1 ? (W - cw) / 2 : pad + col * (cw + gap), y = areaTop + row * (ch + gap);
@@ -602,7 +611,7 @@
       const nx = bcx + br + 26 * k, nmax = x + cw - nx - 28 * k;
       ctx.textAlign = "left"; ctx.fillStyle = NAVY; fitF(r.g.name, nmax, 56 * k, 800); ctx.fillText(r.g.name, nx, bcy + 18 * k);
       // gambar kereta
-      const FIX = (690 + (colRow ? 54 : 0)) * k, imgTop = y + 148 * k, imgH = Math.max(ch - FIX - 148 * k, 120 * k);
+      const FIX = (690 + (colRow ? 54 : 0) + (bookRow ? 54 : 0)) * k, imgTop = y + 148 * k, imgH = Math.max(ch - FIX - 148 * k, 120 * k);
       if (!(r.g.colour && r.g.colour.img)) { // bayang lembut (gambar sisi tiada bayang; gambar warna ada bayang sendiri)
         ctx.save(); ctx.fillStyle = "rgba(10,23,51,.10)"; ctx.beginPath();
         ctx.ellipse(x + cw / 2, imgTop + imgH * .9, cw * .3, imgH * .03, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
@@ -624,7 +633,7 @@
       const rowsT = [
         [t("cPrice"), RM(r.g.basePrice != null ? r.g.basePrice : r.g.price)],
         ...(colRow ? [[t("cColour"), cPrice ? "+" + RM(cPrice) : "-"]] : []),
-        [t("cReb"), RM(r.reb)], [t("cDep"), RM(r.dep)],
+        [t("cReb"), RM(r.reb)], [t("cDep"), RM(r.dep)], ...(bookRow ? [[t("cBook"), RM(v.booking)]] : []),
         [t("cIns") + (v.ncd ? " · NCD " + v.ncd + "%" : ""), RM(r.ins.total)], [t("cLoan"), RM(r.fin), "hi"], [t("cRate"), v.rate + "%"]
       ];
       const tx = x + 32 * k, tr = x + cw - 32 * k, ty = imgTop + imgH, rh = 54 * k;
