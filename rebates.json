@@ -104,6 +104,13 @@
       "used": 14000
     },
     {
+      "title": "ALL-NEW HILUX BEV",
+      "label": "Promo worth up to",
+      "amount": "RM80,000*",
+      "conditions": "",
+      "used": 80000
+    },
+    {
       "title": "ALL-NEW YARIS CROSS HYBRID ELECTRIC",
       "label": "Promo worth up to",
       "amount": "RM4,000*",
@@ -174,12 +181,30 @@
       "used": 12000
     },
     {
+      "title": "ALL-NEW bZ4X",
+      "label": "Promo worth up to",
+      "amount": "RM40,000*",
+      "conditions": "",
+      "used": 40000
+    },
+    {
       "title": "HIACE",
+      "label": "",
+      "amount": "Service Voucher*",
+      "conditions": "",
+      "used": 0
+    },
+    {
+      "title": "HIACE SLWB",
       "label": "",
       "amount": "Service Voucher*",
       "conditions": "",
       "used": 0
     }
   ],
-  "unmapped": []
+  "unmapped": [
+    "ALL-NEW HILUX BEV",
+    "ALL-NEW bZ4X",
+    "HIACE SLWB"
+  ]
 }

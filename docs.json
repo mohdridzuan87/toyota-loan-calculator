@@ -136,12 +136,12 @@
     "url": "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/periodic-maintenance/july-2026/corolla-cross-july-2026.pdf"
    },
    {
-    "label": "GR Sport",
-    "url": "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/periodic-maintenance/july-2026/corolla-cross-gr-s-july-2026.pdf"
+    "label": "HEV",
+    "url": "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/periodic-maintenance/november-2026/corolla-cross-hev-november-2026.pdf"
    },
    {
-    "label": "HEV",
-    "url": "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/periodic-maintenance/july-2026/corolla-cross-hev-july-2026.pdf"
+    "label": "GR Sport",
+    "url": "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/periodic-maintenance/july-2026/corolla-cross-gr-s-july-2026.pdf"
    }
   ],
   "camry": [
@@ -215,5 +215,5 @@
    }
   ]
  },
- "updatedAt": "2026-11-22"
+ "updatedAt": "2026-12-02"
 }
