@@ -1,10 +1,13 @@
 name: Kemas kini harga & rebate Toyota
+# termasuk poster promosi: satu larian sahaja supaya tidak bertembung
 
 on:
   schedule:
-    - cron: "10 16 * * *"   # setiap hari 12:10 pagi waktu Malaysia (sandaran; pencetus laptop: Toyota Loan App Update)
-    - cron: "25 17 * * *"   # setiap hari 1:25 pagi waktu Malaysia
-    - cron: "40 18 * * *"   # setiap hari 2:40 pagi waktu Malaysia
+    # Sandaran, setiap hari (waktu Malaysia). Pencetus utama: laptop "Toyota Loan App Update" 12:15, 1:30, 2:45 pagi.
+    # Semua waktu disusun sekurang-kurangnya 10 minit daripada update lain (wanjasni.my, price list).
+    - cron: "40 16 * * *"   # 12:40 pagi
+    - cron: "55 17 * * *"   # 1:55 pagi
+    - cron: "10 19 * * *"   # 3:10 pagi
   workflow_dispatch:
 
 concurrency:
@@ -17,6 +20,7 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
         with:
@@ -41,17 +45,24 @@ jobs:
         run: |
           npm ci --prefix scripts
           node scripts/update-doc-images.mjs
+      - name: Poster promosi
+        id: promo
+        continue-on-error: true
+        run: node scripts/update-promos.mjs
       - name: Commit jika berubah
         run: |
-          git add -A prices.json rebates.json colours.json colour-prices.json docs.json doc-images.json assets/cars/col assets/docs
+          git add -A prices.json rebates.json colours.json colour-prices.json docs.json doc-images.json promos.json assets/cars/col assets/docs assets/promo
           if git diff --cached --quiet; then echo "Tiada perubahan"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Harga, rebate & warna Toyota dikemas kini automatik"
-          git pull --rebase origin main
-          git push
-      - name: Maklum jika gambar gagal atau rebate tidak dapat dibaca
-        if: steps.docimg.outcome == 'failure' || steps.rebate.outputs.warn == '1'
+          for i in 1 2 3; do
+            git pull --rebase --autostash -q origin main && git push && exit 0
+            echo "Push gagal (cubaan $i), cuba lagi"; sleep 10
+          done
+          exit 1
+      - name: Maklum jika gambar/poster gagal atau rebate tidak dapat dibaca
+        if: steps.docimg.outcome == 'failure' || steps.promo.outcome == 'failure' || steps.rebate.outputs.warn == '1'
         run: |
-          echo "::error::Semak langkah Rebate atau Gambar PNG (data lain sudah dikemas kini)"
+          echo "::error::Semak langkah Rebate, Gambar PNG atau Poster promosi (data lain sudah dikemas kini)"
           exit 1

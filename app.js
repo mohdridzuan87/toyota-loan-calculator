@@ -812,7 +812,7 @@
       `\n\n${t("msgPrice")}\n${harga}\n\n${t("msgChange")}\n${t("msgCta", p.phone)}`;
   }
 
-  // Gambar PNG senarai harga & MaxCheck rasmi (docs.json + doc-images.json, dikemas kini GitHub Actions setiap hari 12:10, 1:25 & 2:40 pagi)
+  // Gambar PNG senarai harga & MaxCheck rasmi (docs.json + doc-images.json, dikemas kini GitHub Actions setiap hari 12:15, 1:30 & 2:45 pagi)
   let DOCS = null, DIMG = null;
   const docPages = (kind, c) => ((DOCS && DIMG && DOCS[kind] && DOCS[kind][c.id]) || []).flatMap(x => DIMG.files[x.url] || []);
   function docsRow(c) {
@@ -1108,7 +1108,7 @@
   addEventListener("hashchange", route);
   applyChrome();
   route();
-  // Ambil harga (prices.json) & rebate (rebates.json) terkini tanpa cache — dikemas kini GitHub Actions setiap hari 12:10, 1:25 & 2:40 pagi
+  // Ambil harga (prices.json) & rebate (rebates.json) terkini tanpa cache — dikemas kini GitHub Actions setiap hari 12:15, 1:30 & 2:45 pagi
   const getJSON = f => fetch(f + "?ts=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null);
   Promise.all([getJSON("prices.json"), getJSON("rebates.json"), getJSON("colours.json"), getJSON("colour-prices.json"), getJSON("promos.json"), getJSON("docs.json"), getJSON("doc-images.json")]).then(([pr, rb, cj, cpj, pj, dj, di]) => {
     let changed = false;

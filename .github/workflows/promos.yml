@@ -1,11 +1,7 @@
 name: Kemas kini poster promosi Toyota
 
 on:
-  schedule:
-    - cron: "10 16 * * *"   # setiap hari 12:10 pagi waktu Malaysia (sandaran; pencetus laptop: Toyota Loan App Update)
-    - cron: "25 17 * * *"   # setiap hari 1:25 pagi waktu Malaysia
-    - cron: "40 18 * * *"   # setiap hari 2:40 pagi waktu Malaysia
-  workflow_dispatch:
+  workflow_dispatch:   # manual sahaja; jadual harian ada dalam rebates.yml
 
 concurrency:
   group: kemas-kini-data   # satu kemas kini pada satu masa (elak push bertembung)
@@ -32,5 +28,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Poster promosi Toyota dikemas kini automatik"
-          git pull --rebase origin main
-          git push
+          for i in 1 2 3; do
+            git pull --rebase --autostash -q origin main && git push && exit 0
+            echo "Push gagal (cubaan $i), cuba lagi"; sleep 10
+          done
+          exit 1
