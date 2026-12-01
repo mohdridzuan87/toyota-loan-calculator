@@ -34,6 +34,9 @@ const MAP = {
   "VELLFIRE HEV": ["Vellfire 2.5 HEV Executive Lounge"]
 };
 
+// Manual correction (Wan, 1 Dec 2026): Toyota's NEW YARIS tile (RM7,500) bundles a RM5,000 rebate with a free aerokit worth RM2,500.
+// Applies only while the tile still shows `tile`; if Toyota changes the figure the site follows Toyota again.
+const CASH_OVERRIDE = { "YARIS": { tile: 7500, cash: 5000 } };
 const norm = s => String(s || "").toUpperCase().replace(/\bALL-NEW\b|\bNEW\b/g, " ")
   .replace(/HYBRID ELECTRIC/g, "HEV").replace(/\s+/g, " ").trim();
 const num = s => { const m = String(s || "").match(/RM\s?([\d,]+)/i); return m ? +m[1].replace(/,/g, "") : 0; };
@@ -78,6 +81,7 @@ for (const l of tiles) {
   // Jika syarat sebut rebate tunai (cth. "RM3,500 rebate"), guna nilai tunai tertinggi
   const cash = [...String(l.conditionsText || "").matchAll(/RM\s?([\d,]+)\s*(?:cash\s*)?rebate/gi)].map(x => +x[1].replace(/,/g, ""));
   if (cash.length) amount = Math.max(...cash);
+  const ov = CASH_OVERRIDE[key]; if (ov && amount === ov.tile) amount = ov.cash;
   raw.push({ title: l.title, label: (promo.label || "").trim(), amount: (promo.text || "").trim(), conditions: l.conditionsText || "", used: amount });
   if (MAP[key]) for (const g of MAP[key]) byGrade[g] = amount;
   else unmapped.push(l.title);
