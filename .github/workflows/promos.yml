@@ -6,6 +6,7 @@ on:
 concurrency:
   group: kemas-kini-data   # satu kemas kini pada satu masa (elak push bertembung)
   cancel-in-progress: false
+  queue: max   # simpan semua run yang menunggu giliran; jangan batalkan
 
 permissions:
   contents: write

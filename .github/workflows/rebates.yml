@@ -3,16 +3,20 @@ name: Kemas kini harga & rebate Toyota
 
 on:
   schedule:
-    # Sandaran, setiap hari (waktu Malaysia). Pencetus utama: laptop "Toyota Loan App Update" 12:15, 1:30, 2:45 pagi.
-    # Semua waktu disusun sekurang-kurangnya 10 minit daripada update lain (wanjasni.my, price list).
-    - cron: "40 16 * * *"   # 12:40 pagi
-    - cron: "55 17 * * *"   # 1:55 pagi
-    - cron: "10 19 * * *"   # 3:10 pagi
+    # Setiap hari 12:40, 3:10 dan 5:40 pagi (waktu Malaysia). Pencetus utama: laptop "Toyota Loan App Update"; ini sandaran.
+    # Selang 10 minit daripada update lain (price list 12:30, wanjasni.my 12:50 / 1:00 / 1:10; setiap 2 jam 30 minit).
+    - cron: "40 0 * * *"
+      timezone: "Asia/Kuala_Lumpur"
+    - cron: "10 3 * * *"
+      timezone: "Asia/Kuala_Lumpur"
+    - cron: "40 5 * * *"
+      timezone: "Asia/Kuala_Lumpur"
   workflow_dispatch:
 
 concurrency:
   group: kemas-kini-data   # satu kemas kini pada satu masa (elak push bertembung)
   cancel-in-progress: false
+  queue: max   # simpan semua run yang menunggu giliran; jangan batalkan
 
 permissions:
   contents: write
