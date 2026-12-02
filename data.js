@@ -57,6 +57,26 @@ window.REBATES = {
 
 // Rebate manual untuk varian yang tiada dalam laman promo Toyota (digabung ke rebates.json oleh app.js). Aerokit percuma RM2,500 tidak ditolak dari harga.
 window.MANUAL_REBATES = { "Old Yaris 1.5E AT": 12000, "Old Yaris 1.5G AT": 12000 };
+// Kod model Toyota (Model Code) setiap varian, dari PDF senarai harga rasmi Toyota Malaysia (Peninsular, 16 Nov 2026; dibaca 2 Dis 2026).
+// Poster hanya papar bahagian sebelum "-" (cth. NSP151R) sebagai pill di sebelah nama model. Varian tanpa kod (cth. Old Yaris) tiada pill. Kemas kini bila Toyota tukar kod dalam senarai harga.
+window.MODEL_CODES = {
+  "Vios 1.5E AT": "NGC102R-EEXMKE", "Vios 1.5G AT": "NGC102R-EEXHKE", "Vios 1.5 HEV AT": "NYC100R-EEXHBE", "Vios 1.5 HEV GR Sport": "NYC100R-EEXGBE",
+  "Yaris 1.5E AT": "NSP151R-BHXRKE", "Yaris 1.5G AT": "NSP151R-BHXGKE",
+  "Yaris Cross 1.5S": "NGC200R-EHXHKE", "Yaris Cross 1.5S HEV": "NYC200R-EHXHBE",
+  "Corolla 1.8G": "ZRE211R-GEXEKE", "Corolla GR Sport": "ZRE211R-GEXXKE",
+  "Corolla Cross 1.8V AT": "ZSG10R-JHXEKE", "Corolla Cross HEV": "ZVG10R-JHXEBE", "Corolla Cross HEV GR Sport": "ZVG10R-JHXRBE",
+  "Camry 2.5V AT": "AXVA80R-JEZVBTHG", "Camry 2.5 HEV": "AXVH80R-JEXVBTHH",
+  "Veloz 1.5 AT": "W151RE-LBQFM",
+  "Innova Zenix 2.0V": "MAGA10R-BRXHBE", "Innova Zenix 2.0 HEV": "MAGH10R-BPXHBE",
+  "Fortuner 2.4 AT 4WD": "GUN155R-SETLXE", "Fortuner 2.8 VRZ AT 4WD": "GUN156R-SETHXE", "Fortuner 2.7 SRZ AT 4WD": "TGN156R-SETHKE",
+  "Hilux Single Cab 2.4 MT 4WD": "GUN125R-BEFLXE", "Hilux Double Cab 2.4E MT 4WD": "GUN125R-DEFSXE", "Hilux Double Cab 2.4E AT 4WD": "GUN125R-DETSXE",
+  "Hilux Double Cab 2.4V AT 4WD": "GUN125R-DETHXE", "Hilux Double Cab 2.8 Rogue AT 4WD": "GUN126R-DETHXE", "Hilux GR Sport 2.8 AT 4WD": "GUN126R-DETHXE",
+  "Hiace Panel Van 3.0 Turbo Diesel": "KDH201R-RBMDYE",
+  "Harrier 2.5 HEV": "AXUH80R-ANXSB",
+  "Alphard 2.4T Executive Lounge": "TAHA40R-PFZVTE",
+  "Vellfire 2.5": "AGH40R-PFXTKE", "Vellfire 2.5 HEV Executive Lounge": "AAHH40R-PFXZBE"
+};
+
 // Old Yaris guna senarai warna & harga warna yang SAMA dengan Yaris baharu (Wan, 2 Dis 2026). Gambar warna = badan Yaris baharu (tiada gambar warna model lama).
 window.COLOUR_ALIAS = { "Old Yaris 1.5E AT": "Yaris 1.5E AT", "Old Yaris 1.5G AT": "Yaris 1.5G AT" };
 

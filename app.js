@@ -598,7 +598,18 @@
       if (one) { ctx.save(); rr(ctx, x, y, cw, ch, 30 * k); ctx.clip(); }
       const rbw = one ? ribbon(x + cw, y, 128 * k, true) : 0; if (one) ctx.restore();
       const nx = bcx + br + 26 * k, nmax = x + cw - nx - 28 * k - rbw;
-      ctx.textAlign = "left"; ctx.fillStyle = NAVY; fitF(r.g.name, nmax, 56 * k, 800); ctx.fillText(r.g.name, nx, bcy + 18 * k);
+      // pill kod model Toyota di sebelah nama (kod dari data.js MODEL_CODES; tiada kod = tiada pill)
+      // nama model kekal sebesar asal (Wan, 2 Dis 2026): jika pill di sebelah memaksa nama dikecilkan, pill turun ke bawah nama (susun dua baris)
+      const mcode = String((window.MODEL_CODES || {})[r.g.name] || "").split("-")[0]; let pw = 0, pz = 26 * k, stack = false; // hanya bahagian sebelum "-" (Wan, 2 Dis 2026)
+      if (mcode) { F(800, pz); ctx.letterSpacing = 1.2 * k + "px"; pw = ctx.measureText(mcode).width + 40 * k; ctx.letterSpacing = "0px"; stack = fitF(r.g.name, nmax - pw - 20 * k, 56 * k, 800) < fitF(r.g.name, nmax, 56 * k, 800); if (stack) pz = 21 * k; }
+      ctx.textAlign = "left"; ctx.fillStyle = NAVY; fitF(r.g.name, mcode && !stack ? nmax - pw - 20 * k : nmax, 56 * k, 800);
+      ctx.fillText(r.g.name, nx, stack ? bcy - 2 * k : bcy + 18 * k);
+      if (mcode) {
+        const nw = ctx.measureText(r.g.name).width, ph = (stack ? 40 : 46) * k, px = stack ? nx : nx + nw + 20 * k, py = stack ? bcy + 12 * k : bcy + 4 * k - ph / 2;
+        if (stack) { F(800, pz); ctx.letterSpacing = 1.2 * k + "px"; pw = ctx.measureText(mcode).width + 36 * k; }
+        rr(ctx, px, py, pw, ph, ph / 2); ctx.fillStyle = NAVY; ctx.fill();
+        F(800, pz); ctx.letterSpacing = 1.2 * k + "px"; ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.fillText(mcode, px + pw / 2 + .6 * k, py + ph / 2 + pz * .34); ctx.letterSpacing = "0px"; ctx.textAlign = "left";
+      }
       // gambar kereta
       const FIX = ((live ? 690 : 644) + (colRow ? 54 : 0) + (bookRow ? 54 : 0) + (r.disc > 0 ? 54 : 0)) * k, imgTop = y + 148 * k, imgH = Math.max(ch - FIX - 148 * k, 120 * k);
       if (!(r.g.colour && r.g.colour.img)) { // bayang lembut (gambar sisi tiada bayang; gambar warna ada bayang sendiri)
