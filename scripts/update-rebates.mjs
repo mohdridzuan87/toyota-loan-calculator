@@ -37,6 +37,9 @@ const MAP = {
 // Manual correction (Wan, 1 Dec 2026): Toyota's NEW YARIS tile (RM7,500) bundles a RM5,000 rebate with a free aerokit worth RM2,500.
 // Applies only while the tile still shows `tile`; if Toyota changes the figure the site follows Toyota again.
 const CASH_OVERRIDE = { "YARIS": { tile: 7500, cash: 5000 } };
+// Promo Toyota yang sengaja TIDAK ada dalam loan calculator (bukan varian di data.js): tak dikira "tidak dipetakan" supaya workflow tak gagal.
+// Hilux BEV & bZ4X (EV), Hiace SLWB (Wan 2 Dis 2026). Tambah di sini jika Toyota letak model baharu yang memang tak dipakai.
+const IGNORED = new Set(["HILUX BEV", "BZ4X", "HIACE SLWB"]);
 const norm = s => String(s || "").toUpperCase().replace(/\bALL-NEW\b|\bNEW\b/g, " ")
   .replace(/HYBRID ELECTRIC/g, "HEV").replace(/\s+/g, " ").trim();
 const num = s => { const m = String(s || "").match(/RM\s?([\d,]+)/i); return m ? +m[1].replace(/,/g, "") : 0; };
@@ -84,8 +87,8 @@ for (const l of tiles) {
   const ov = CASH_OVERRIDE[key]; if (ov && amount === ov.tile) amount = ov.cash;
   raw.push({ title: l.title, label: (promo.label || "").trim(), amount: (promo.text || "").trim(), conditions: l.conditionsText || "", used: amount });
   if (MAP[key]) for (const g of MAP[key]) byGrade[g] = amount;
-  else unmapped.push(l.title);
-  if (!amount && !isVoucher(JSON.stringify([l.discountAmount, l.discountLabel, l.installmentsLabel]))) missed.push(l.title);
+  else if (!IGNORED.has(key)) unmapped.push(l.title);
+  if (!amount && !IGNORED.has(key) && !isVoucher(JSON.stringify([l.discountAmount, l.discountLabel, l.installmentsLabel]))) missed.push(l.title);
 }
 
 const prev = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : {};
