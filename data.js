@@ -57,6 +57,8 @@ window.REBATES = {
 
 // Rebate manual untuk varian yang tiada dalam laman promo Toyota (digabung ke rebates.json oleh app.js). Aerokit percuma RM2,500 tidak ditolak dari harga.
 window.MANUAL_REBATES = { "Old Yaris 1.5E AT": 12000, "Old Yaris 1.5G AT": 12000 };
+// Old Yaris guna senarai warna & harga warna yang SAMA dengan Yaris baharu (Wan, 2 Dis 2026). Gambar warna = badan Yaris baharu (tiada gambar warna model lama).
+window.COLOUR_ALIAS = { "Old Yaris 1.5E AT": "Yaris 1.5E AT", "Old Yaris 1.5G AT": "Yaris 1.5G AT" };
 
 // E-brochure rasmi (salinan dalam brochures/, sumber asal di bawah). Dikemas kini 22 Nov 2026.
 const BR = "https://www.toyota.com.my/content/dam/malaysia/model-brochures/brochures/";

@@ -1126,6 +1126,7 @@
     }
     if (cj && cj.byGrade) { COL = cj; changed = true; }
     if (cpj && cpj.byGrade) { CP = cpj; changed = true; }
+    for (const [o, n] of Object.entries(window.COLOUR_ALIAS || {})) { if (COL.byGrade[n]) COL.byGrade[o] = COL.byGrade[n]; if (CP.byGrade[n]) CP.byGrade[o] = CP.byGrade[n]; }
     if (pj && Array.isArray(pj.items)) { PROMOS = pj; changed = true; }
     if (changed && !/^akaun/.test(location.hash.slice(1))) route();
   });
