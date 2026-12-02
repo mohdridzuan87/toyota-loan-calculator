@@ -19,6 +19,7 @@ const pagesFor = (carId, name) => {
   switch (carId) {
     case "vios": return gr ? ["vios/vios-hev-gr-sport.html", "vios/vios-hybrid-electric.html"] : hev ? ["vios/vios-hybrid-electric.html"] : ["vios.html"];
     case "yaris": return ["yaris.html"];
+    case "yaris-old": return [];
     case "yaris-cross": return ["yaris-cross-hybrid-electric.html"];
     case "corolla": return gr ? ["corolla/corolla-gr-sport.html", "corolla.html"] : ["corolla.html"];
     case "corolla-cross": return gr ? ["corolla-cross-hybrid-electric/corolla-cross-hev-gr-sport.html", "corolla-cross-hybrid-electric.html"] : ["corolla-cross-hybrid-electric.html"];

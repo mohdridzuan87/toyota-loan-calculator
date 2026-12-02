@@ -6,6 +6,9 @@ window.CARS = [
     grades: [["Vios 1.5E AT", "Petrol", 90600], ["Vios 1.5G AT", "Petrol", 96600], ["Vios 1.5 HEV AT", "HEV", 103900], ["Vios 1.5 HEV GR Sport", "HEV", 109900]] },
   { id: "yaris", name: "Yaris", type: "Hatchback", img: "assets/cars/yaris.jpg", url: U + "yaris.html",
     grades: [["Yaris 1.5E AT", "Petrol", 90400], ["Yaris 1.5G AT", "Petrol", 96400]] },
+  // Model lama (stok sebelum New Facelift). Tiada dalam senarai harga rasmi Toyota: harga & rebate dari Wan (2 Dis 2026), kekal manual (tidak ditimpa auto-update).
+  { id: "yaris-old", name: "Old Yaris", type: "Hatchback", old: true, img: "assets/cars/yaris.jpg", url: U + "yaris.html",
+    grades: [["Old Yaris 1.5E AT", "Petrol", 88000], ["Old Yaris 1.5G AT", "Petrol", 91600]] },
   { id: "yaris-cross", name: "Yaris Cross", type: "SUV", img: "assets/cars/yaris-cross.jpg", url: U + "yaris-cross-hybrid-electric/yaris-cross.html",
     grades: [["Yaris Cross 1.5S", "Petrol", 99900], ["Yaris Cross 1.5S HEV", "HEV", 109900]] },
   { id: "corolla", name: "Corolla", type: "Sedan", img: "assets/cars/corolla.jpg", url: U + "corolla.html",
@@ -51,6 +54,9 @@ window.REBATES = {
     "Hilux Double Cab 2.4V AT 4WD": 14000, "Hilux Double Cab 2.8 Rogue AT 4WD": 14000
   }
 };
+
+// Rebate manual untuk varian yang tiada dalam laman promo Toyota (digabung ke rebates.json oleh app.js). Aerokit percuma RM2,500 tidak ditolak dari harga.
+window.MANUAL_REBATES = { "Old Yaris 1.5E AT": 12000, "Old Yaris 1.5G AT": 12000 };
 
 // E-brochure rasmi (salinan dalam brochures/, sumber asal di bawah). Dikemas kini 22 Nov 2026.
 const BR = "https://www.toyota.com.my/content/dam/malaysia/model-brochures/brochures/";

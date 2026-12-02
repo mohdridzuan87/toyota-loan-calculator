@@ -197,7 +197,8 @@
   let PRICE_AT = ""; // tarikh semakan harga (prices.json), untuk nota sumber insurans
   const pct1 = n => (Math.round(n * 10) / 10).toString();
   // Rebate: rebates.json (dikemas kini harian oleh GitHub Actions dari laman promo Toyota MY); data.js = sandaran
-  let REB = window.REBATES || { byGrade: {} };
+  const withManual = r => ({ ...r, byGrade: { ...(window.MANUAL_REBATES || {}), ...r.byGrade } });
+  let REB = withManual(window.REBATES || { byGrade: {} });
   // Nilai yang SA ubah hanya sah untuk bulan promo yang sama
   const rebOverrides = () => { const o = store.get("sa_reb2", {}); return o.month === REB.month ? o.values || {} : {}; };
   const setRebOverride = (name, val) => { store.set("sa_reb2", { month: REB.month, values: { ...rebOverrides(), [name]: val } }); };
@@ -283,7 +284,7 @@
     if (!items.length) return `
       <section class="hero">
         <div class="strip">${CARS.slice(0, 8).map(c => `<img src="${c.img}" alt="${c.name}">`).join("")}</div>
-        <span class="badge">${t("new")}</span><small>${t("models", CARS.length)}</small>
+        <span class="badge">${t("new")}</span><small>${t("models", CARS.filter(c => !c.old).length)}</small>
         <h3>${t("heroH", p.name ? esc(p.name.split(" ")[0]) + (lang === "en" ? "'s" : "") : t("you"))}</h3>
         <p>${t("heroP")}</p>
         <a class="btn white" href="#brosur">${t("openBroch")}</a>
@@ -487,7 +488,7 @@
   const fit = (ctx, text, maxW, size, weight = 800) => { let s = size; do { ctx.font = `${weight} ${s}px "Plus Jakarta Sans", sans-serif`; s -= 2; } while (ctx.measureText(text).width > maxW && s > 20); };
 
   // Gambar kereta lutsinar (assets/cars/cut) ikut varian: GR Sport / HEV ada gambar sendiri
-  const CUTS = new Set(["vios","vios-hev","vios-grs","yaris","yaris-cross","yaris-cross-hev","corolla","corolla-grs","corolla-cross","corolla-cross-hev","corolla-cross-grs","camry","camry-hev","veloz","zenix","zenix-hev","fortuner","hilux","hilux-grs","hiace","harrier","alphard","vellfire","vellfire-hev"]);
+  const CUTS = new Set(["vios","vios-hev","vios-grs","yaris","yaris-old","yaris-cross","yaris-cross-hev","corolla","corolla-grs","corolla-cross","corolla-cross-hev","corolla-cross-grs","camry","camry-hev","veloz","zenix","zenix-hev","fortuner","hilux","hilux-grs","hiace","harrier","alphard","vellfire","vellfire-hev"]);
   // Gambar kereta ikut warna dipilih (assets/cars/col, dari laman Toyota); dipotong tepi kosong sekali dan di-cache
   const trimCache = {};
   const loadCar = src => {
@@ -843,7 +844,7 @@
   function brosur() {
     view.innerHTML = `
       <h2>${t("broH")}</h2><p class="sub">${t("broSub")}</p>
-      <div class="list">${CARS.map((c, i) => `
+      <div class="list">${CARS.map((c, i) => c.old ? "" : `
         <div class="car"><img src="${c.img}" alt="${esc(c.name)}"><div class="t"><b>${esc(c.name)}</b><small>${c.type === "Pickup" ? t("pickup") : c.type} · ${t("from")} ${RM(Math.min(...c.grades.map(g => g[2])))}</small></div>
         <div style="display:grid;gap:6px">${BROCH[c.id] ? `<button class="btn red" data-pdf="${i}" style="padding:8px 12px">PDF</button>` : ""}</div>${docsRow(c)}</div>`).join("")}</div>
       <p class="note">${t("broNote")}</p>`;
@@ -1121,7 +1122,7 @@
     }
     if (rb && rb.byGrade) {
       if (JSON.stringify(rb.byGrade) !== JSON.stringify(REB.byGrade) || rb.month !== REB.month) changed = true;
-      REB = rb;
+      REB = withManual(rb);
     }
     if (cj && cj.byGrade) { COL = cj; changed = true; }
     if (cpj && cpj.byGrade) { CP = cpj; changed = true; }
