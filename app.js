@@ -600,7 +600,7 @@
       const nx = bcx + br + 26 * k, nmax = x + cw - nx - 28 * k - rbw;
       // pill kod model Toyota di sebelah nama (kod dari data.js MODEL_CODES; tiada kod = tiada pill)
       // nama model kekal sebesar asal (Wan, 2 Dis 2026): jika pill di sebelah memaksa nama dikecilkan, pill turun ke bawah nama (susun dua baris)
-      const mcode = String((window.MODEL_CODES || {})[r.g.name] || "").split("-")[0]; let pw = 0, pz = 26 * k, stack = false; // hanya bahagian sebelum "-" (Wan, 2 Dis 2026)
+      const mcode = (window.MODEL_CODES || {})[r.g.name] || ""; let pw = 0, pz = 26 * k, stack = false; // kod penuh (Wan, 2 Dis 2026; sempat cuba bahagian sebelum "-" sahaja)
       if (mcode) { F(800, pz); ctx.letterSpacing = 1.2 * k + "px"; pw = ctx.measureText(mcode).width + 40 * k; ctx.letterSpacing = "0px"; stack = fitF(r.g.name, nmax - pw - 20 * k, 56 * k, 800) < fitF(r.g.name, nmax, 56 * k, 800); if (stack) pz = 21 * k; }
       ctx.textAlign = "left"; ctx.fillStyle = NAVY; fitF(r.g.name, mcode && !stack ? nmax - pw - 20 * k : nmax, 56 * k, 800);
       ctx.fillText(r.g.name, nx, stack ? bcy - 2 * k : bcy + 18 * k);

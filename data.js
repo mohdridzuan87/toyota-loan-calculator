@@ -58,7 +58,7 @@ window.REBATES = {
 // Rebate manual untuk varian yang tiada dalam laman promo Toyota (digabung ke rebates.json oleh app.js). Aerokit percuma RM2,500 tidak ditolak dari harga.
 window.MANUAL_REBATES = { "Old Yaris 1.5E AT": 12000, "Old Yaris 1.5G AT": 12000 };
 // Kod model Toyota (Model Code) setiap varian, dari PDF senarai harga rasmi Toyota Malaysia (Peninsular, 16 Nov 2026; dibaca 2 Dis 2026).
-// Poster hanya papar bahagian sebelum "-" (cth. NSP151R) sebagai pill di sebelah nama model. Varian tanpa kod (cth. Old Yaris) tiada pill. Kemas kini bila Toyota tukar kod dalam senarai harga.
+// Poster papar kod penuh sebagai pill di sebelah nama model (di bawah nama jika tak muat). Varian tanpa kod (cth. Old Yaris) tiada pill. Kemas kini bila Toyota tukar kod dalam senarai harga.
 window.MODEL_CODES = {
   "Vios 1.5E AT": "NGC102R-EEXMKE", "Vios 1.5G AT": "NGC102R-EEXHKE", "Vios 1.5 HEV AT": "NYC100R-EEXHBE", "Vios 1.5 HEV GR Sport": "NYC100R-EEXGBE",
   "Yaris 1.5E AT": "NSP151R-BHXRKE", "Yaris 1.5G AT": "NSP151R-BHXGKE",
