@@ -36,5 +36,8 @@
     "Hilux Single Cab 2.4 MT 4WD": 104880,
     "Hiace Panel Van 3.0 Turbo Diesel": 127800
   },
-  "missing": []
+  "missing": [
+    "Old Yaris 1.5E AT",
+    "Old Yaris 1.5G AT"
+  ]
 }
