@@ -75,7 +75,7 @@
       name: "Nama", phone: "Nombor telefon", branch: "Cawangan (pilihan)", save: "Simpan",
       accNote: "Data disimpan dalam pelayar telefon ini sahaja, tidak dihantar ke mana-mana pelayan.", savedProf: "Profil disimpan",
       cTitle: "ANGGARAN LOAN", cSub: "Bandingkan ansuran bulanan setiap varian", cMixed: "Anggaran Loan Toyota",
-      cPrice: "Harga kenderaan (OTR)", cColour: "Harga warna premium", cReb: "Rebate", cDep: "Deposit (selepas rebate)", cDisc: "Extra Discount", discL: n => `Extra Discount ${n} (RM)`, afterDisc: "Harga selepas rebate & Extra Discount", afterDiscOnly: "Harga selepas Extra Discount", cBook: "Booking deposit", bookL: "Booking deposit (RM)", bookNote: "Diasingkan daripada deposit. Jumlah loan = harga - rebate - Extra Discount - booking - deposit.", upBal: "Baki bayaran awal (selepas booking)", upTotal: "Jumlah bayaran awal", bookOver: m => `Booking melebihi harga selepas rebate sebanyak ${m}.`, cIns: "Insurans anggaran", cLoan: "Jumlah loan (anggaran)", cRate: "Kadar faedah (anggaran)",
+      cPrice: "Harga kenderaan (OTR)", cColour: "Harga warna premium", cReb: "Rebate", cDep: "Deposit (selepas rebate)", cDisc: "Extra Discount", discL: n => `Extra Discount ${n} (RM)`, afterDisc: "Harga selepas rebate & Extra Discount", afterDiscOnly: "Harga selepas Extra Discount", cBook: "Booking deposit", cBookIn: "Termasuk booking deposit", cDepBal: "Baki downpayment (selepas booking)", bookL: "Booking deposit (RM)", bookNote: "Booking sudah termasuk dalam deposit di atas (bukan tambahan). Contoh: deposit RM10,000 termasuk booking RM500, baki downpayment RM9,500. Jumlah loan = harga - rebate - Extra Discount - deposit.", upBal: "Baki bayaran awal (selepas booking)", upTotal: "Jumlah bayaran awal", bookOver: m => `Booking melebihi jumlah deposit sebanyak ${m}.`, cIns: "Insurans anggaran", cLoan: "Jumlah loan (anggaran)", cRate: "Kadar faedah (anggaran)",
       cLow: "Ansuran bulanan", cMonth: "/bulan", cYears: n => n + " Tahun", cLowest: "Terendah",
       fElig: "Nak tahu layak atau tidak? Hantar mesej kepada saya hari ini.", fContact: "Semakan kelayakan percuma", fWA: ["Sembang di","WhatsApp"],
       pDisc: "Angka adalah anggaran dan tertakluk pada kelulusan serta terma bank. Kadar dan harga boleh berubah tanpa notis. Semenanjung Malaysia sahaja.",
@@ -143,7 +143,7 @@
       name: "Name", phone: "Phone number", branch: "Branch (optional)", save: "Save",
       accNote: "Data is stored in this phone's browser only and never sent to any server.", savedProf: "Profile saved",
       cTitle: "LOAN ESTIMATE", cSub: "Compare the monthly instalment of each variant", cMixed: "Toyota Loan Estimate",
-      cPrice: "Vehicle price (OTR)", cColour: "Premium colour price", cReb: "Rebate", cDep: "Down payment (after rebate)", cDisc: "Extra Discount", discL: n => `Extra Discount ${n} (RM)`, afterDisc: "Price after rebate & Extra Discount", afterDiscOnly: "Price after Extra Discount", cBook: "Booking deposit", bookL: "Booking deposit (RM)", bookNote: "Separate from the down payment. Loan amount = price - rebate - Extra Discount - booking - down payment.", upBal: "Upfront balance (after booking)", upTotal: "Total upfront", bookOver: m => `Booking exceeds the price after rebate by ${m}.`, cIns: "Est. insurance", cLoan: "Loan amount (est.)", cRate: "Interest rate (est.)",
+      cPrice: "Vehicle price (OTR)", cColour: "Premium colour price", cReb: "Rebate", cDep: "Down payment (after rebate)", cDisc: "Extra Discount", discL: n => `Extra Discount ${n} (RM)`, afterDisc: "Price after rebate & Extra Discount", afterDiscOnly: "Price after Extra Discount", cBook: "Booking deposit", cBookIn: "Includes booking deposit", cDepBal: "Down payment balance (after booking)", bookL: "Booking deposit (RM)", bookNote: "Booking is already included in the down payment above (not extra). Example: RM10,000 down payment including RM500 booking leaves a RM9,500 balance. Loan amount = price - rebate - Extra Discount - down payment.", upBal: "Upfront balance (after booking)", upTotal: "Total upfront", bookOver: m => `Booking exceeds the down payment by ${m}.`, cIns: "Est. insurance", cLoan: "Loan amount (est.)", cRate: "Interest rate (est.)",
       cLow: "Monthly instalment", cMonth: "/month", cYears: n => n + (n === 1 ? " Year" : " Years"), cLowest: "Lowest",
       fElig: "Curious if you qualify? Send me a message today.", fContact: "Free eligibility check", fWA: ["Chat on","WhatsApp"],
       pDisc: "Figures are estimates, subject to bank approval and terms. Rates and prices may change without notice. Peninsular Malaysia only.",
@@ -232,14 +232,16 @@
   const calc = (g, v) => {
     const r = v.rate / 100, n = v.years, ins = insurance(g, v.ncd), insFin = v.insIn ? ins.total : 0;
     const reb = Math.min(rebateOf(g), g.price), disc = v.noDisc ? 0 : Math.min(Math.max(0, discs()[g.name] || 0), g.price - reb), net = g.price - reb - disc;
-    // Wan, 30 Nov 2026: jumlah loan = harga - rebate - extra discount - booking - deposit (+ insurans jika dalam loan)
-    const book = Math.min(Math.max(0, v.booking || 0), net), left = net - book;
+    // Wan, 6 Dis 2026: booking deposit ialah SEBAHAGIAN daripada deposit (bukan tambahan). Jumlah loan = harga - rebate - extra discount - deposit (+ insurans jika dalam loan).
+    // Cth: deposit RM10,000 termasuk booking RM500 -> baki downpayment RM9,500.
+    const left = net;
     let dep;
     if (v.mode === "rm") dep = Math.min(Math.max(0, v.depRM), left);
     else if (v.mode === "target") dep = Math.min(left, Math.max(0, left + insFin - (v.target * 12 * n) / (1 + r * n)));
     else dep = Math.min(left, net * v.dep / 100);
+    const book = Math.min(Math.max(0, v.booking || 0), dep), bal = dep - book;
     const fin = Math.max(0, left + insFin - dep);
-    return { g, ins, insFin, reb, disc, net, book, left, dep, depPct: net ? dep / net * 100 : 0, fin, m: fin * (1 + r * n) / (12 * n) };
+    return { g, ins, insFin, reb, disc, net, book, bal, left, dep, depPct: net ? dep / net * 100 : 0, fin, m: fin * (1 + r * n) / (12 * n) };
   };
 
   // Nombor RM: papar pemisah ribu semasa menaip (20000 -> 20,000; 1500.5 -> 1,500.5)
@@ -415,12 +417,12 @@
       box.querySelector(".colp input").oninput = e => { setColOverride(g.name, cur.name, Math.max(0, parseMoney(e.target.value))); drawOnly(); };
     };
     const drawOnly = () => { /* harga warna diubah: kira semula tanpa bina semula kotak warna */ update(true); };
-    // Booking diasingkan daripada deposit: kedua-duanya tolak jumlah loan; baki bayaran awal = deposit (+ insurans jika bayar berasingan)
+    // Booking ialah sebahagian daripada deposit: jumlah bayaran awal = deposit (+ insurans jika bayar berasingan); baki = jumlah itu tolak booking
     const bookRows = r => {
       if (!(v.booking > 0)) return "";
-      const bal = r.dep + (v.insIn ? 0 : r.ins.total), kv = (a, b) => `<div class="kv"><span>${a}</span><span>${b}</span></div>`;
-      return kv(t("upTotal"), RM(r.book + bal)) + kv(t("upBal"), "<b>" + RM(bal) + "</b>") +
-        (v.booking > r.net ? `<p class="note" style="margin:2px 0 0">${t("bookOver", RM(v.booking - r.net))}</p>` : "");
+      const ex = v.insIn ? 0 : r.ins.total, kv = (a, b) => `<div class="kv"><span>${a}</span><span>${b}</span></div>`;
+      return kv(t("upTotal"), RM(r.dep + ex)) + kv(t("upBal"), "<b>" + RM(r.bal + ex) + "</b>") +
+        (v.booking > r.dep ? `<p class="note" style="margin:2px 0 0">${t("bookOver", RM(v.booking - r.dep))}</p>` : "");
     };
     const update = (keep) => {
       const keepBoxes = keep === true; // hanya panggilan sengaja (true); abaikan objek Event dari oninput
@@ -446,8 +448,9 @@
           <div class="kv"><span>${t("otr")}</span><span>${RM(r.g.basePrice != null ? r.g.basePrice : r.g.price)}</span></div>
           ${r.g.colour && r.g.colour.price ? `<div class="kv"><span>${t("colLabel")}: ${esc(r.g.colour.name)}</span><span>+${RM(r.g.colour.price)}</span></div>` : ""}
           ${r.reb ? `<div class="kv"><span>${t("rebate")}</span><span>-${RM(r.reb)}</span></div>` : ""}${r.disc ? `<div class="kv"><span>${t("cDisc")}</span><span>-${RM(r.disc)}</span></div>` : ""}${r.reb || r.disc ? `<div class="kv"><span>${t(r.disc ? (r.reb ? "afterDisc" : "afterDiscOnly") : "afterReb")}</span><b>${RM(r.net)}</b></div>` : ""}
-          ${v.booking > 0 ? `<div class="kv"><span>${t("cBook")}</span><b>${RM(r.book)}</b></div>` : ""}
+
           <div class="kv"><span>${t("deposit")} ${pct1(r.depPct)}%</span><span>${RM(r.dep)}</span></div>
+          ${v.booking > 0 ? `<div class="kv"><span>${t("cBookIn")}</span><span>${RM(r.book)}</span></div><div class="kv"><span>${t("cDepBal")}</span><b>${RM(r.bal)}</b></div>` : ""}
           <div class="kv"><span>${t("insEst", v.ncd)}${t(v.insIn ? "inLoan" : "exLoan")}</span><span>${RM(r.ins.total)}</span></div>
           <div class="kv"><span>${t("loanAmt")}</span><span>${RM(r.fin)}</span></div>
           <div class="kv"><span>${t("inst", v.years, v.rate)}</span><b>${RM(r.m)}${t("perMonth")}</b></div>
@@ -578,7 +581,7 @@
     // Live: ruang tambahan LIVE_CAR px semuanya untuk gambar kereta (saiz teks kekal), macam susun atur SA Studio
     const k = live ? Math.min(cw / 900, (ch - LIVE_CAR) / 1150) : Math.min(cw / 880, ch / 1340); // Loan: ruang lebih untuk kereta
     const colRow = rows.some(q => q.g.colour && q.g.colour.price > 0); // baris harga warna dalam jadual (semua kad sama tinggi)
-    const bookRow = !live && v.booking > 0; // baris booking (poster Loan sahaja)
+    const bookRow = !live && rows.some(q => q.book > 0); // 2 baris booking (termasuk dalam deposit + baki downpayment), poster Loan sahaja; semua kad sama tinggi
     rows.forEach((r, i) => {
       const col = i % L.cols, row = Math.floor(i / L.cols);
       const x = rows.length === 1 ? (W - cw) / 2 : pad + col * (cw + gap), y = areaTop + row * (ch + gap);
@@ -612,7 +615,7 @@
         F(800, pz); ctx.letterSpacing = 1.2 * k + "px"; ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.fillText(mcode, px + pw / 2 + .6 * k, py + ph / 2 + pz * .34); ctx.letterSpacing = "0px"; ctx.textAlign = "left";
       }
       // gambar kereta
-      const FIX = ((live ? 690 : 644) + (colRow ? 54 : 0) + (bookRow ? 54 : 0) + (r.disc > 0 ? 54 : 0)) * k, imgTop = y + 148 * k, imgH = Math.max(ch - FIX - 148 * k, 120 * k);
+      const FIX = ((live ? 690 : 644) + (colRow ? 54 : 0) + (bookRow ? 108 : 0) + (r.disc > 0 ? 54 : 0)) * k, imgTop = y + 148 * k, imgH = Math.max(ch - FIX - 148 * k, 120 * k);
       if (!(r.g.colour && r.g.colour.img)) { // bayang lembut (gambar sisi tiada bayang; gambar warna ada bayang sendiri)
         ctx.save(); ctx.fillStyle = "rgba(10,23,51,.10)"; ctx.beginPath();
         ctx.ellipse(x + cw / 2, imgTop + imgH * .9, cw * .3, imgH * .03, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
@@ -639,7 +642,7 @@
       const rowsT = [
         [t("cPrice"), RM(r.g.basePrice != null ? r.g.basePrice : r.g.price)],
         ...(colRow ? [[t("cColour"), cPrice ? "+" + RM(cPrice) : "-"]] : []),
-        [t("cReb"), RM(r.reb)], ...(r.disc > 0 ? [[t("cDisc"), RM(r.disc)]] : []), ...(bookRow ? [[t("cBook"), RM(r.book)]] : []), [t("cDep"), RM(r.dep)],
+        [t("cReb"), RM(r.reb)], ...(r.disc > 0 ? [[t("cDisc"), RM(r.disc)]] : []), [t("cDep"), RM(r.dep)], ...(bookRow ? [[t("cBookIn"), RM(r.book)], [t("cDepBal"), RM(r.bal)]] : []),
         [t("cIns") + (v.ncd ? ", NCD " + v.ncd + "%" : "") + " (" + t(v.insIn ? "cIn" : "cEx") + ")", RM(r.ins.total)], [t("cLoan"), RM(r.fin), "hi"], [t("cRate"), v.rate + "%"]
       ];
       const tx = x + 32 * k, tr = x + cw - 32 * k, ty = imgTop + imgH, rh = 54 * k;
