@@ -35,7 +35,7 @@
       one: "Varian 1", cmp: n => `Varian ${n}`, variant: "Varian",
       deposit: "Deposit", byMonthly: "Ikut bulanan", rate: "Kadar (% setahun)", tenure: "Tempoh", yrs: n => `${n} tahun`,
       insH: "Insurans (anggaran)", insIn: "Masuk dalam loan", rebH: "Rebate / promo", rebChk: "Tolak rebate dari harga",
-      dl: "Muat turun PNG", share: "Kongsi",
+      dl: "Muat turun PNG", share: "Kongsi", fv: "Full View", fvClose: "Tutup",
       phDepRM: "Deposit (RM)", phTarget: "Ansuran sasaran sebulan (RM)", phDepPct: "Deposit (%)",
       targetNote: "Masukkan bulanan yang customer mahu, app kira deposit yang perlu.",
       rebLabel: n => `Rebate ${n} (RM)`,
@@ -103,7 +103,7 @@
       one: "Variant 1", cmp: n => `Variant ${n}`, variant: "Variant",
       deposit: "Down payment", byMonthly: "By monthly instalment", rate: "Rate (% p.a.)", tenure: "Tenure", yrs: n => `${n} year${n > 1 ? "s" : ""}`,
       insH: "Insurance (estimate)", insIn: "Include in loan", rebH: "Rebate / promo", rebChk: "Deduct rebate from price",
-      dl: "Download PNG", share: "Share",
+      dl: "Download PNG", share: "Share", fv: "Full View", fvClose: "Close",
       phDepRM: "Down payment (RM)", phTarget: "Target monthly instalment (RM)", phDepPct: "Down payment (%)",
       targetNote: "Enter the monthly amount the customer wants; the app works out the down payment needed.",
       rebLabel: n => `Rebate ${n} (RM)`,
@@ -357,7 +357,7 @@
       <div class="card result" id="res"></div>
       <div class="card">
         <canvas id="cv" width="1080" height="1350"></canvas>
-        <div class="actions"><button class="btn red" id="dl">${t("dl")}</button><button class="btn wa" id="share">${WA_ICON}${t("share")}</button></div>
+        <div class="actions"><button class="btn red" id="dl">${t("dl")}</button><button class="btn wa" id="share">${WA_ICON}${t("share")}</button><button class="btn ghost full" id="fv" type="button">${FV_ICON}${t("fv")}</button></div>
         <p class="note">${t("foot")}</p>
       </div>`;
     view.querySelectorAll(".seg button[data-n]").forEach(b => b.onclick = () => { location.hash = loanHash(+b.dataset.n); });
@@ -469,6 +469,7 @@
     view.querySelectorAll(".card select, #rate, #insIn, #bookv").forEach(e => e.oninput = update);
     $("#dl").onclick = () => { if (!needProfile()) return; $("#cv").toBlob(b => saveBlob(b, "loan-poster.png")); };
     $("#share").onclick = () => { if (!needProfile()) return; $("#cv").toBlob(b => shareBlob(b, "loan-poster.png")); };
+    $("#fv").onclick = () => fullView($("#cv"));
     update();
   }
 
@@ -747,6 +748,21 @@
     ctx.save(); ctx.shadowColor = "rgba(0,0,0,.55)"; ctx.shadowBlur = 8 * f; ctx.textAlign = "center"; ctx.fillStyle = "#fff"; fitF(t("pDisc"), W * .86, 26 * f, 600, true);
     ctx.fillText(t("pDisc"), W / 2, H - L.disc * .62);
     const insLine = t("pInsNote", PRICE_AT); fitF(insLine, W * .86, 26 * f, 600, true); ctx.fillText(insLine, W / 2, H - L.disc * .2); ctx.restore();
+  }
+
+  // Full View: papar poster penuh skrin (muat skrin, tekan di mana-mana / Esc untuk tutup)
+  const FV_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+  function fullView(cv) {
+    cv.toBlob(b => {
+      if (!b) return;
+      const url = URL.createObjectURL(b), ov = document.createElement("div");
+      ov.className = "fv"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true");
+      ov.innerHTML = `<img alt="Poster" src="${url}"><button type="button" class="fvx" aria-label="${t("fvClose")}">&times;</button>`;
+      const close = () => { document.removeEventListener("keydown", onKey); ov.remove(); document.body.classList.remove("fvopen"); setTimeout(() => URL.revokeObjectURL(url), 500); };
+      const onKey = e => { if (e.key === "Escape") close(); };
+      ov.onclick = close; document.addEventListener("keydown", onKey);
+      document.body.classList.add("fvopen"); document.body.appendChild(ov); ov.querySelector(".fvx").focus();
+    }, "image/png");
   }
 
   function saveBlob(blob, name) { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); toast(t("saved")); }

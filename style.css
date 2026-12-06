@@ -165,3 +165,10 @@ body.lvfocus .lvpanel h2,body.lvfocus .lvpanel h2+.sub,body.lvfocus .lvpanel>.no
 .mcard{background:var(--card);border-radius:20px;padding:16px;width:100%;max-width:380px}
 .mcard canvas{width:100%;max-width:340px;display:block;margin:10px auto;border-radius:14px;touch-action:none;cursor:grab;background:#dfe5ef}
 .mcard input[type=range]{width:100%;padding:0;accent-color:var(--red)}
+
+/* Full View poster */
+.actions .full{grid-column:1/-1}
+.fv{position:fixed;inset:0;z-index:70;background:rgba(5,10,24,.96);display:grid;place-items:center;padding:12px;cursor:zoom-out}
+.fv img{max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);width:auto;height:auto;object-fit:contain;border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.fvx{position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:30px;line-height:1;cursor:pointer}
+body.fvopen{overflow:hidden}
