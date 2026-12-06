@@ -75,7 +75,7 @@
       name: "Nama", phone: "Nombor telefon", branch: "Cawangan (pilihan)", save: "Simpan",
       accNote: "Data disimpan dalam pelayar telefon ini sahaja, tidak dihantar ke mana-mana pelayan.", savedProf: "Profil disimpan",
       cTitle: "ANGGARAN LOAN", cSub: "Bandingkan ansuran bulanan setiap varian", cMixed: "Anggaran Loan Toyota",
-      cPrice: "Harga kenderaan (OTR)", cColour: "Harga warna premium", cReb: "Rebate", cDep: "Deposit (selepas rebate)", cDisc: "Extra Discount", discL: n => `Extra Discount ${n} (RM)`, afterDisc: "Harga selepas rebate & Extra Discount", afterDiscOnly: "Harga selepas Extra Discount", cBook: "Booking deposit", cBookIn: "Termasuk booking deposit", cDepBal: "Baki downpayment (selepas booking)", bookL: "Booking deposit (RM)", bookNote: "Booking sudah termasuk dalam deposit di atas (bukan tambahan). Contoh: deposit RM10,000 termasuk booking RM500, baki downpayment RM9,500. Jumlah loan = harga - rebate - Extra Discount - deposit.", upBal: "Baki bayaran awal (selepas booking)", upTotal: "Jumlah bayaran awal", bookOver: m => `Booking melebihi jumlah deposit sebanyak ${m}.`, cIns: "Insurans anggaran", cLoan: "Jumlah loan (anggaran)", cRate: "Kadar faedah (anggaran)",
+      cPrice: "Harga kenderaan (OTR)", cColour: "Harga warna premium", cReb: "Rebate", cDep: "Deposit (selepas rebate)", cDisc: "Extra Discount", discL: n => `Extra Discount ${n} (RM)`, afterDisc: "Harga selepas rebate & Extra Discount", afterDiscOnly: "Harga selepas Extra Discount", cBook: "Booking deposit", cBookIn: "Termasuk booking deposit", cDepBal: "Baki downpayment (selepas booking)", bookL: "Booking deposit (RM)", repDepL: "Tambah jumlah rebate + deposit %", repDepNote: "Tick: customer bayar tunai deposit % penuh, rebate tolak loan di atasnya (loan = harga + insurans - rebate - deposit). Tak tick: rebate tolak deposit dahulu, tunai minimum RM500.", bookNote: "Booking sudah termasuk dalam deposit di atas (bukan tambahan). Contoh: deposit RM10,000 termasuk booking RM500, baki downpayment RM9,500. Jumlah loan = harga - rebate - Extra Discount - deposit.", upBal: "Baki bayaran awal (selepas booking)", upTotal: "Jumlah bayaran awal", bookOver: m => `Booking melebihi jumlah deposit sebanyak ${m}.`, cIns: "Insurans anggaran", cLoan: "Jumlah loan (anggaran)", cRate: "Kadar faedah (anggaran)",
       cLow: "Ansuran bulanan", cMonth: "/bulan", cYears: n => n + " Tahun", cLowest: "Terendah",
       fElig: "Nak tahu layak atau tidak? Hantar mesej kepada saya hari ini.", fContact: "Semakan kelayakan percuma", fWA: ["Sembang di","WhatsApp"],
       pDisc: "Angka adalah anggaran dan tertakluk pada kelulusan serta terma bank. Kadar dan harga boleh berubah tanpa notis. Semenanjung Malaysia sahaja.",
@@ -143,7 +143,7 @@
       name: "Name", phone: "Phone number", branch: "Branch (optional)", save: "Save",
       accNote: "Data is stored in this phone's browser only and never sent to any server.", savedProf: "Profile saved",
       cTitle: "LOAN ESTIMATE", cSub: "Compare the monthly instalment of each variant", cMixed: "Toyota Loan Estimate",
-      cPrice: "Vehicle price (OTR)", cColour: "Premium colour price", cReb: "Rebate", cDep: "Down payment (after rebate)", cDisc: "Extra Discount", discL: n => `Extra Discount ${n} (RM)`, afterDisc: "Price after rebate & Extra Discount", afterDiscOnly: "Price after Extra Discount", cBook: "Booking deposit", cBookIn: "Includes booking deposit", cDepBal: "Down payment balance (after booking)", bookL: "Booking deposit (RM)", bookNote: "Booking is already included in the down payment above (not extra). Example: RM10,000 down payment including RM500 booking leaves a RM9,500 balance. Loan amount = price - rebate - Extra Discount - down payment.", upBal: "Upfront balance (after booking)", upTotal: "Total upfront", bookOver: m => `Booking exceeds the down payment by ${m}.`, cIns: "Est. insurance", cLoan: "Loan amount (est.)", cRate: "Interest rate (est.)",
+      cPrice: "Vehicle price (OTR)", cColour: "Premium colour price", cReb: "Rebate", cDep: "Down payment (after rebate)", cDisc: "Extra Discount", discL: n => `Extra Discount ${n} (RM)`, afterDisc: "Price after rebate & Extra Discount", afterDiscOnly: "Price after Extra Discount", cBook: "Booking deposit", cBookIn: "Includes booking deposit", cDepBal: "Down payment balance (after booking)", bookL: "Booking deposit (RM)", repDepL: "Add rebate amount + deposit %", repDepNote: "Ticked: customer pays the full deposit % in cash, and the rebate reduces the loan on top (loan = price + insurance - rebate - deposit). Unticked: rebate covers the deposit first, minimum RM500 cash.", bookNote: "Booking is already included in the down payment above (not extra). Example: RM10,000 down payment including RM500 booking leaves a RM9,500 balance. Loan amount = price - rebate - Extra Discount - down payment.", upBal: "Upfront balance (after booking)", upTotal: "Total upfront", bookOver: m => `Booking exceeds the down payment by ${m}.`, cIns: "Est. insurance", cLoan: "Loan amount (est.)", cRate: "Interest rate (est.)",
       cLow: "Monthly instalment", cMonth: "/month", cYears: n => n + (n === 1 ? " Year" : " Years"), cLowest: "Lowest",
       fElig: "Curious if you qualify? Send me a message today.", fContact: "Free eligibility check", fWA: ["Chat on","WhatsApp"],
       pDisc: "Figures are estimates, subject to bank approval and terms. Rates and prices may change without notice. Peninsular Malaysia only.",
@@ -243,7 +243,8 @@
       // Tunai customer = deposit - rebate, minimum RM500 (atau booking jika lebih besar); baki rebate yang berlebihan mengurangkan loan.
       // Cth: Vios 96,600 + ins 3,700, 10% = 10,030, rebate 12,000 -> tunai RM500, loan 87,800.
       const base = g.price + insFin, target = base * v.dep / 100, minCash = Math.max(500, v.booking || 0);
-      dep = v.dep > 0 ? Math.min(left, Math.max(minCash, target - reb - disc)) : 0;
+      // v.repDep (tick): tunai = deposit % penuh; rebate tolak loan di atasnya (loan = harga + ins - rebate - deposit)
+      dep = v.dep > 0 ? Math.min(left, v.repDep ? target : Math.max(minCash, target - reb - disc)) : 0;
     }
     const book = Math.min(Math.max(0, v.booking || 0), dep), bal = dep - book;
     const fin = Math.max(0, left + insFin - dep);
@@ -374,8 +375,9 @@
       const box = $("#depBox");
       if (v.mode === "rm") box.innerHTML = `<input id="depv" class="money" type="text" inputmode="decimal" value="${fmtMoney(v.depRM)}" placeholder="${t("phDepRM")}">`;
       else if (v.mode === "target") box.innerHTML = `<input id="depv" class="money" type="text" inputmode="decimal" value="${fmtMoney(v.target)}" placeholder="${t("phTarget")}"><p class="note" style="margin:6px 0 0">${t("targetNote")}</p>`;
-      else box.innerHTML = `<input id="depv" type="number" inputmode="decimal" min="0" max="90" step="1" value="${v.dep}" placeholder="${t("phDepPct")}">`;
+      else box.innerHTML = `<input id="depv" type="number" inputmode="decimal" min="0" max="90" step="1" value="${v.dep}" placeholder="${t("phDepPct")}"><label class="chk" style="margin-top:8px"><input type="checkbox" id="repDep" ${v.repDep ? "checked" : ""}> ${t("repDepL")}</label><p class="note" style="margin:6px 0 0">${t("repDepNote")}</p>`;
       $("#depv").oninput = update;
+      const rd = $("#repDep"); if (rd) rd.onchange = () => { v.repDep = rd.checked; update(); };
     };
     const rebInputs = picks => {
       const box = $("#rebBox");
