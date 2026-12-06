@@ -238,7 +238,13 @@
     let dep;
     if (v.mode === "rm") dep = Math.min(Math.max(0, v.depRM), left);
     else if (v.mode === "target") dep = Math.min(left, Math.max(0, left + insFin - (v.target * 12 * n) / (1 + r * n)));
-    else dep = Math.min(left, net * v.dep / 100);
+    else {
+      // Wan, 6 Dis 2026: samakan dengan poster SA Studio. Deposit % dikira atas (harga OTR + insurans dalam loan); rebate tolak deposit dahulu.
+      // Tunai customer = deposit - rebate, minimum RM500 (atau booking jika lebih besar); baki rebate yang berlebihan mengurangkan loan.
+      // Cth: Vios 96,600 + ins 3,700, 10% = 10,030, rebate 12,000 -> tunai RM500, loan 87,800.
+      const base = g.price + insFin, target = base * v.dep / 100, minCash = Math.max(500, v.booking || 0);
+      dep = v.dep > 0 ? Math.min(left, Math.max(minCash, target - reb - disc)) : 0;
+    }
     const book = Math.min(Math.max(0, v.booking || 0), dep), bal = dep - book;
     const fin = Math.max(0, left + insFin - dep);
     return { g, ins, insFin, reb, disc, net, book, bal, left, dep, depPct: net ? dep / net * 100 : 0, fin, m: fin * (1 + r * n) / (12 * n) };
