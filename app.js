@@ -235,7 +235,7 @@
     // Wan, 6 Dis 2026: booking deposit ialah SEBAHAGIAN daripada deposit (bukan tambahan). Jumlah loan = harga - rebate - extra discount - deposit (+ insurans jika dalam loan).
     // Cth: deposit RM10,000 termasuk booking RM500 -> baki downpayment RM9,500.
     const left = net;
-    let dep;
+    let dep, tgtAmt = 0;
     if (v.mode === "rm") dep = Math.min(Math.max(0, v.depRM), left);
     else if (v.mode === "target") dep = Math.min(left, Math.max(0, left + insFin - (v.target * 12 * n) / (1 + r * n)));
     else {
@@ -244,11 +244,12 @@
       // Cth: Vios 96,600 + ins 3,700, 10% = 10,030, rebate 12,000 -> tunai RM500, loan 87,800.
       const base = g.price + insFin, target = base * v.dep / 100, minCash = Math.max(500, v.booking || 0);
       // v.repDep (tick): tunai = deposit % penuh; rebate tolak loan di atasnya (loan = harga + ins - rebate - deposit)
+      tgtAmt = target;
       dep = v.dep > 0 ? Math.min(left, v.repDep ? target : Math.max(minCash, target - reb - disc)) : 0;
     }
     const book = Math.min(Math.max(0, v.booking || 0), dep), bal = dep - book;
     const fin = Math.max(0, left + insFin - dep);
-    return { g, ins, insFin, reb, disc, net, book, bal, left, dep, depPct: net ? dep / net * 100 : 0, fin, m: fin * (1 + r * n) / (12 * n) };
+    return { g, ins, insFin, reb, disc, net, book, bal, left, dep, tgtAmt, depPct: net ? dep / net * 100 : 0, fin, m: fin * (1 + r * n) / (12 * n) };
   };
 
   // Nombor RM: papar pemisah ribu semasa menaip (20000 -> 20,000; 1500.5 -> 1,500.5)
@@ -375,7 +376,7 @@
       const box = $("#depBox");
       if (v.mode === "rm") box.innerHTML = `<input id="depv" class="money" type="text" inputmode="decimal" value="${fmtMoney(v.depRM)}" placeholder="${t("phDepRM")}">`;
       else if (v.mode === "target") box.innerHTML = `<input id="depv" class="money" type="text" inputmode="decimal" value="${fmtMoney(v.target)}" placeholder="${t("phTarget")}"><p class="note" style="margin:6px 0 0">${t("targetNote")}</p>`;
-      else box.innerHTML = `<input id="depv" type="number" inputmode="decimal" min="0" max="90" step="1" value="${v.dep}" placeholder="${t("phDepPct")}"><label class="chk" style="margin-top:8px"><input type="checkbox" id="repDep" ${v.repDep ? "checked" : ""}> ${t("repDepL")}</label><p class="note" style="margin:6px 0 0">${t("repDepNote")}</p>`;
+      else box.innerHTML = `<input id="depv" type="number" inputmode="decimal" min="0" max="90" step="1" value="${v.dep}" placeholder="${t("phDepPct")}"><div id="depAmt" class="note" style="margin:6px 0 0;font-weight:700"></div><label class="chk" style="margin-top:8px"><input type="checkbox" id="repDep" ${v.repDep ? "checked" : ""}> ${t("repDepL")}</label><p class="note" style="margin:6px 0 0">${t("repDepNote")}</p>`;
       $("#depv").oninput = update;
       const rd = $("#repDep"); if (rd) rd.onchange = () => { v.repDep = rd.checked; update(); };
     };
@@ -445,6 +446,8 @@
       $("#colNote").textContent = picks.some(i => colourList(GRADES[i].name).length) ? t("colNote", COL.updatedAt || "", !!CP.stale) : "";
       const rows = picks.map(i => calc(withColour(GRADES[i]), v));
       insSync(rows);
+      // Jumlah RM deposit % dalam kurungan, bawah input % (cth. 10 -> (RM10,030)); banyak varian: A/B/C/D
+      const da = $("#depAmt"); if (da) da.textContent = v.mode === "pct" && v.dep > 0 ? rows.map((r, k) => (rows.length > 1 ? "ABCD"[k] + " " : "") + "(" + RM(r.tgtAmt) + ")").join("  ") : "";
       const tg =v.mode === "target", sm = `<small style="font-size:14px;font-weight:600">`;
       $("#res").innerHTML = rows.map(r => {
         const head = tg
