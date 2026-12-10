@@ -178,3 +178,11 @@ body.fvopen{overflow:hidden}
 .seg.lvseg button:last-child{grid-column:1/-1}
 .lvdepnote{font-size:12px;line-height:1.4;color:var(--mute)}
 .lvdepnote b{color:var(--ink);font-size:14px}
+
+/* Live: sorok header (tajuk app) supaya poster lebih besar; tab bawah kekal untuk tukar tab */
+body.live .top{display:none}
+@media (min-width:641px){
+  body.live:not(.lvfocus) main{padding-top:8px}
+  body.live:not(.lvfocus) .lvstage{height:calc(100vh - 102px);height:calc(100dvh - 102px)}
+  body.live:not(.lvfocus) .lvpanel{top:8px;max-height:calc(100vh - 102px);max-height:calc(100dvh - 102px)}
+}
