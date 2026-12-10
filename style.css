@@ -131,7 +131,7 @@ body.lvfocus .lvpanel h2,body.lvfocus .lvpanel h2+.sub,body.lvfocus .lvpanel>.no
 @media (prefers-reduced-motion:reduce){.lvlive i{animation:none}}
 .lvcmt{background:#fff;color:#0b1b3a}
 .lvcust{flex:none;order:3;background:var(--gold);color:#1a1a1a;z-index:2;white-space:nowrap;max-width:90%;overflow:hidden;text-overflow:ellipsis}
-.lvfs{position:absolute;top:14px;right:14px;z-index:2;border:0;border-radius:10px;padding:7px 11px;font:inherit;font-size:13px;font-weight:700;background:rgba(255,255,255,.14);color:#fff;cursor:pointer}
+.lvfs{display:block;width:100%;margin:0 0 12px;border:0;border-radius:10px;padding:10px 12px;font:inherit;font-size:14px;font-weight:700;background:rgba(255,255,255,.14);color:#fff;cursor:pointer}
 .lvfs:hover{background:rgba(255,255,255,.26)}
 .lvpanel{position:sticky;top:64px;max-height:calc(100vh - 160px);overflow:auto;margin:0}
 .lvmodels{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:10px}
@@ -156,7 +156,7 @@ body.lvfocus .lvpanel h2,body.lvfocus .lvpanel h2+.sub,body.lvfocus .lvpanel>.no
   .lvstage{height:auto;min-height:0}
   .lvstage canvas{height:auto;flex:none}
   .lvpanel{position:static;max-height:none}
-  .lvfs{top:auto;bottom:10px;right:10px}
+  body.lvfocus .lvfs{position:fixed;bottom:10px;right:10px;width:auto;margin:0;z-index:50;padding:8px 12px;background:rgba(5,10,24,.78);box-shadow:0 4px 14px rgba(0,0,0,.4)}
   .lvlive,.lvcmt,.lvcust{font-size:12px;padding:5px 10px}
 }
 
@@ -178,6 +178,3 @@ body.fvopen{overflow:hidden}
 .seg.lvseg button:last-child{grid-column:1/-1}
 .lvdepnote{font-size:12px;line-height:1.4;color:var(--mute)}
 .lvdepnote b{color:var(--ink);font-size:14px}
-
-/* Live: butang skrin penuh turun ke baris sendiri bila bertindih dengan lencana LIVE / komen model */
-.lvfs.lvfsrow{position:static;order:-1;align-self:flex-end;flex:none;margin:0}
