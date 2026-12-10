@@ -1015,7 +1015,7 @@
   const livePref = () => ({ gi: 0, q: "", cust: "", ...store.get("sa_live", {}) });
   function live() {
     const s = livePref(), pref = loanPref();
-    let v = { ...pref, mode: pref.mode === "target" ? "pct" : pref.mode, booking: 0, noDisc: true }; // Live tiada baris booking & Extra Discount
+    let v = { ...pref, booking: 0, noDisc: true }; // Live tiada baris booking & Extra Discount
     if (!GRADES[s.gi]) s.gi = 0;
     view.innerHTML = `
       <div class="lv">
@@ -1032,11 +1032,13 @@
           <label>${t("variant")}</label><div class="lvgrades" id="lvGrades"></div>
           <div class="cbox" id="lvCol"></div>
           <label>${t("deposit")}</label>
-          <div class="seg" id="lvDm" style="margin-bottom:8px">
+          <div class="seg lvseg" id="lvDm" style="margin-bottom:8px">
             <button data-d="pct" class="${v.mode === "pct" ? "on" : ""}">%</button>
             <button data-d="rm" class="${v.mode === "rm" ? "on" : ""}">RM</button>
+            <button data-d="target" class="${v.mode === "target" ? "on" : ""}">${t("byMonthly")}</button>
           </div>
           <div id="lvDep"></div>
+          <p class="note lvdepnote" id="lvDepNote" style="margin:6px 0 0"></p>
           <div class="row">
             <div><label>${t("rate")}</label><input id="rate" type="number" min="0" max="10" step="0.01" value="${v.rate}"></div>
             <div><label>${t("tenure")}</label><select id="yrs">${[9, 8, 7, 6, 5].map(y => `<option ${y == v.years ? "selected" : ""} value="${y}">${t("yrs", y)}</option>`).join("")}</select></div>
@@ -1086,19 +1088,23 @@
     const depInput = () => {
       $("#lvDep").innerHTML = v.mode === "rm"
         ? `<input id="depv" class="money" type="text" inputmode="decimal" value="${fmtMoney(v.depRM)}" placeholder="${t("phDepRM")}">`
-        : `<input id="depv" type="number" inputmode="decimal" min="0" max="90" step="1" value="${v.dep}" placeholder="${t("phDepPct")}">`;
+        : v.mode === "target"
+          ? `<input id="depv" class="money" type="text" inputmode="decimal" value="${fmtMoney(v.target)}" placeholder="${t("phTarget")}">`
+          : `<input id="depv" type="number" inputmode="decimal" min="0" max="90" step="1" value="${v.dep}" placeholder="${t("phDepPct")}">`;
       $("#depv").oninput = update;
     };
     const update = () => {
       const dv = parseMoney($("#depv").value);
       v = { ...v, rate: +$("#rate").value || 0, years: +$("#yrs").value, ncd: +$("#ncd").value, insIn: $("#insIn").checked };
-      if (v.mode === "rm") v.depRM = dv; else v.dep = dv;
-      store.set("sa_loan3", { ...loanPref(), rate: v.rate, years: v.years, ncd: v.ncd, insIn: v.insIn, mode: v.mode, dep: v.dep, depRM: v.depRM });
+      if (v.mode === "rm") v.depRM = dv; else if (v.mode === "target") v.target = dv; else v.dep = dv;
+      store.set("sa_loan3", { ...loanPref(), rate: v.rate, years: v.years, ncd: v.ncd, insIn: v.insIn, mode: v.mode, dep: v.dep, depRM: v.depRM, target: v.target });
       const g = GRADES[s.gi];
       renderGrades(); renderColours(g);
       const tag = $("#lvCustTag"); tag.hidden = !s.cust.trim(); tag.textContent = t("lvFor") + ": " + s.cust.trim();
       const ph = $("#lvPh"); ph.textContent = (s.hidePhone ? "🙈 " : "📞 ") + t("lvPhone", !s.hidePhone); ph.classList.toggle("off", !!s.hidePhone);
-      drawPoster([calc(withColour(g), v)], { ...v, hidePhone: !!s.hidePhone, live: true }).then(alignBar); // kad + bar nama sahaja (tanpa latar warna-warni); poster sama dengan tab Loan; warna neon kekal semasa live, tukar dengan butang 🎨
+      const row = calc(withColour(g), v), tgt = v.mode === "target"; // mod "Ikut bulanan": nota deposit diperlukan di bawah kotak input
+      $("#lvDepNote").innerHTML = tgt ? `<b>${RM(row.dep)}</b> (${pct1(row.depPct)}%) · ${t("depNeeded")}` + (row.dep === 0 && row.m < v.target ? `<br>${t("noDep", RM(row.m))}` : "") + (row.dep >= row.left && row.net > 0 ? `<br>${t("tooLow")}` : "") + `<br>${t("targetNote")}` : "";
+      drawPoster([row], { ...v, hidePhone: !!s.hidePhone, live: true }).then(alignBar); // kad + bar nama sahaja (tanpa latar warna-warni); poster sama dengan tab Loan; warna neon kekal semasa live, tukar dengan butang 🎨
     };
     $("#lvQ").oninput = e => { s.q = e.target.value; save(); renderModels(); };
     $("#lvQ").onkeydown = e => { if (e.key === "Enter") { const b = $("#lvModels .lvm"); if (b) b.click(); } };
