@@ -1058,9 +1058,15 @@
     // Poster dianjak ke kiri (object-position 30%); letak lencana LIVE & tag customer tepat di tengah poster
     const alignBar = () => {
       const cv = $("#cv"), st = $("#lvStage"); if (!cv || !st || !document.body.contains(st)) return;
-      const cw = cv.clientWidth, ch = cv.clientHeight, dw = Math.min(cw, ch * cv.width / cv.height);
-      const centre = cv.offsetLeft + (cw - dw) * .3 + dw / 2, padL = parseFloat(getComputedStyle(st).paddingLeft) || 0;
-      st.querySelectorAll(".lvbar, .lvcust").forEach(el => { el.style.alignSelf = "flex-start"; el.style.marginLeft = Math.max(0, centre - el.offsetWidth / 2 - padL) + "px"; });
+      const fs = $("#lvFs"), place = () => {
+        const cw = cv.clientWidth, ch = cv.clientHeight, dw = Math.min(cw, ch * cv.width / cv.height);
+        const centre = cv.offsetLeft + (cw - dw) * .3 + dw / 2, padL = parseFloat(getComputedStyle(st).paddingLeft) || 0;
+        st.querySelectorAll(".lvbar, .lvcust").forEach(el => { el.style.alignSelf = "flex-start"; el.style.marginLeft = Math.max(0, centre - el.offsetWidth / 2 - padL) + "px"; });
+      };
+      // Butang skrin penuh: kekal di penjuru kanan atas; jika bertindih dengan lencana LIVE / "Tulis model di komen", turun ke baris sendiri di atas poster
+      fs.classList.remove("lvfsrow"); place();
+      const hit = () => { const f = fs.getBoundingClientRect(); return [...st.querySelectorAll(".lvbar, .lvcust")].some(el => { if (el.hidden) return false; const b = el.getBoundingClientRect(); return b.right + 8 > f.left && b.left < f.right + 8 && b.bottom > f.top && b.top < f.bottom; }); };
+      if (hit()) { fs.classList.add("lvfsrow"); place(); }
     };
     window.onresize = alignBar;
     const carOf = () => GRADES[s.gi].car;

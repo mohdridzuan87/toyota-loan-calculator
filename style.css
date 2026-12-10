@@ -178,3 +178,6 @@ body.fvopen{overflow:hidden}
 .seg.lvseg button:last-child{grid-column:1/-1}
 .lvdepnote{font-size:12px;line-height:1.4;color:var(--mute)}
 .lvdepnote b{color:var(--ink);font-size:14px}
+
+/* Live: butang skrin penuh turun ke baris sendiri bila bertindih dengan lencana LIVE / komen model */
+.lvfs.lvfsrow{position:static;order:-1;align-self:flex-end;flex:none;margin:0}
