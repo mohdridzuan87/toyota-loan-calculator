@@ -1025,7 +1025,7 @@
           <canvas id="cv" width="1500" height="2000"></canvas>
         </div>
         <div class="card lvpanel">
-          <button class="lvfs" id="lvFs" type="button"></button>
+          <div class="lvtop"><button class="lvfs" id="lvFs" type="button"></button><button class="lvlg" id="lvLang" type="button"></button></div>
           <h2 style="margin-top:0">${t("lvH")}</h2><p class="sub" style="margin-bottom:8px">${t("lvSub")}</p>
           <input id="lvQ" type="search" placeholder="${t("lvSearch")}" value="${esc(s.q)}" autocomplete="off">
           <div class="lvmodels" id="lvModels"></div>
@@ -1118,6 +1118,7 @@
     // Skrin penuh: sorok header, tab bawah & bar pelayar; poster DAN kawalan kekal (poster jadi lebih besar di tablet).
     // Jika pelayar tak sokong fullscreen (cth. iPhone), mod fokus tetap sorok header & tab.
     const fsBtn = $("#lvFs"), root = document.documentElement;
+    const lgBtn = $("#lvLang"); lgBtn.textContent = "🌐 " + (lang === "en" ? "BM" : "EN"); lgBtn.title = t("langLbl"); lgBtn.onclick = () => setLang(lang === "en" ? "ms" : "en");
     const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
     const fsLabel = () => { const on = document.body.classList.contains("lvfocus"); fsBtn.textContent = on ? "✕ " + t("lvExit") : "⛶ " + t("lvFull"); };
     const setFocus = on => { document.body.classList.toggle("lvfocus", on); fsLabel(); requestAnimationFrame(alignBar); };

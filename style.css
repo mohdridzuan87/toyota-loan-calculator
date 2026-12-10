@@ -186,3 +186,9 @@ body.live .top{display:none}
   body.live:not(.lvfocus) .lvstage{height:calc(100vh - 102px);height:calc(100dvh - 102px)}
   body.live:not(.lvfocus) .lvpanel{top:8px;max-height:calc(100vh - 102px);max-height:calc(100dvh - 102px)}
 }
+
+/* Live: baris atas panel = Skrin penuh + butang bahasa */
+.lvtop{display:flex;gap:8px;margin:0 0 12px}
+.lvtop .lvfs{flex:1;width:auto;margin:0}
+.lvlg{flex:none;border:0;border-radius:10px;padding:10px 14px;font:inherit;font-size:14px;font-weight:700;background:rgba(255,255,255,.14);color:#fff;cursor:pointer}
+.lvlg:hover{background:rgba(255,255,255,.26)}
