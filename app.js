@@ -33,7 +33,7 @@
       tProf: ["Lengkapkan profil", "Nama & nombor akan masuk dalam poster"],
       loanH: "Poster loan", loanSub: "Kira ansuran & jana poster siap nama awak.",
       one: "Varian 1", cmp: n => `Varian ${n}`, variant: "Varian",
-      deposit: "Deposit", byMonthly: "Ikut bulanan", tenPoster: "Tempoh pada poster", tenDef: "Lalai", tenCustom: "Pilih tempoh", tenNote: "Pilih 3 tempoh. Yang paling panjang jadi ansuran utama (paling rendah) pada poster.", tenMore: n => `Pilih ${n} lagi`, rate: "Kadar (% setahun)", tenure: "Tempoh", yrs: n => `${n} tahun`,
+      deposit: "Deposit", byMonthly: "Ikut bulanan", tenPoster: "Tempoh pada poster", tenDef: "Default", tenCustom: "Pilih tempoh", tenNote: "Pilih 3 tempoh. Yang paling panjang jadi ansuran utama (paling rendah) pada poster.", tenMore: n => `Pilih ${n} lagi`, rate: "Kadar (% setahun)", tenure: "Tempoh", yrs: n => `${n} tahun`,
       insH: "Insurans (anggaran)", insIn: "Masuk dalam loan", rebH: "Rebate / promo", rebChk: "Tolak rebate dari harga",
       dl: "Muat turun PNG", share: "Kongsi", fv: "Full View", fvClose: "Tutup",
       phDepRM: "Deposit (RM)", phTarget: "Ansuran sasaran sebulan (RM)", phDepPct: "Deposit (%)",
