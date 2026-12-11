@@ -575,6 +575,8 @@
   // Semua poster (Loan & Live) guna gambar IKUT WARNA dipilih (col/, 3/4 hadapan, 1200 px) supaya warna sebenar keluar
   // (Wan, 26 Nov 2026: poster Loan Vellfire tak tunjuk warna sebenar). Tiada gambar warna -> gambar sisi assets/cars/cut.
   const cutOf = g => {
+    // Hiace SLWB (van baharu, tingkap): Toyota guna fail warna yang sama dengan Panel Van, jadi guna gambar sisi SLWB sendiri (Wan, 11 Dis 2026)
+    if (g.car.id === "hiace" && /SLWB/i.test(g.name)) return "assets/cars/cut/hiace-slwb.png";
     if (g.colour && g.colour.img) return g.colour.img;
     const id = g.car.id, gr = /GR Sport/i.test(g.name), hev = /HEV/i.test(g.name);
     const k = gr && CUTS.has(id + "-grs") ? id + "-grs" : hev && CUTS.has(id + "-hev") ? id + "-hev" : id;
