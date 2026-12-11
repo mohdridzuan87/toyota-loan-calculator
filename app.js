@@ -33,7 +33,7 @@
       tProf: ["Lengkapkan profil", "Nama & nombor akan masuk dalam poster"],
       loanH: "Poster loan", loanSub: "Kira ansuran & jana poster siap nama awak.",
       one: "Varian 1", cmp: n => `Varian ${n}`, variant: "Varian",
-      deposit: "Deposit", byMonthly: "Ikut bulanan", rate: "Kadar (% setahun)", tenure: "Tempoh", yrs: n => `${n} tahun`,
+      deposit: "Deposit", byMonthly: "Ikut bulanan", tenPoster: "Tempoh pada poster", tenDef: "Lalai", tenCustom: "Pilih tempoh", tenNote: "Pilih sehingga 3 tempoh. Yang paling panjang jadi ansuran utama (paling rendah) pada poster.", rate: "Kadar (% setahun)", tenure: "Tempoh", yrs: n => `${n} tahun`,
       insH: "Insurans (anggaran)", insIn: "Masuk dalam loan", rebH: "Rebate / promo", rebChk: "Tolak rebate dari harga",
       dl: "Muat turun PNG", share: "Kongsi", fv: "Full View", fvClose: "Tutup",
       phDepRM: "Deposit (RM)", phTarget: "Ansuran sasaran sebulan (RM)", phDepPct: "Deposit (%)",
@@ -101,7 +101,7 @@
       tProf: ["Complete your profile", "Your name & number go on the poster"],
       loanH: "Loan poster", loanSub: "Calculate instalments & create a poster with your name.",
       one: "Variant 1", cmp: n => `Variant ${n}`, variant: "Variant",
-      deposit: "Down payment", byMonthly: "By monthly instalment", rate: "Rate (% p.a.)", tenure: "Tenure", yrs: n => `${n} year${n > 1 ? "s" : ""}`,
+      deposit: "Down payment", byMonthly: "By monthly instalment", tenPoster: "Poster tenures", tenDef: "Default", tenCustom: "Change tenures", tenNote: "Pick up to 3 tenures. The longest becomes the main (lowest) monthly on the poster.", rate: "Rate (% p.a.)", tenure: "Tenure", yrs: n => `${n} year${n > 1 ? "s" : ""}`,
       insH: "Insurance (estimate)", insIn: "Include in loan", rebH: "Rebate / promo", rebChk: "Deduct rebate from price",
       dl: "Download PNG", share: "Share", fv: "Full View", fvClose: "Close",
       phDepRM: "Down payment (RM)", phTarget: "Target monthly instalment (RM)", phDepPct: "Down payment (%)",
@@ -356,6 +356,9 @@
           ${loanN > 1 ? "" : `<div><label>${t("rate")}</label><input id="rate" type="number" min="0" max="10" step="0.01" value="${pref.rate}"></div>`}
           <div><label>${t("tenure")}</label><select id="yrs">${[9, 8, 7, 6, 5, 4, 3, 2, 1].map(y => `<option ${y == pref.years ? "selected" : ""} value="${y}">${t("yrs", y)}</option>`).join("")}</select></div>
         </div>
+        <label>${t("tenPoster")}</label>
+        <div class="seg" id="tenm" style="margin-bottom:8px"><button type="button" data-m="def">${t("tenDef")}</button><button type="button" data-m="custom">${t("tenCustom")}</button></div>
+        <div id="tenBox"></div>
         <label>${t("insH")}</label>
         <div class="row">
           <select id="ncd">${NCDS.map(n => `<option value="${n}" ${n == pref.ncd ? "selected" : ""}>NCD ${n}%</option>`).join("")}</select>
@@ -402,7 +405,22 @@
         depInput(); update();
       });
       const rd = $("#repDep"); if (rd) rd.onchange = () => { v.repDep = rd.checked; update(); };
-    };    const rebInputs = picks => {
+    };    // Tempoh pada poster (ikut SA Studio): Lalai (tempoh dipilih, -2, -4) atau pilih sendiri sehingga 3 tempoh 1-9 tahun; yang paling panjang jadi ansuran utama
+    const tenInput = () => {
+      const on = !!(v.tenures && v.tenures.length), box = $("#tenBox");
+      $("#tenm").querySelectorAll("button").forEach(b => b.classList.toggle("on", (b.dataset.m === "custom") === on));
+      box.innerHTML = on ? `<div class="tenchips">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button type="button" data-n="${n}" class="${v.tenures.includes(n) ? "on" : ""}">${n}</button>`).join("")}</div><p class="note" style="margin:6px 0 0">${t("tenNote")}</p>` : "";
+      box.querySelectorAll(".tenchips button").forEach(b => b.onclick = () => {
+        const n = +b.dataset.n; let a = [...v.tenures];
+        if (a.includes(n)) { if (a.length > 1) a = a.filter(x => x !== n); } else { a.push(n); if (a.length > 3) a.shift(); }
+        v.tenures = a; tenInput(); update();
+      });
+    };
+    $("#tenm").querySelectorAll("button").forEach(b => b.onclick = () => {
+      if (b.dataset.m === "def") v.tenures = null; else { const y = +$("#yrs").value; v.tenures = v.tenures && v.tenures.length ? v.tenures : [y, y - 2, y - 4].filter(n => n >= 1); }
+      tenInput(); update();
+    });
+    const rebInputs = picks => {
       const box = $("#rebBox");
       const key = picks.join(",") + "|" + REB.month;
       if (box.dataset.key !== key) {
@@ -459,6 +477,9 @@
       const keepBoxes = keep === true; // hanya panggilan sengaja (true); abaikan objek Event dari oninput
       const dvs = Array.from({ length: loanN }, (_, k) => parseMoney($("#depv" + (k || "")).value));
       v = { ...v, rate: +$("#rate").value || 0, years: +$("#yrs").value, ncd: +$("#ncd").value, insIn: $("#insIn").checked, booking: parseMoney($("#bookv").value) };
+      const tOn = !!(v.tenures && v.tenures.length);
+      if (tOn) v.years = Math.max(...v.tenures);
+      const ys = $("#yrs"); ys.value = v.years; ys.disabled = tOn;
       v[fldOf(0)] = dvs[0];
       if (loanN > 1) { v.x = { ...(v.x || {}) }; for (let k = 1; k < loanN; k++) { const rt = $("#ratev" + k); v.x[k] = { ...(v.x[k] || {}), [fldOf(k)]: dvs[k], ...(rt ? { rate: +rt.value || 0 } : {}) }; } }
       store.set("sa_loan3", v);
@@ -508,7 +529,7 @@
     $("#dl").onclick = () => { if (!needProfile()) return; $("#cv").toBlob(b => saveBlob(b, "loan-poster.png")); };
     $("#share").onclick = () => { if (!needProfile()) return; $("#cv").toBlob(b => shareBlob(b, "loan-poster.png")); };
     $("#fv").onclick = () => fullView($("#cv"));
-    update();
+    tenInput(); update();
   }
 
   const imgCache = {};
@@ -701,7 +722,7 @@
       F(800, 92 * k); ctx.fillText(num, bx, by); bx += wN;
       ctx.fillStyle = "#fff"; F(500, 28 * k); ctx.fillText(" " + t("cMonth"), bx, by);
       // chip tempoh: tempoh dipilih (merah) + 2 tempoh lebih pendek
-      const ys = [v.years, v.years - 2, v.years - 4].filter(n => n >= 1);
+      const ys = v.tenures && v.tenures.length ? [...v.tenures].sort((a, b) => b - a) : [v.years, v.years - 2, v.years - 4].filter(n => n >= 1);
       const cTop = pY + pH + 14 * k, cH = 112 * k, cg = 16 * k, cW = ((tr - tx) - cg * (ys.length - 1)) / ys.length;
       ys.forEach((n, j) => {
         const m = j === 0 ? r.m : calc(r.g, { ...(r.vv || v), mode: "rm", depRM: r.dep, years: n }).m, hi = j === 0, cxx = tx + j * (cW + cg);
@@ -1039,7 +1060,7 @@
   const livePref = () => ({ gi: 0, q: "", cust: "", ...store.get("sa_live", {}) });
   function live() {
     const s = livePref(), pref = loanPref();
-    let v = { ...pref, booking: 0, noDisc: true }; // Live tiada baris booking & Extra Discount
+    let v = { ...pref, booking: 0, noDisc: true, tenures: null }; // Live tiada baris booking & Extra Discount
     if (!GRADES[s.gi]) s.gi = 0;
     view.innerHTML = `
       <div class="lv">

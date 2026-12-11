@@ -197,3 +197,9 @@ body.live .top{display:none}
 .vslot{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:10px}
 .vslot-h{font-weight:800;margin:0 0 8px}
 .vslot .vseg{margin-bottom:8px}
+
+/* Loan: pilih tempoh pada poster */
+.tenchips{display:grid;grid-template-columns:repeat(9,1fr);gap:6px}
+.tenchips button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:9px 0;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.tenchips button.on{background:var(--red);border-color:var(--red);color:#fff}
+#yrs:disabled{opacity:.55}
