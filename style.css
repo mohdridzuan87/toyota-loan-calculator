@@ -203,3 +203,4 @@ body.live .top{display:none}
 .tenchips button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:9px 0;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .tenchips button.on{background:var(--red);border-color:var(--red);color:#fff}
 #yrs:disabled{opacity:.55}
+.btn:disabled{opacity:.45;cursor:not-allowed}
