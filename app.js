@@ -217,15 +217,15 @@
   const colourList = gName => ((COL.byGrade[gName] && COL.byGrade[gName].colours) || []).filter(c => { const e = cpEntry(gName, c.name); return !e || e.avail !== false; });
   const colourPrice = (gName, c) => { const o = colOverrides()[gName + "|" + c.name]; if (o != null) return o; const e = cpEntry(gName, c.name); return e && e.price != null ? e.price : c.price || 0; };
   // Warna dipilih: ikut simpanan; lalai = warna percuma (padan gambar jika boleh); jika tiada yang percuma, yang paling murah
-  const chosenColour = g => {
+  const chosenColour = (g, k = 0) => {
     const list = colourList(g.name); if (!list.length) return null;
-    const saved = store.get("sa_col", {})[g.name];
+    const cm = store.get("sa_col", {}), saved = (k ? cm[g.name + "#" + k] : undefined) ?? cm[g.name]; // varian B/C/D ada warna sendiri (kunci nama#k); belum dipilih = ikut warna A
     const IMG_COLOUR = { fortuner: "Super White II" };
     const cheapest = [...list].sort((a, b) => colourPrice(g.name, a) - colourPrice(g.name, b))[0];
     const c = list.find(x => x.name === saved) || list.find(x => x.name === IMG_COLOUR[g.car.id] && !colourPrice(g.name, x)) || list.find(x => !colourPrice(g.name, x)) || cheapest;
     return { ...c, price: colourPrice(g.name, c) };
   };
-  const withColour = g => { const c = chosenColour(g); return c ? { ...g, basePrice: g.price, price: g.price + c.price, colour: c } : g; };
+  const withColour = (g, k = 0) => { const c = chosenColour(g, k); return c ? { ...g, basePrice: g.price, price: g.price + c.price, colour: c } : g; };
   const safeHex = h => /^#[0-9a-f]{3,8}$/i.test(String(h)) ? h : "#cccccc";
   const swatchBg = c => c.two ? "linear-gradient(180deg," + safeHex(c.hex) + " 55%,#111 55%)" : safeHex(c.hex);
 
@@ -372,12 +372,23 @@
       </div>`;
     view.querySelectorAll(".seg button[data-n]").forEach(b => b.onclick = () => { location.hash = loanHash(+b.dataset.n); });
     let v = pref;
+    // Deposit ikut varian (Wan, 11 Dis 2026): bila banding 2-4 varian, setiap varian A/B/C/D ada kotak deposit sendiri (nilai B/C/D belum diubah = ikut A)
+    const depFld = () => v.mode === "rm" ? "depRM" : v.mode === "target" ? "target" : "dep";
+    const slotVal = k => (k && v.x && v.x[k] && v.x[k][depFld()] != null) ? v.x[k][depFld()] : v[depFld()];
+    const vk = k => (k && v.x && v.x[k]) ? { ...v, ...v.x[k] } : v;
     const depInput = () => {
-      const box = $("#depBox");
-      if (v.mode === "rm") box.innerHTML = `<input id="depv" class="money" type="text" inputmode="decimal" value="${fmtMoney(v.depRM)}" placeholder="${t("phDepRM")}">`;
-      else if (v.mode === "target") box.innerHTML = `<input id="depv" class="money" type="text" inputmode="decimal" value="${fmtMoney(v.target)}" placeholder="${t("phTarget")}"><p class="note" style="margin:6px 0 0">${t("targetNote")}</p>`;
-      else box.innerHTML = `<input id="depv" type="number" inputmode="decimal" min="0" max="90" step="1" value="${v.dep}" placeholder="${t("phDepPct")}"><div id="depAmt" class="note" style="margin:6px 0 0;font-weight:700"></div><label class="chk" style="margin-top:8px"><input type="checkbox" id="repDep" ${v.repDep ? "checked" : ""}> ${t("repDepL")}</label><p class="note" style="margin:6px 0 0">${t("repDepNote")}</p>`;
-      $("#depv").oninput = update;
+      const box = $("#depBox"), n = loanN;
+      const one = k => {
+        const lab = n > 1 ? `<label style="margin:${k ? 8 : 0}px 0 4px">${t("variant")} ${"ABCD"[k]}</label>` : "", id = "depv" + (k || "");
+        if (v.mode === "rm") return lab + `<input id="${id}" class="money" type="text" inputmode="decimal" value="${fmtMoney(slotVal(k))}" placeholder="${t("phDepRM")}">`;
+        if (v.mode === "target") return lab + `<input id="${id}" class="money" type="text" inputmode="decimal" value="${fmtMoney(slotVal(k))}" placeholder="${t("phTarget")}">`;
+        return lab + `<input id="${id}" type="number" inputmode="decimal" min="0" max="90" step="1" value="${slotVal(k)}" placeholder="${t("phDepPct")}">`;
+      };
+      const inputs = Array.from({ length: n }, (_, k) => one(k)).join("");
+      if (v.mode === "rm") box.innerHTML = inputs;
+      else if (v.mode === "target") box.innerHTML = inputs + `<p class="note" style="margin:6px 0 0">${t("targetNote")}</p>`;
+      else box.innerHTML = inputs + `<div id="depAmt" class="note" style="margin:6px 0 0;font-weight:700"></div><label class="chk" style="margin-top:8px"><input type="checkbox" id="repDep" ${v.repDep ? "checked" : ""}> ${t("repDepL")}</label><p class="note" style="margin:6px 0 0">${t("repDepNote")}</p>`;
+      for (let k = 0; k < n; k++) $("#depv" + (k || "")).oninput = update;
       const rd = $("#repDep"); if (rd) rd.onchange = () => { v.repDep = rd.checked; update(); };
     };
     const rebInputs = picks => {
@@ -419,10 +430,10 @@
     const renderColours = (k, g) => {
       const box = view.querySelector('.cbox[data-k="' + k + '"]'); if (!box) return;
       const list = colourList(g.name); if (!list.length) { box.innerHTML = ""; return; }
-      const cur = chosenColour(g);
+      const cur = chosenColour(g, k);
       box.innerHTML = '<div class="swatches">' + list.map(c => '<button type="button" class="sw' + (c.name === cur.name ? " on" : "") + '" data-c="' + esc(c.name) + '" title="' + esc(c.name) + '" aria-label="' + esc(c.name) + '"><i style="background:' + swatchBg(c) + '"></i></button>').join("") + "</div>" +
         '<div class="swinfo"><span><b>' + esc(cur.name) + "</b> · " + (cur.price ? "+" + RM(cur.price) : t("colFree")) + '</span><label class="colp"><small>' + t("colPrice") + '</small><input class="money" inputmode="decimal" value="' + fmtMoney(cur.price) + '"></label></div>';
-      box.querySelectorAll(".sw").forEach(b => b.onclick = () => { const m = store.get("sa_col", {}); m[g.name] = b.dataset.c; store.set("sa_col", m); update(); });
+      box.querySelectorAll(".sw").forEach(b => b.onclick = () => { const m = store.get("sa_col", {}); m[k ? g.name + "#" + k : g.name] = b.dataset.c; store.set("sa_col", m); update(); });
       box.querySelector(".colp input").oninput = e => { setColOverride(g.name, cur.name, Math.max(0, parseMoney(e.target.value))); drawOnly(); };
     };
     const drawOnly = () => { /* harga warna diubah: kira semula tanpa bina semula kotak warna */ update(true); };
@@ -435,24 +446,25 @@
     };
     const update = (keep) => {
       const keepBoxes = keep === true; // hanya panggilan sengaja (true); abaikan objek Event dari oninput
-      const dv = parseMoney($("#depv").value);
+      const dvs = Array.from({ length: loanN }, (_, k) => parseMoney($("#depv" + (k || "")).value));
       v = { ...v, rate: +$("#rate").value || 0, years: +$("#yrs").value, ncd: +$("#ncd").value, insIn: $("#insIn").checked, booking: parseMoney($("#bookv").value) };
-      if (v.mode === "rm") v.depRM = dv; else if (v.mode === "target") v.target = dv; else v.dep = dv;
+      const fld = depFld(); v[fld] = dvs[0];
+      if (loanN > 1) { v.x = { ...(v.x || {}) }; for (let k = 1; k < loanN; k++) v.x[k] = { ...(v.x[k] || {}), [fld]: dvs[k] }; }
       store.set("sa_loan3", v);
       const picks = [...view.querySelectorAll(".gsel")].map(s => +s.value);
       store.set("sa_sel", sel.map((x, k) => picks[k] ?? x));
       rebInputs(picks); insInputs(picks);
       if (!keepBoxes) picks.forEach((i, k) => renderColours(k, GRADES[i]));
       $("#colNote").textContent = picks.some(i => colourList(GRADES[i].name).length) ? t("colNote", COL.updatedAt || "", !!CP.stale) : "";
-      const rows = picks.map(i => calc(withColour(GRADES[i]), v));
+      const rows = picks.map((i, k) => calc(withColour(GRADES[i], k), vk(k)));
       insSync(rows);
       // Jumlah RM deposit % dalam kurungan, bawah input % (cth. 10 -> (RM10,030)); banyak varian: A/B/C/D
-      const da = $("#depAmt"); if (da) da.textContent = v.mode === "pct" && v.dep > 0 ? rows.map((r, k) => (rows.length > 1 ? "ABCD"[k] + " " : "") + "(" + RM(r.tgtAmt) + ")").join("  ") : "";
+      const da = $("#depAmt"); if (da) da.textContent = v.mode === "pct" && rows.some(r => r.tgtAmt > 0) ? rows.map((r, k) => (rows.length > 1 ? "ABCD"[k] + " " : "") + "(" + RM(r.tgtAmt) + ")").join("  ") : "";
       const tg =v.mode === "target", sm = `<small style="font-size:14px;font-weight:600">`;
-      $("#res").innerHTML = rows.map(r => {
+      $("#res").innerHTML = rows.map((r, k) => {
         const head = tg
           ? `<div class="k">${esc(r.g.name)} · ${t("depNeeded")}</div><div class="v">${RM(r.dep)}${sm} (${pct1(r.depPct)}%)</small></div>
-             ${r.dep === 0 && r.m < v.target ? `<p class="note" style="margin:2px 0 6px">${t("noDep", RM(r.m))}</p>` : ""}
+             ${r.dep === 0 && r.m < vk(k).target ? `<p class="note" style="margin:2px 0 6px">${t("noDep", RM(r.m))}</p>` : ""}
              ${r.dep >= r.left && r.net > 0 ? `<p class="note" style="margin:2px 0 6px">${t("tooLow")}</p>` : ""}`
           : `<div class="k">${esc(r.g.name)}</div><div class="v">${RM(r.m)}${sm} ${t("perMonth")}</small></div>`;
         return `<div class="res">${head}
