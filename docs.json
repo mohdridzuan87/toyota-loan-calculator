@@ -66,8 +66,16 @@
   ],
   "hiace": [
    {
-    "label": "Hiace",
+    "label": "Panel Van 3.0 Turbo Diesel",
     "url": "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/hiace/july-2026/v2/1.0-pm-hiace-pv-price-list.pdf"
+   },
+   {
+    "label": "SLWB 2.8 Turbo Diesel",
+    "url": "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/all-new-hiace/september-2026/v2/1.0-pm-(ipte)(cpte)-hiace-slwb.pdf"
+   },
+   {
+    "label": "SLWB 2.8 Turbo Diesel (Company Commercial)",
+    "url": "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/all-new-hiace/september-2026/v2/2.0-pm-(cc)-hiace-slwb.pdf"
    }
   ],
   "harrier": [
@@ -215,5 +223,5 @@
    }
   ]
  },
- "updatedAt": "2026-12-02"
+ "updatedAt": "2026-12-11"
 }

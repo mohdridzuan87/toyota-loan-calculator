@@ -41,6 +41,9 @@ for (const tab of pen.tabs) for (const it of tab.items || []) for (const c of it
   if (!id || !ip || !ip.pdfLink) continue;
   const url = abs(ip.pdfLink);
   ((price[id] ||= new Map()).get(url) || (price[id].set(url, []), price[id].get(url))).push(nice(g.header));
+  // Hiace (van komersial): sertakan juga senarai harga Company Commercial jika PDF-nya berbeza (Wan, 11 Dis 2026)
+  const cc = id === "hiace" && (g.priceTypes || []).find(t => t.type === "Company Commercial" && t.pdfLink);
+  if (cc && abs(cc.pdfLink) !== url) (price[id].get(abs(cc.pdfLink)) || (price[id].set(abs(cc.pdfLink), []), price[id].get(abs(cc.pdfLink)))).push(nice(g.header) + " (Company Commercial)");
 }
 const priceList = {};
 for (const [id, m] of Object.entries(price)) {
@@ -61,7 +64,7 @@ const RULES = [ // [regex nama fail, id model, label]
   [/^camry-hev/, "camry", "HEV"], [/^camry$/, "camry", "Petrol"],
   [/^veloz$/, "veloz", ""], [/^innova-zenix-hev/, "zenix", "HEV"],
   [/^fortuner$/, "fortuner", ""], [/^hilux-grs/, "hilux", "GR Sport"], [/^hilux$/, "hilux", ""],
-  [/^hiace$/, "hiace", ""], [/^harrier-hev/, "harrier", "HEV"], [/^harrier$/, "harrier", ""],
+  [/^hiace$/, "hiace", "Panel Van"], [/^(all-new-|new-)?hiace-slwb/, "hiace", "SLWB"], [/^harrier-hev/, "harrier", "HEV"], [/^harrier$/, "harrier", ""],
   [/^alphard$/, "alphard", ""], [/^vellfire-hev/, "vellfire", "HEV"], [/^vellfire$/, "vellfire", ""]
 ];
 const maxcheck = {};

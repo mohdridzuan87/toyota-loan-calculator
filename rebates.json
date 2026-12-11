@@ -1,7 +1,7 @@
 {
   "month": "December 2026",
   "source": "https://www.toyota.com.my/en/promotions/monthly-promo.html",
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-11",
   "byGrade": {
     "Vios 1.5 HEV AT": 14000,
     "Vios 1.5 HEV GR Sport": 12000,
@@ -30,7 +30,8 @@
     "Innova Zenix 2.0 HEV": 11000,
     "Camry 2.5V AT": 20000,
     "Camry 2.5 HEV": 12000,
-    "Hiace Panel Van 3.0 Turbo Diesel": 0
+    "Hiace Panel Van 3.0 Turbo Diesel": 0,
+    "Hiace SLWB 2.8 Turbo Diesel": 0
   },
   "raw": [
     {

@@ -57,12 +57,14 @@ function head(t) {
 }
 const sizes = t => [...new Set(t.match(/(?<![\d.])\d\.\d(?=[A-Z\s/(]|$)/g) || [])];
 
+// Label pendek butang bila satu model ada beberapa PDF senarai harga (cth. Hiace: Panel Van / SLWB): buang spesifikasi enjin
+const short = l => String(l || "").replace(/\s+\d\.\d[^(]*/, " ").replace(/\s+/g, " ").trim();
 const files = {}, errors = [];
 for (const id of Object.keys(docs.priceList)) {
   let codes = "";
   for (const x of docs.priceList[id]) try {
     const d = await load(x.url); files[x.url] = [];
-    for (let i = 0; i < d.n; i++) { codes += text(d, i).toUpperCase(); files[x.url].push({ src: await png(d, i), label: d.n > 1 ? String(i + 1) : "" }); }
+    for (let i = 0; i < d.n; i++) { codes += text(d, i).toUpperCase(); files[x.url].push({ src: await png(d, i), label: d.n > 1 ? String(i + 1) : docs.priceList[id].length > 1 ? short(x.label) : "" }); }
   } catch (e) { errors.push(`harga ${id}: ${e.message}`); delete files[x.url]; }
   // MaxCheck: hanya halaman yang kod modelnya ada dalam senarai harga semasa
   const pages = [];

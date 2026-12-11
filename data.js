@@ -26,7 +26,7 @@ window.CARS = [
   { id: "hilux", name: "Hilux", type: "Pickup", img: "assets/cars/hilux.jpg", url: U + "hilux.html",
     grades: [["Hilux Single Cab 2.4 MT 4WD", "Diesel", 104880], ["Hilux Double Cab 2.4E MT 4WD", "Diesel", 117880], ["Hilux Double Cab 2.4E AT 4WD", "Diesel", 119880], ["Hilux Double Cab 2.4V AT 4WD", "Diesel", 149580], ["Hilux Double Cab 2.8 Rogue AT 4WD", "Diesel", 163080], ["Hilux GR Sport 2.8 AT 4WD", "Diesel", 173280]] },
   { id: "hiace", name: "Hiace", type: "Van", img: "assets/cars/hiace.jpg", url: U + "hiace.html",
-    grades: [["Hiace Panel Van 3.0 Turbo Diesel", "Diesel", 127800]] },
+    grades: [["Hiace Panel Van 3.0 Turbo Diesel", "Diesel", 127800], ["Hiace SLWB 2.8 Turbo Diesel", "Diesel", 172000]] },
   { id: "harrier", name: "Harrier", type: "SUV", img: "assets/cars/harrier.jpg", url: U + "harrier-hybrid-electric.html",
     grades: [["Harrier 2.5 HEV", "HEV", 289000]] },
   { id: "alphard", name: "Alphard", type: "MPV", img: "assets/cars/alphard.jpg", url: U + "alphard.html",
@@ -73,7 +73,7 @@ window.MODEL_CODES = {
   "Fortuner 2.4 AT 4WD": "GUN155R-SETLXE R1", "Fortuner 2.8 VRZ AT 4WD": "GUN156R-SETHXE R2", "Fortuner 2.7 SRZ AT 4WD": "TGN156R-SETHKE R3",
   "Hilux Single Cab 2.4 MT 4WD": "GUN125R-BEFLXE Q1", "Hilux Double Cab 2.4E MT 4WD": "GUN125R-DEFSXE Q2", "Hilux Double Cab 2.4E AT 4WD": "GUN125R-DETSXE Q3",
   "Hilux Double Cab 2.4V AT 4WD": "GUN125R-DETHXE Q4", "Hilux Double Cab 2.8 Rogue AT 4WD": "GUN126R-DETHXE Q5", "Hilux GR Sport 2.8 AT 4WD": "GUN126R-DETHXE Q6",
-  "Hiace Panel Van 3.0 Turbo Diesel": "KDH201R-RBMDYE L4",
+  "Hiace Panel Van 3.0 Turbo Diesel": "KDH201R-RBMDYE L4", "Hiace SLWB 2.8 Turbo Diesel": "GDH321R-EDTDYSW",
   "Harrier 2.5 HEV": "AXUH80R-ANXSB RJ",
   "Alphard 2.4T Executive Lounge": "TAHA40R-PFZVTE AN",
   "Vellfire 2.5": "AGH40R-PFXTKE VN", "Vellfire 2.5 HEV Executive Lounge": "AAHH40R-PFXZBE VV"

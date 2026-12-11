@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-02",
+ "updatedAt": "2026-12-11",
  "files": {
   "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/vios-hev/july-2026/1.0-pm(ip)-vios.pdf": [
    {
@@ -191,14 +191,31 @@
   "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/hiace/july-2026/v2/1.0-pm-hiace-pv-price-list.pdf": [
    {
     "src": "9b9c820f53-1.png",
-    "label": ""
+    "label": "Panel Van"
+   }
+  ],
+  "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/all-new-hiace/september-2026/v2/1.0-pm-(ipte)(cpte)-hiace-slwb.pdf": [
+   {
+    "src": "1888fd1a08-1.png",
+    "label": "SLWB"
+   }
+  ],
+  "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/all-new-hiace/september-2026/v2/2.0-pm-(cc)-hiace-slwb.pdf": [
+   {
+    "src": "c19374b0d3-1.png",
+    "label": "SLWB (Company Commercial)"
    }
   ],
   "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/periodic-maintenance/july-2026/hiace-july-2026.pdf": [
    {
     "src": "ce9d314e49-5.png",
-    "label": "",
+    "label": "3.0 Manual",
     "title": "216.10 HIACE PANEL VAN 3.0 D (Diesel Manual)"
+   },
+   {
+    "src": "ce9d314e49-6.png",
+    "label": "2.8 Auto",
+    "title": "174.30 HIACE SLWB 2.8D (Diesel Auto)"
    }
   ],
   "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/harrier-hev/november-2026/1.0-pm-ipte-cpte-harrier.pdf": [

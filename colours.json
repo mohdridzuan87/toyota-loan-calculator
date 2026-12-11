@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-11-22",
+ "updatedAt": "2026-12-11",
  "byGrade": {
   "Vios 1.5E AT": {
    "src": "https://www.toyota.com.my/en/models/vios.html",
@@ -1167,6 +1167,18 @@
   },
   "Hiace Panel Van 3.0 Turbo Diesel": {
    "src": "https://www.toyota.com.my/en/models/hiace.html",
+   "colours": [
+    {
+     "name": "Solid White",
+     "hex": "#d5d8cf",
+     "price": 0,
+     "two": false,
+     "img": "assets/cars/col/449754ec87.png"
+    }
+   ]
+  },
+  "Hiace SLWB 2.8 Turbo Diesel": {
+   "src": "https://www.toyota.com.my/en/models/hiace-slwb.html",
    "colours": [
     {
      "name": "Solid White",

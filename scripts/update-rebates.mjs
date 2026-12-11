@@ -28,6 +28,7 @@ const MAP = {
   "HILUX": ["Hilux Double Cab 2.4E MT 4WD", "Hilux Double Cab 2.4E AT 4WD", "Hilux Double Cab 2.4V AT 4WD", "Hilux Double Cab 2.8 Rogue AT 4WD"],
   "HILUX SINGLE CAB": ["Hilux Single Cab 2.4 MT 4WD"],
   "HIACE": ["Hiace Panel Van 3.0 Turbo Diesel"],
+  "HIACE SLWB": ["Hiace SLWB 2.8 Turbo Diesel"],
   "HARRIER HEV": ["Harrier 2.5 HEV"],
   "ALPHARD": ["Alphard 2.4T Executive Lounge"],
   "VELLFIRE": ["Vellfire 2.5"],
@@ -38,8 +39,8 @@ const MAP = {
 // Applies only while the tile still shows `tile`; if Toyota changes the figure the site follows Toyota again.
 const CASH_OVERRIDE = { "YARIS": { tile: 7500, cash: 5000 } };
 // Promo Toyota yang sengaja TIDAK ada dalam loan calculator (bukan varian di data.js): tak dikira "tidak dipetakan" supaya workflow tak gagal.
-// Hilux BEV & bZ4X (EV), Hiace SLWB (Wan 2 Dis 2026). Tambah di sini jika Toyota letak model baharu yang memang tak dipakai.
-const IGNORED = new Set(["HILUX BEV", "BZ4X", "HIACE SLWB"]);
+// Hilux BEV & bZ4X (EV). Hiace SLWB dimasukkan semula atas arahan Wan (11 Dis 2026). Tambah di sini jika Toyota letak model baharu yang memang tak dipakai.
+const IGNORED = new Set(["HILUX BEV", "BZ4X"]);
 const norm = s => String(s || "").toUpperCase().replace(/\bALL-NEW\b|\bNEW\b/g, " ")
   .replace(/HYBRID ELECTRIC/g, "HEV").replace(/\s+/g, " ").trim();
 const num = s => { const m = String(s || "").match(/RM\s?([\d,]+)/i); return m ? +m[1].replace(/,/g, "") : 0; };

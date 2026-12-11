@@ -28,7 +28,7 @@ const pagesFor = (carId, name) => {
     case "zenix": return ["zenix.html"];
     case "fortuner": return ["fortuner.html"];
     case "hilux": return /GR Sport/i.test(name) ? ["hilux/hilux-gr-sport.html", "hilux.html"] : ["hilux.html"];
-    case "hiace": return ["hiace.html"];
+    case "hiace": return /SLWB/i.test(name) ? ["hiace-slwb.html"] : ["hiace.html"];
     case "harrier": return ["harrier-hybrid-electric.html"];
     case "alphard": return ["alphard.html"];
     case "vellfire": return ["vellfire.html"];
