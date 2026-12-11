@@ -249,7 +249,7 @@
     }
     const book = Math.min(Math.max(0, v.booking || 0), dep), bal = dep - book;
     const fin = Math.max(0, left + insFin - dep);
-    return { g, ins, insFin, reb, disc, net, book, bal, left, dep, tgtAmt, depPct: net ? dep / net * 100 : 0, fin, m: fin * (1 + r * n) / (12 * n) };
+    return { vv: v, g, ins, insFin, reb, disc, net, book, bal, left, dep, tgtAmt, depPct: net ? dep / net * 100 : 0, fin, m: fin * (1 + r * n) / (12 * n) };
   };
 
   // Nombor RM: papar pemisah ribu semasa menaip (20000 -> 20,000; 1500.5 -> 1,500.5)
@@ -345,7 +345,7 @@
       <div class="card">
         ${Array.from({ length: loanN }, (_, k) => `<label>${t("variant")} ${loanN > 1 ? "ABCD"[k] : ""}</label><select class="gsel" data-k="${k}">${gradeOptions(sel[k])}</select><div class="cbox" data-k="${k}"></div>`).join("")}<p class="note" id="colNote" style="margin:8px 0 0"></p>
         <label>${t("deposit")}</label>
-        <div class="seg" id="dm" style="margin-bottom:8px">
+        <div class="seg" id="dm" style="margin-bottom:8px${loanN > 1 ? ";display:none" : ""}">
           <button data-d="pct" class="${pref.mode === "pct" ? "on" : ""}">%</button>
           <button data-d="rm" class="${pref.mode === "rm" ? "on" : ""}">RM</button>
           <button data-d="target" class="${pref.mode === "target" ? "on" : ""}">${t("byMonthly")}</button>
@@ -353,7 +353,7 @@
         <div id="depBox"></div>
         <label>${t("bookL")}</label><input id="bookv" class="money" type="text" inputmode="decimal" value="${fmtMoney(pref.booking)}"><p class="note" style="margin:6px 0 0">${t("bookNote")}</p>
         <div class="row">
-          <div><label>${t("rate")}</label><input id="rate" type="number" min="0" max="10" step="0.01" value="${pref.rate}"></div>
+          ${loanN > 1 ? "" : `<div><label>${t("rate")}</label><input id="rate" type="number" min="0" max="10" step="0.01" value="${pref.rate}"></div>`}
           <div><label>${t("tenure")}</label><select id="yrs">${[9, 8, 7, 6, 5, 4, 3, 2, 1].map(y => `<option ${y == pref.years ? "selected" : ""} value="${y}">${t("yrs", y)}</option>`).join("")}</select></div>
         </div>
         <label>${t("insH")}</label>
@@ -372,26 +372,37 @@
       </div>`;
     view.querySelectorAll(".seg button[data-n]").forEach(b => b.onclick = () => { location.hash = loanHash(+b.dataset.n); });
     let v = pref;
-    // Deposit ikut varian (Wan, 11 Dis 2026): bila banding 2-4 varian, setiap varian A/B/C/D ada kotak deposit sendiri (nilai B/C/D belum diubah = ikut A)
-    const depFld = () => v.mode === "rm" ? "depRM" : v.mode === "target" ? "target" : "dep";
-    const slotVal = k => (k && v.x && v.x[k] && v.x[k][depFld()] != null) ? v.x[k][depFld()] : v[depFld()];
+    // Mod bayaran, deposit & kadar ikut varian (Wan, 11 Dis 2026, ikut SA Studio): bila banding 2-4 varian, setiap varian A/B/C/D ada mod (%, RM, ikut bulanan), deposit dan kadar sendiri.
+    // Nilai B/C/D yang belum diubah = ikut A. Satu varian: susunan lama (mod dikongsi di #dm).
+    const slotMode = k => (k && v.x && v.x[k] && v.x[k].mode) || v.mode;
+    const fldOf = k => { const m = slotMode(k); return m === "rm" ? "depRM" : m === "target" ? "target" : "dep"; };
+    const slotVal = k => { const f = fldOf(k); return (k && v.x && v.x[k] && v.x[k][f] != null) ? v.x[k][f] : v[f]; };
+    const slotRate = k => (k && v.x && v.x[k] && v.x[k].rate != null) ? v.x[k].rate : v.rate;
     const vk = k => (k && v.x && v.x[k]) ? { ...v, ...v.x[k] } : v;
     const depInput = () => {
       const box = $("#depBox"), n = loanN;
       const one = k => {
-        const lab = n > 1 ? `<label style="margin:${k ? 8 : 0}px 0 4px">${t("variant")} ${"ABCD"[k]}</label>` : "", id = "depv" + (k || "");
-        if (v.mode === "rm") return lab + `<input id="${id}" class="money" type="text" inputmode="decimal" value="${fmtMoney(slotVal(k))}" placeholder="${t("phDepRM")}">`;
-        if (v.mode === "target") return lab + `<input id="${id}" class="money" type="text" inputmode="decimal" value="${fmtMoney(slotVal(k))}" placeholder="${t("phTarget")}">`;
-        return lab + `<input id="${id}" type="number" inputmode="decimal" min="0" max="90" step="1" value="${slotVal(k)}" placeholder="${t("phDepPct")}">`;
+        const m = slotMode(k), id = "depv" + (k || "");
+        const head = n > 1 ? `<div class="vslot"><div class="vslot-h">${t("variant")} ${"ABCD"[k]}</div><div class="seg vseg" data-k="${k}">` +
+          ["pct", "rm", "target"].map(d => `<button type="button" data-d="${d}" class="${m === d ? "on" : ""}">${d === "pct" ? "%" : d === "rm" ? "RM" : t("byMonthly")}</button>`).join("") + "</div>" : "";
+        const inp = m === "rm" ? `<input id="${id}" class="money" type="text" inputmode="decimal" value="${fmtMoney(slotVal(k))}" placeholder="${t("phDepRM")}">`
+          : m === "target" ? `<input id="${id}" class="money" type="text" inputmode="decimal" value="${fmtMoney(slotVal(k))}" placeholder="${t("phTarget")}">`
+          : `<input id="${id}" type="number" inputmode="decimal" min="0" max="90" step="1" value="${slotVal(k)}" placeholder="${t("phDepPct")}">`;
+        const rate = n > 1 ? `<label style="margin:8px 0 4px">${t("rate")}</label><input id="${k ? "ratev" + k : "rate"}" type="number" min="0" max="10" step="0.01" value="${slotRate(k)}">` : "";
+        return head + inp + rate + (n > 1 ? "</div>" : "");
       };
-      const inputs = Array.from({ length: n }, (_, k) => one(k)).join("");
-      if (v.mode === "rm") box.innerHTML = inputs;
-      else if (v.mode === "target") box.innerHTML = inputs + `<p class="note" style="margin:6px 0 0">${t("targetNote")}</p>`;
-      else box.innerHTML = inputs + `<div id="depAmt" class="note" style="margin:6px 0 0;font-weight:700"></div><label class="chk" style="margin-top:8px"><input type="checkbox" id="repDep" ${v.repDep ? "checked" : ""}> ${t("repDepL")}</label><p class="note" style="margin:6px 0 0">${t("repDepNote")}</p>`;
-      for (let k = 0; k < n; k++) $("#depv" + (k || "")).oninput = update;
+      const modes = Array.from({ length: n }, (_, k) => slotMode(k));
+      box.innerHTML = Array.from({ length: n }, (_, k) => one(k)).join("") +
+        (modes.includes("target") ? `<p class="note" style="margin:6px 0 0">${t("targetNote")}</p>` : "") +
+        (modes.includes("pct") ? `<div id="depAmt" class="note" style="margin:6px 0 0;font-weight:700"></div><label class="chk" style="margin-top:8px"><input type="checkbox" id="repDep" ${v.repDep ? "checked" : ""}> ${t("repDepL")}</label><p class="note" style="margin:6px 0 0">${t("repDepNote")}</p>` : "");
+      for (let k = 0; k < n; k++) { $("#depv" + (k || "")).oninput = update; const rt = $(k ? "#ratev" + k : "#rate"); if (rt && n > 1) rt.oninput = update; }
+      box.querySelectorAll(".vseg button").forEach(b => b.onclick = () => {
+        const k = +b.parentElement.dataset.k, d = b.dataset.d;
+        if (k === 0) v.mode = d; else { v.x = { ...(v.x || {}) }; v.x[k] = { ...(v.x[k] || {}), mode: d }; }
+        depInput(); update();
+      });
       const rd = $("#repDep"); if (rd) rd.onchange = () => { v.repDep = rd.checked; update(); };
-    };
-    const rebInputs = picks => {
+    };    const rebInputs = picks => {
       const box = $("#rebBox");
       const key = picks.join(",") + "|" + REB.month;
       if (box.dataset.key !== key) {
@@ -448,8 +459,8 @@
       const keepBoxes = keep === true; // hanya panggilan sengaja (true); abaikan objek Event dari oninput
       const dvs = Array.from({ length: loanN }, (_, k) => parseMoney($("#depv" + (k || "")).value));
       v = { ...v, rate: +$("#rate").value || 0, years: +$("#yrs").value, ncd: +$("#ncd").value, insIn: $("#insIn").checked, booking: parseMoney($("#bookv").value) };
-      const fld = depFld(); v[fld] = dvs[0];
-      if (loanN > 1) { v.x = { ...(v.x || {}) }; for (let k = 1; k < loanN; k++) v.x[k] = { ...(v.x[k] || {}), [fld]: dvs[k] }; }
+      v[fldOf(0)] = dvs[0];
+      if (loanN > 1) { v.x = { ...(v.x || {}) }; for (let k = 1; k < loanN; k++) { const rt = $("#ratev" + k); v.x[k] = { ...(v.x[k] || {}), [fldOf(k)]: dvs[k], ...(rt ? { rate: +rt.value || 0 } : {}) }; } }
       store.set("sa_loan3", v);
       const picks = [...view.querySelectorAll(".gsel")].map(s => +s.value);
       store.set("sa_sel", sel.map((x, k) => picks[k] ?? x));
@@ -459,9 +470,10 @@
       const rows = picks.map((i, k) => calc(withColour(GRADES[i], k), vk(k)));
       insSync(rows);
       // Jumlah RM deposit % dalam kurungan, bawah input % (cth. 10 -> (RM10,030)); banyak varian: A/B/C/D
-      const da = $("#depAmt"); if (da) da.textContent = v.mode === "pct" && rows.some(r => r.tgtAmt > 0) ? rows.map((r, k) => (rows.length > 1 ? "ABCD"[k] + " " : "") + "(" + RM(r.tgtAmt) + ")").join("  ") : "";
-      const tg =v.mode === "target", sm = `<small style="font-size:14px;font-weight:600">`;
+      const da = $("#depAmt"); if (da) da.textContent = rows.map((r, k) => slotMode(k) === "pct" && r.tgtAmt > 0 ? (rows.length > 1 ? "ABCD"[k] + " " : "") + "(" + RM(r.tgtAmt) + ")" : "").filter(Boolean).join("  ");
+      const tgAll = rows.every((r, k) => slotMode(k) === "target"), sm = `<small style="font-size:14px;font-weight:600">`;
       $("#res").innerHTML = rows.map((r, k) => {
+        const tg = slotMode(k) === "target";
         const head = tg
           ? `<div class="k">${esc(r.g.name)} · ${t("depNeeded")}</div><div class="v">${RM(r.dep)}${sm} (${pct1(r.depPct)}%)</small></div>
              ${r.dep === 0 && r.m < vk(k).target ? `<p class="note" style="margin:2px 0 6px">${t("noDep", RM(r.m))}</p>` : ""}
@@ -476,11 +488,11 @@
           ${v.booking > 0 ? `<div class="kv"><span>${t("cBookIn")}</span><span>${RM(r.book)}</span></div><div class="kv"><span>${t("cDepBal")}</span><b>${RM(r.bal)}</b></div>` : ""}
           <div class="kv"><span>${t("insEst", v.ncd)}${t(v.insIn ? "inLoan" : "exLoan")}</span><span>${RM(r.ins.total)}</span></div>
           <div class="kv"><span>${t("loanAmt")}</span><span>${RM(r.fin)}</span></div>
-          <div class="kv"><span>${t("inst", v.years, v.rate)}</span><b>${RM(r.m)}${t("perMonth")}</b></div>
+          <div class="kv"><span>${t("inst", v.years, vk(k).rate)}</span><b>${RM(r.m)}${t("perMonth")}</b></div>
           ${v.insIn || v.booking > 0 ? "" : `<div class="kv"><span>${t("upfront")}</span><span>${RM(r.dep + r.ins.total)}</span></div>`}${bookRows(r)}</div>`;
       }).join("") +
         (rows.length > 1 ? (() => {
-          const vals = rows.map(r => tg ? r.dep : r.m), lo = rows[vals.indexOf(Math.min(...vals))];
+          const tg = tgAll, vals = rows.map(r => tg ? r.dep : r.m), lo = rows[vals.indexOf(Math.min(...vals))];
           return `<div class="kv"><span>${t("diff", tg)}${rows.length > 2 ? t("hiLo") : ""}</span><b>${RM(Math.max(...vals) - Math.min(...vals))}</b></div>` +
             (rows.length > 2 ? `<div class="kv"><span>${t("lowest", tg)}</span><span>${esc(lo.g.name)}</span></div>` : "");
         })() : "") +
@@ -666,7 +678,7 @@
         [t("cPrice"), RM(r.g.basePrice != null ? r.g.basePrice : r.g.price)],
         ...(colRow ? [[t("cColour"), cPrice ? "+" + RM(cPrice) : "-"]] : []),
         [t("cReb"), RM(r.reb)], ...(r.disc > 0 ? [[t("cDisc"), RM(r.disc)]] : []), [t("cDep"), RM(r.dep)], ...(bookRow ? [[t("cBookIn"), RM(r.book)], [t("cDepBal"), RM(r.bal)]] : []),
-        [t("cIns") + (v.ncd ? ", NCD " + v.ncd + "%" : "") + " (" + t(v.insIn ? "cIn" : "cEx") + ")", RM(r.ins.total)], [t("cLoan"), RM(r.fin), "hi"], [t("cRate"), v.rate + "%"]
+        [t("cIns") + (v.ncd ? ", NCD " + v.ncd + "%" : "") + " (" + t(v.insIn ? "cIn" : "cEx") + ")", RM(r.ins.total)], [t("cLoan"), RM(r.fin), "hi"], [t("cRate"), (r.vv || v).rate + "%"]
       ];
       const tx = x + 32 * k, tr = x + cw - 32 * k, ty = imgTop + imgH, rh = 54 * k;
       rowsT.forEach(([lab, val, hi], j) => {
@@ -692,7 +704,7 @@
       const ys = [v.years, v.years - 2, v.years - 4].filter(n => n >= 1);
       const cTop = pY + pH + 14 * k, cH = 112 * k, cg = 16 * k, cW = ((tr - tx) - cg * (ys.length - 1)) / ys.length;
       ys.forEach((n, j) => {
-        const m = j === 0 ? r.m : calc(r.g, { ...v, mode: "rm", depRM: r.dep, years: n }).m, hi = j === 0, cxx = tx + j * (cW + cg);
+        const m = j === 0 ? r.m : calc(r.g, { ...(r.vv || v), mode: "rm", depRM: r.dep, years: n }).m, hi = j === 0, cxx = tx + j * (cW + cg);
         rr(ctx, cxx, cTop, cW, cH, 18 * k); ctx.fillStyle = hi ? RED : PANEL; ctx.fill();
         ctx.textAlign = "center"; ctx.fillStyle = hi ? "#fff" : MUTE; F(700, 24 * k); ctx.fillText(t("cYears", n).toUpperCase() + (hi && ys.length > 1 ? " · " + t("cLowest").toUpperCase() : ""), cxx + cW / 2, cTop + 36 * k);
         const vt = Math.round(m).toLocaleString("en-MY");

@@ -192,3 +192,8 @@ body.live .top{display:none}
 .lvtop .lvfs{flex:1;width:auto;margin:0}
 .lvlg{flex:none;border:0;border-radius:10px;padding:10px 14px;font:inherit;font-size:14px;font-weight:700;background:rgba(255,255,255,.14);color:#fff;cursor:pointer}
 .lvlg:hover{background:rgba(255,255,255,.26)}
+
+/* Loan banding: kad deposit/kadar ikut varian (A/B/C/D), ikut SA Studio */
+.vslot{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:10px}
+.vslot-h{font-weight:800;margin:0 0 8px}
+.vslot .vseg{margin-bottom:8px}
