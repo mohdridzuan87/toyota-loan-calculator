@@ -1240,6 +1240,34 @@ const GlassNav = (() => {
   }
 
   // ---------- router ----------
+  /* Swipe kiri/kanan untuk tukar tab (Wan, 13 Dis 2026): seret ke kiri = tab seterusnya, ke kanan = tab sebelumnya. Tiada pusingan di hujung.
+     Diabaikan bila bermula pada input/slider, kawasan yang boleh skrol ke tepi, kanvas, dialog/overlay, atau teks sedang dipilih. */
+  const SwipeNav = {
+    init(o) {
+      let s = null;
+      const blocked = el => {
+        for (let n = el; n && n !== document.body; n = n.parentElement) {
+          if (/^(INPUT|TEXTAREA|SELECT|IFRAME)$/.test(n.tagName) || n.isContentEditable) return true;
+          if (n.matches && n.matches('[role="dialog"],.fv,.sheet,.sheet-wrap,.modal,.ov,dialog')) return true;
+          const cs = getComputedStyle(n);
+          if (/(auto|scroll)/.test(cs.overflowX) && n.scrollWidth > n.clientWidth + 4) return true;
+        }
+        return false;
+      };
+      addEventListener("touchstart", e => {
+        if (e.touches.length !== 1 || (o.enabled && !o.enabled()) || blocked(e.target)) { s = null; return; }
+        const t = e.touches[0]; s = { x: t.clientX, y: t.clientY, t: Date.now() };
+      }, { passive: true });
+      addEventListener("touchend", e => {
+        if (!s) return; const t = e.changedTouches[0], dx = t.clientX - s.x, dy = t.clientY - s.y, dt = Date.now() - s.t; s = null;
+        if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.6 || dt > 700) return;
+        const sel = getSelection && getSelection(); if (sel && String(sel).length > 0) return;
+        const order = o.order(), i = order.indexOf(o.current()), j = i + (dx < 0 ? 1 : -1);
+        if (i < 0 || j < 0 || j >= order.length) return;
+        o.go(order[j]);
+      }, { passive: true });
+    }
+  };
   function route() {
     clearInterval(promoTimer);
     const [tab, sub] = (location.hash.slice(1) || "home").split("/");
@@ -1260,6 +1288,7 @@ const GlassNav = (() => {
   addEventListener("hashchange", route);
   applyChrome();
   route();
+  SwipeNav.init({ order: () => ['home', 'loan', 'live', 'brosur', 'gaji', 'akaun'], current: () => (location.hash.slice(1) || 'home').split('/')[0], go: id => { location.hash = id; }, enabled: () => !document.body.classList.contains('lvfocus') && !document.body.classList.contains('fvopen') && !document.fullscreenElement });
   // Ambil harga (prices.json) & rebate (rebates.json) terkini tanpa cache — dikemas kini GitHub Actions setiap hari 12:40, 3:10 & 5:40 pagi
   const getJSON = f => fetch(f + "?ts=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null);
   Promise.all([getJSON("prices.json"), getJSON("rebates.json"), getJSON("colours.json"), getJSON("colour-prices.json"), getJSON("promos.json"), getJSON("docs.json"), getJSON("doc-images.json")]).then(([pr, rb, cj, cpj, pj, dj, di]) => {
