@@ -1,5 +1,56 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
+/* Glass nav: penunjuk meluncur dengan regangan dan picit (rujukan: video Navigation Tabs 1 dan 2, Wan 13 Dis 2026).
+   sync(nav, kunci, selektorAktif, {icon, notch, size, y}) letak/animasi penunjuk .gn-ind ke item aktif. Hormati prefers-reduced-motion. */
+const GlassNav = (() => {
+  const mem = new Map(), reg = new Map();
+  const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const ease = t => { const c = 1.15, u = t - 1; return 1 + (c + 1) * u * u * u + c * u * u; };
+  const box = (nav, el, o) => {
+    const n = nav.getBoundingClientRect(), r = el.getBoundingClientRect();
+    const b = { x: r.left - n.left - nav.clientLeft, y: r.top - n.top - nav.clientTop, w: r.width, h: r.height };
+    return o.size ? { x: b.x + b.w / 2 - o.size / 2, y: o.y, w: o.size, h: o.size } : b;
+  };
+  const paint = (nav, ind, r, o, sq, st) => {
+    ind.style.width = (r.w + st) + "px"; ind.style.height = r.h + "px";
+    ind.style.transform = "translate(" + (r.x - st / 2) + "px," + r.y + "px) scale(1," + (1 - sq) + ")";
+    if (o.notch) nav.style.setProperty("--nx", (r.x + r.w / 2) + "px");
+  };
+  function sync(nav, key, sel, o = {}, instant) {
+    if (!nav) return;
+    reg.set(key, [nav, sel, o]);
+    const on = nav.querySelector(sel);
+    let ind = nav.querySelector(":scope > .gn-ind");
+    if (!ind) { ind = document.createElement("i"); ind.className = "gn-ind"; ind.setAttribute("aria-hidden", "true"); nav.prepend(ind); }
+    cancelAnimationFrame(ind._raf);
+    const ok = !!on && nav.offsetWidth > 0;
+    nav.classList.toggle("gn-has", !!on);
+    nav.classList.toggle("gn-ok", ok);
+    if (!ok) { ind.style.opacity = "0"; if (!on) mem.delete(key); return; }
+    ind.style.opacity = "";
+    if (o.icon) { const s = on.querySelector("svg"); if (s) ind.replaceChildren(s.cloneNode(true)); else ind.replaceChildren(); }
+    const from = mem.get(key), to0 = box(nav, on, o);
+    if (!from || instant || still() || (Math.abs(from.x - to0.x) < .5 && Math.abs(from.w - to0.w) < .5)) { paint(nav, ind, to0, o, 0, 0); mem.set(key, to0); return; }
+    const t0 = performance.now();
+    const step = now => {
+      if (!on.isConnected) return;
+      const p = Math.min(1, (now - t0) / 560), to = box(nav, on, o), e = ease(p), s = Math.sin(Math.PI * p);
+      const r = { x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e, w: from.w + (to.w - from.w) * e, h: from.h + (to.h - from.h) * e };
+      paint(nav, ind, r, o, .1 * s, Math.min(Math.abs(to.x - from.x) * .3, 34) * s);
+      mem.set(key, r);
+      if (p < 1) ind._raf = requestAnimationFrame(step); else mem.set(key, to);
+    };
+    ind._raf = requestAnimationFrame(step);
+  }
+  const resync = () => reg.forEach(([n, s, o], k) => { if (n.isConnected) sync(n, k, s, o, true); });
+  addEventListener("resize", resync);
+  if (document.fonts) document.fonts.ready.then(resync);
+  /* Kawalan segmen (.seg): penunjuk ikut butang .on walaupun paparan dibina semula. */
+  let q = 0;
+  const segs = () => document.querySelectorAll(".seg").forEach((sg, i) => { const b = sg.querySelector("button"); sync(sg, "seg:" + ((b && b.dataset.set) || i), "button.on"); });
+  const watchSegs = () => { new MutationObserver(() => { cancelAnimationFrame(q); q = requestAnimationFrame(segs); }).observe(document.body, { childList: true, subtree: true }); segs(); };
+  return { sync, segs, watchSegs };
+})();
   const view = $("#view");
   const CARS = window.CARS;
   const GRADES = CARS.flatMap(c => c.grades.map(([name, fuel, price]) => ({ car: c, name, fuel, price })));
@@ -247,6 +298,8 @@
       tgtAmt = target;
       dep = v.dep > 0 ? Math.min(left, v.repDep ? target : Math.max(minCash, target - reb - disc)) : 0;
     }
+    // Booking sudah dibayar, jadi deposit sekurang-kurangnya sama dengan booking (Wan, 13 Dis 2026: booking tak keluar/tak dikira di poster bila deposit 0)
+    if (v.booking > 0 && dep < v.booking) dep = Math.min(left, v.booking);
     const book = Math.min(Math.max(0, v.booking || 0), dep), bal = dep - book;
     const fin = Math.max(0, left + insFin - dep);
     return { vv: v, g, ins, insFin, reb, disc, net, book, bal, left, dep, tgtAmt, depPct: net ? dep / net * 100 : 0, fin, m: fin * (1 + r * n) / (12 * n) };
@@ -298,8 +351,6 @@
         <h3>${t("heroH", p.name ? esc(p.name.split(" ")[0]) + (lang === "en" ? "'s" : "") : t("you"))}</h3>
         <p>${t("heroP")}</p>
         <a class="btn white" href="#brosur">${t("openBroch")}</a>
-    // Booking sudah dibayar, jadi deposit sekurang-kurangnya sama dengan booking (Wan, 13 Dis 2026: booking tak keluar/tak dikira di poster bila deposit 0)
-    if (v.booking > 0 && dep < v.booking) dep = Math.min(left, v.booking);
       </section>`;
     return `
       <section class="promo" aria-label="${t("promoTag")}">
@@ -1202,6 +1253,7 @@
       if (days > 30) { const b = document.createElement("div"); b.className = "stalebar"; b.textContent = t("staleWarn", CHECKED_AT, days); view.prepend(b); }
     }
     document.querySelectorAll(".tabs a").forEach(a => a.classList.toggle("on", a.dataset.tab === (map[tab] ? tab : "home")));
+    GlassNav.sync($(".tabs"), "sa-tabs", "a.on");
     window.scrollTo(0, 0);
   }
   $("#lang").onclick = () => setLang(lang === "en" ? "ms" : "en");

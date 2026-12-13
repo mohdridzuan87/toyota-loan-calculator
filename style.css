@@ -1,10 +1,14 @@
 :root{
   --bg:#eef1f6; --card:#fff; --ink:#0f172a; --mute:#64748b; --line:#e2e8f0;
   --navy:#0b1b3a; --red:#eb0a1e; --gold:#f5c542; --green:#16a34a; --soft:#eef4ff;
+  --gn-bg:rgba(255,255,255,.74); --gn-edge:rgba(255,255,255,.75); --gn-ind:#fff; --gn-on:#0f172a; --gn-off:#64748b;
+  --gn-sh:0 10px 30px rgba(15,23,42,.18); --gn-ind-sh:0 2px 10px rgba(15,23,42,.14),inset 0 1px 0 #fff;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#0b1120; --card:#131c31; --ink:#e5e9f2; --mute:#94a3b8; --line:#23304a; --soft:#1b2742;
+    --gn-bg:rgba(19,28,49,.72); --gn-edge:rgba(255,255,255,.12); --gn-ind:rgba(255,255,255,.15); --gn-on:#fff; --gn-off:#94a3b8;
+    --gn-sh:0 10px 30px rgba(0,0,0,.5); --gn-ind-sh:inset 0 1px 0 rgba(255,255,255,.18);
   }
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -77,10 +81,17 @@ canvas{width:100%;height:auto;border-radius:14px;display:block;margin:12px 0}
 .tag.max{background:#ffe4e6;color:#9f1239}
 .note{color:var(--mute);font-size:12px;line-height:1.5;margin:10px 0 0}
 
-.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:9}
-.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;font-size:11px;font-weight:600;color:var(--mute);padding:6px 0;border-radius:12px}
-.tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.tabs a.on{color:var(--red)}
+/* Tab bar pil kaca: tab aktif kembang tunjuk label, penunjuk putih meluncur dengan regangan (rujukan: video Navigation Tabs 1, 13 Dis 2026) */
+.gn-ind{position:absolute;left:0;top:0;z-index:0;pointer-events:none;border-radius:999px;transform-origin:50% 50%;will-change:transform,width}
+.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:min(calc(100% - 20px),460px);display:flex;align-items:center;padding:6px;border-radius:999px;background:var(--gn-bg);border:1px solid var(--gn-edge);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);box-shadow:var(--gn-sh),inset 0 1px 0 rgba(255,255,255,.2);z-index:9}
+.tabs .gn-ind{background:var(--gn-ind);box-shadow:var(--gn-ind-sh)}
+.tabs a{position:relative;z-index:1;flex:1 1 0;min-width:0;height:46px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:0;text-decoration:none;color:var(--gn-off);border-radius:999px;padding:0;overflow:hidden;white-space:nowrap;transition:flex-grow .55s cubic-bezier(.34,1.25,.64,1),color .25s}
+.tabs svg{flex:none;width:22px;height:22px;fill:currentColor;fill-opacity:0;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:fill-opacity .3s}
+.tabs a span{max-width:0;margin-left:0;opacity:0;overflow:hidden;font-size:12.5px;font-weight:700;transition:max-width .55s cubic-bezier(.34,1.25,.64,1),margin .55s cubic-bezier(.34,1.25,.64,1),opacity .2s}
+.tabs a.on{flex-grow:2.6;color:var(--gn-on)}
+.tabs a.on svg{color:var(--red);fill-opacity:.18}
+.tabs a.on span{max-width:84px;margin-left:6px;opacity:1;transition:max-width .55s cubic-bezier(.34,1.25,.64,1),margin .55s cubic-bezier(.34,1.25,.64,1),opacity .3s .12s}
+@media (prefers-reduced-motion:reduce){.tabs a,.tabs a span{transition:none}}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;opacity:0;transition:.25s;pointer-events:none;z-index:20}
 .toast.show{opacity:1}
 
