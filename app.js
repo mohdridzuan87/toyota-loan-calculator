@@ -298,6 +298,8 @@
         <h3>${t("heroH", p.name ? esc(p.name.split(" ")[0]) + (lang === "en" ? "'s" : "") : t("you"))}</h3>
         <p>${t("heroP")}</p>
         <a class="btn white" href="#brosur">${t("openBroch")}</a>
+    // Booking sudah dibayar, jadi deposit sekurang-kurangnya sama dengan booking (Wan, 13 Dis 2026: booking tak keluar/tak dikira di poster bila deposit 0)
+    if (v.booking > 0 && dep < v.booking) dep = Math.min(left, v.booking);
       </section>`;
     return `
       <section class="promo" aria-label="${t("promoTag")}">
