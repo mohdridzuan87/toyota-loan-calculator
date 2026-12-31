@@ -5,7 +5,9 @@ on:
   schedule:
     # Setiap hari 12:40, 3:10 dan 5:40 pagi (waktu Malaysia). Pencetus utama: laptop "Toyota Loan App Update"; ini sandaran.
     # Selang 10 minit daripada update lain (price list 12:30, wanjasni.my 12:50 / 1:00 / 1:10; setiap 2 jam 30 minit).
-    - cron: "40 0 * * *"
+    - cron: "25 0 1 * *"
+      timezone: "Asia/Kuala_Lumpur"
+    - cron: "40 0 2-31 * *"
       timezone: "Asia/Kuala_Lumpur"
     - cron: "10 3 * * *"
       timezone: "Asia/Kuala_Lumpur"
