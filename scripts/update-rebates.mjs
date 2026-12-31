@@ -61,7 +61,10 @@ const MONTHS = ["January", "February", "March", "April", "May", "June", "July", 
 const myt = new Date(Date.now() + 8 * 36e5); // waktu Malaysia
 const titleM = html.match(new RegExp("\\b(" + MONTHS.join("|") + ")\\s+PROMO\\b", "i"));
 const pathM = html.match(/\/promotions\/([a-z]+)-(\d{4})\//i);
-let month = pathM ? pathM[1][0].toUpperCase() + pathM[1].slice(1).toLowerCase() + " " + pathM[2] : "";
+// 1 Jan 2027: tajuk tiada bulan, gambar di /promotions/january-promo-2027/ (pathM lama terambil folder November). Ambil folder paling kerap.
+const folder = {}; for (const f of html.matchAll(/\/promotions\/(january|february|march|april|may|june|july|august|september|october|november|december)-promo-(20\d\d)\//gi)) { const k = f[1][0].toUpperCase() + f[1].slice(1).toLowerCase() + " " + f[2]; folder[k] = (folder[k] || 0) + 1; }
+const folderTop = Object.keys(folder).sort((x, y) => folder[y] - folder[x])[0];
+let month = folderTop || (pathM ? pathM[1][0].toUpperCase() + pathM[1].slice(1).toLowerCase() + " " + pathM[2] : "");
 if (titleM) {
   const m = MONTHS.findIndex(x => x.toLowerCase() === titleM[1].toLowerCase());
   let y = myt.getUTCFullYear(); const gap = m - myt.getUTCMonth(); // promo Disember yang masih berjalan pada Januari = tahun lepas, dan sebaliknya
