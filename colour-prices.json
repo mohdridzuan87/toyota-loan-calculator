@@ -1,7 +1,10 @@
 {
  "updatedAt": "2026-11-22",
- "stale": false,
- "changedPdfs": [],
+ "stale": true,
+ "changedPdfs": [
+  "fortuner: fortuner/july-2026/v4/1.0-pm-(ipte)-fortuner-price-list.pdf",
+  "hilux: hilux/july-2026/v3/1.0-pm-(ipte)-hilux-price-list.pdf"
+ ],
  "sources": {
   "vios": "vios-hev/july-2026/1.0-pm(ip)-vios.pdf",
   "corollaCross": "corolla-cross/july-2026/v2/1.0-pm(ip)-corolla-cross-price-list.pdf",

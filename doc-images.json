@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-11",
+ "updatedAt": "2027-01-01",
  "files": {
   "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/vios-hev/july-2026/1.0-pm(ip)-vios.pdf": [
    {
@@ -140,9 +140,9 @@
     "title": "Innova Zenix 2.0V HEV"
    }
   ],
-  "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/fortuner/july-2026/v4/1.0-pm-(ipte)-fortuner-price-list.pdf": [
+  "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/fortuner/january-2027/1.0-pm-(ipte)-fortuner-price-list.pdf": [
    {
-    "src": "9859a3fdab-1.png",
+    "src": "0aec8b91c8-1.png",
     "label": ""
    }
   ],
@@ -163,9 +163,9 @@
     "title": "TOTAL AMOUNT FORTUNER 2.8 (Diesel Auto)"
    }
   ],
-  "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/hilux/july-2026/v3/1.0-pm-(ipte)-hilux-price-list.pdf": [
+  "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/hilux/january-2027/1.0-pm-(ipte)-hilux-price-list.pdf": [
    {
-    "src": "069b2fbb0e-1.png",
+    "src": "2e412de217-1.png",
     "label": ""
    }
   ],
@@ -188,21 +188,21 @@
     "title": "HILUX 2.8 GR-S (Diesel Auto)"
    }
   ],
-  "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/hiace/july-2026/v2/1.0-pm-hiace-pv-price-list.pdf": [
+  "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/hiace/january-2027/1.0-pm-hiace-pv-price-list.pdf": [
    {
-    "src": "9b9c820f53-1.png",
+    "src": "40c3bf20f5-1.png",
     "label": "Panel Van"
    }
   ],
-  "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/all-new-hiace/september-2026/v2/1.0-pm-(ipte)(cpte)-hiace-slwb.pdf": [
+  "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/all-new-hiace/january-2027/1.0-pm-(ipte)(cpte)-slwb.pdf": [
    {
-    "src": "1888fd1a08-1.png",
+    "src": "a9c173ea05-1.png",
     "label": "SLWB"
    }
   ],
-  "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/all-new-hiace/september-2026/v2/2.0-pm-(cc)-hiace-slwb.pdf": [
+  "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/all-new-hiace/january-2027/2.0-pm-(cc)-slwb.pdf": [
    {
-    "src": "c19374b0d3-1.png",
+    "src": "2a308eed4c-1.png",
     "label": "SLWB (Company Commercial)"
    }
   ],

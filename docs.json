@@ -55,27 +55,27 @@
   "fortuner": [
    {
     "label": "Fortuner",
-    "url": "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/fortuner/july-2026/v4/1.0-pm-(ipte)-fortuner-price-list.pdf"
+    "url": "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/fortuner/january-2027/1.0-pm-(ipte)-fortuner-price-list.pdf"
    }
   ],
   "hilux": [
    {
     "label": "Hilux",
-    "url": "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/hilux/july-2026/v3/1.0-pm-(ipte)-hilux-price-list.pdf"
+    "url": "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/hilux/january-2027/1.0-pm-(ipte)-hilux-price-list.pdf"
    }
   ],
   "hiace": [
    {
     "label": "Panel Van 3.0 Turbo Diesel",
-    "url": "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/hiace/july-2026/v2/1.0-pm-hiace-pv-price-list.pdf"
+    "url": "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/hiace/january-2027/1.0-pm-hiace-pv-price-list.pdf"
    },
    {
     "label": "SLWB 2.8 Turbo Diesel",
-    "url": "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/all-new-hiace/september-2026/v2/1.0-pm-(ipte)(cpte)-hiace-slwb.pdf"
+    "url": "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/all-new-hiace/january-2027/1.0-pm-(ipte)(cpte)-slwb.pdf"
    },
    {
     "label": "SLWB 2.8 Turbo Diesel (Company Commercial)",
-    "url": "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/all-new-hiace/september-2026/v2/2.0-pm-(cc)-hiace-slwb.pdf"
+    "url": "https://www.toyota.com.my/content/dam/malaysia/price-list-maintenance-packages/all-new-hiace/january-2027/2.0-pm-(cc)-slwb.pdf"
    }
   ],
   "harrier": [
@@ -223,5 +223,5 @@
    }
   ]
  },
- "updatedAt": "2026-12-11"
+ "updatedAt": "2027-01-01"
 }
